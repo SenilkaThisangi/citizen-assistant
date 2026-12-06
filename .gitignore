@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+dist-ssr/
+.vercel/
+
+# Environment & Secrets (NEVER commit)
+.env
+.env.local
+.env.*.local
+*firebase-adminsdk*.json
+service-account*.json
+
+# Logs & OS
+*.log
+.DS_Store
+Thumbs.db
+
+.vercel

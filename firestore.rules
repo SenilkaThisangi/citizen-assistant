@@ -1,0 +1,43 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Public read-only reference data (written only by Admin SDK / server)
+    match /services/{serviceId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /documentTypes/{docType} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /formTemplates/{templateId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /officeNotes/{noteId} {
+      allow read: if resource.data.status in ['verified', 'community_tip'];
+      allow write: if false;
+    }
+
+    // Private per-user data
+    match /users/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+
+      match /{subcollection}/{docId} {
+        allow read, write: if request.auth != null && request.auth.uid == uid;
+      }
+
+      match /profiles/{profileId}/{nested=**} {
+        allow read, write: if request.auth != null && request.auth.uid == uid;
+      }
+    }
+
+    // Server-only collections (qrSessions, unverifiedQueries)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

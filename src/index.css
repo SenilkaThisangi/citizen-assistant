@@ -1,0 +1,45 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Formal, bold corporate-civic palette */
+    --background: 216 26% 97%;      /* #F4F6F9 Cool Light Gray */
+    --foreground: 222 47% 11%;      /* #0F172A Deep Slate */
+
+    --card: 0 0% 100%;              /* #FFFFFF Crisp White */
+    --card-foreground: 222 47% 11%;
+
+    --primary: 209 63% 16%;         /* #0F2942 Deep Civic Navy */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 215 28% 17%;       /* #1E293B Strong Slate */
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 214 32% 91%;
+    --muted-foreground: 215 16% 42%;
+
+    --accent: 210 40% 94%;
+    --accent-foreground: 209 63% 16%;
+
+    --destructive: 0 74% 42%;       /* #B91C1C Bold Crimson */
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 214 32% 88%;          /* #E2E8F0 */
+    --input: 214 32% 88%;
+    --ring: 209 63% 16%;
+
+    --radius: 0.5rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+}
