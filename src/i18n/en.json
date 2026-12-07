@@ -77,6 +77,23 @@
     "saveForLater": "Save for Later",
     "resume": "Resume"
   },
+  "wallet": {
+    "heading": "Document Wallet",
+    "subtitle": "Scan once, reuse across every service",
+    "recheck": "Cross-Check",
+    "mismatchHeading": "{{count}} cross-document mismatch detected",
+    "scanTitle": "Scan or Upload a Document",
+    "autoDetectType": "Auto-detect document type",
+    "takePhoto": "Take Photo",
+    "uploadPhoto": "Upload Image",
+    "analyzing": "Checking document...",
+    "privacyNote": "Photos are compressed on your device and scheduled for automatic deletion after 30 days. AI flags possible issues — always confirm before visiting.",
+    "scanSuccess": "Document checked and saved",
+    "autoCompleted": "Auto-completed {{count}} journey step(s)!",
+    "crossCheckFound": "Found {{count}} potential mismatch(es) across documents.",
+    "crossCheckClean": "All documents match with no mismatches detected.",
+    "empty": "No documents scanned for this profile yet."
+  },
   "comingSoon": {
     "journeys": "My Journeys will be wired in Piece 3.",
     "wallet": "Document Wallet & Mismatch Checker will be wired in Piece 4.",

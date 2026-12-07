@@ -10,6 +10,7 @@ import { ServicesHomePage } from "@/features/guide/ServicesHomePage";
 import { ServicePage } from "@/features/guide/ServicePage";
 import { JourneysListPage } from "@/features/journeys/JourneysListPage";
 import { JourneyPage } from "@/features/journeys/JourneyPage";
+import { WalletPage } from "@/features/wallet/WalletPage";
 
 function AppRoutes() {
   const { user, loading } = useAuth();
@@ -36,15 +37,7 @@ function AppRoutes() {
         <Route path="/journey/:id" element={<JourneyPage />} />
         <Route path="/services" element={<ServicesHomePage />} />
         <Route path="/service/:serviceId" element={<ServicePage />} />
-        <Route
-          path="/wallet"
-          element={
-            <PlaceholderPage
-              title={t("nav.wallet")}
-              message={t("comingSoon.wallet")}
-            />
-          }
-        />
+        <Route path="/wallet" element={<WalletPage />} />
         <Route
           path="/letter"
           element={
