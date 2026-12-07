@@ -8,6 +8,8 @@ import { AppShell, PlaceholderPage } from "@/components/layout/AppShell";
 import { WelcomeLanding } from "@/features/auth/WelcomeLanding";
 import { ServicesHomePage } from "@/features/guide/ServicesHomePage";
 import { ServicePage } from "@/features/guide/ServicePage";
+import { JourneysListPage } from "@/features/journeys/JourneysListPage";
+import { JourneyPage } from "@/features/journeys/JourneyPage";
 
 function AppRoutes() {
   const { user, loading } = useAuth();
@@ -28,18 +30,12 @@ function AppRoutes() {
   return (
     <AppShell>
       <Routes>
-        <Route path="/" element={<Navigate to="/services" replace />} />
+        <Route path="/" element={<Navigate to="/journeys" replace />} />
+        <Route path="/journeys" element={<JourneysListPage />} />
+        <Route path="/journey/:profileId/:id" element={<JourneyPage />} />
+        <Route path="/journey/:id" element={<JourneyPage />} />
         <Route path="/services" element={<ServicesHomePage />} />
         <Route path="/service/:serviceId" element={<ServicePage />} />
-        <Route
-          path="/journeys"
-          element={
-            <PlaceholderPage
-              title={t("nav.journeys")}
-              message={t("comingSoon.journeys")}
-            />
-          }
-        />
         <Route
           path="/wallet"
           element={
@@ -76,7 +72,7 @@ function AppRoutes() {
             />
           }
         />
-        <Route path="*" element={<Navigate to="/services" replace />} />
+        <Route path="*" element={<Navigate to="/journeys" replace />} />
       </Routes>
     </AppShell>
   );

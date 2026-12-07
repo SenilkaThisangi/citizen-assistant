@@ -56,6 +56,27 @@
     "back": "ආපසු",
     "next": "ඊළඟ"
   },
+  "journeys": {
+    "heading": "මගේ ගමන්",
+    "newService": "සේවාවක් අරඹන්න",
+    "deadlineBanner": "අවසන් දිනය: {{date}}",
+    "wholeFamily": "මුළු පවුලම",
+    "active": "සක්‍රීය",
+    "saved": "සුරැකි",
+    "completed": "සම්පූර්ණයි",
+    "empty": "මෙම ලැයිස්තුවේ තවම ගමන් නොමැත.",
+    "browseServices": "රාජ්‍ය සේවා බලන්න",
+    "hasPrerequisite": "පූර්ව අවශ්‍යතාවක් ඇත",
+    "nextStepLabel": "ඊළඟ පියවර",
+    "openWallet": "ලේඛන පසුම්බිය විවෘත කරන්න",
+    "fillByVoice": "හඬින් පෝරමය පුරවන්න",
+    "markStepDone": "අවසන් ලෙස සලකුණු කරන්න",
+    "linkedPrerequisites": "පළමුව සම්පූර්ණ කළ යුතු ගමන",
+    "autoVerified": "ස්වයංක්‍රීයව තහවුරු විය",
+    "getCounterToken": "පෙර-තහවුරු කළ කවුළු ටෝකනය",
+    "saveForLater": "පසුවට සුරකින්න",
+    "resume": "නැවත අරඹන්න"
+  },
   "comingSoon": {
     "journeys": "My Journeys 3 වන කොටසේදී එක් කෙරේ.",
     "wallet": "ලේඛන පසුම්බිය 4 වන කොටසේදී එක් කෙරේ.",

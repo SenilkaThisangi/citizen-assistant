@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, type FormEvent } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import {
   collection,
@@ -46,6 +46,10 @@ export function ServicePage() {
   const { lang } = useLang();
   const { getIdToken } = useAuth();
   const { activeProfile } = useProfiles();
+  const navigate = useNavigate();
+
+  const [startingJourney, setStartingJourney] = useState(false);
+  const [startError, setStartError] = useState<string | null>(null);
 
   const [service, setService] = useState<ServiceRecord | null>(null);
   const [docTypes, setDocTypes] = useState<Record<string, DocumentType>>({});
@@ -153,6 +157,40 @@ export function ServicePage() {
       setQuestionIndex(questionIndex + 1);
     } else {
       setIntakeComplete(true);
+    }
+  }
+
+  async function handleStartJourney() {
+    if (!service || !resolvedRoute || !activeProfile) return;
+    setStartingJourney(true);
+    setStartError(null);
+    try {
+      const token = await getIdToken();
+      const res = await fetch("/api/start-journey", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          ...(token ? { Authorization: `Bearer ${token}` } : {})
+        },
+        body: JSON.stringify({
+          profileId: activeProfile.id,
+          serviceId: service.id,
+          routeId: resolvedRoute.id,
+          intakeAnswers: answers
+        })
+      });
+      const data = (await res.json()) as {
+        journeyId?: string;
+        error?: string;
+      };
+      if (!res.ok || !data.journeyId) {
+        throw new Error(data.error || "Could not start journey");
+      }
+      navigate(`/journey/${activeProfile.id}/${data.journeyId}`);
+    } catch (err) {
+      setStartError(err instanceof Error ? err.message : "Could not start journey");
+    } finally {
+      setStartingJourney(false);
     }
   }
 
@@ -552,18 +590,27 @@ export function ServicePage() {
             </div>
           )}
 
+          {startError && (
+            <div className="rounded-md border border-danger-border bg-danger-bg p-3 text-xs font-medium text-danger">
+              {startError}
+            </div>
+          )}
+
           <div className="sticky bottom-16 z-20 pt-2">
             <Button
               size="lg"
               className="w-full shadow-md"
-              onClick={() =>
-                alert(
-                  `Ready for Piece 3: startJourney(${service.id} / ${resolvedRoute.id}) for ${activeProfile?.displayName ?? "profile"}`
-                )
-              }
+              disabled={startingJourney || !activeProfile}
+              onClick={handleStartJourney}
             >
-              {t("services.startJourney")}
-              <ArrowRight className="h-4 w-4" />
+              {startingJourney ? (
+                <Loader2 className="h-4 w-4 animate-spin" />
+              ) : (
+                <>
+                  {t("services.startJourney")}
+                  <ArrowRight className="h-4 w-4" />
+                </>
+              )}
             </Button>
           </div>
         </div>

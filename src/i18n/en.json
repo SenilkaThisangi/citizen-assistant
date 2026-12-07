@@ -56,6 +56,27 @@
     "back": "Back",
     "next": "Next"
   },
+  "journeys": {
+    "heading": "My Journeys",
+    "newService": "Start Service",
+    "deadlineBanner": "Upcoming deadline: {{date}}",
+    "wholeFamily": "Whole Family",
+    "active": "Active",
+    "saved": "Saved",
+    "completed": "Completed",
+    "empty": "No journeys in this list yet.",
+    "browseServices": "Browse Government Services",
+    "hasPrerequisite": "Prerequisite linked",
+    "nextStepLabel": "Next step",
+    "openWallet": "Open Document Wallet",
+    "fillByVoice": "Fill Form by Voice",
+    "markStepDone": "Mark Done",
+    "linkedPrerequisites": "Required First (Linked Journey)",
+    "autoVerified": "Auto-verified",
+    "getCounterToken": "Pre-Verified Counter Token",
+    "saveForLater": "Save for Later",
+    "resume": "Resume"
+  },
   "comingSoon": {
     "journeys": "My Journeys will be wired in Piece 3.",
     "wallet": "Document Wallet & Mismatch Checker will be wired in Piece 4.",

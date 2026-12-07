@@ -169,6 +169,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             const Icon = item.icon;
             const active =
               location.pathname === item.to ||
+              (item.to === "/journeys" && location.pathname.startsWith("/journey/")) ||
               (item.to === "/services" && location.pathname.startsWith("/service/"));
             return (
               <Link
