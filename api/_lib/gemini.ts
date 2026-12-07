@@ -17,3 +17,28 @@ export function getGemini(): GoogleGenAI {
   client = new GoogleGenAI({ apiKey });
   return client;
 }
+
+function isRetryableError(err: unknown): boolean {
+  const msg = err instanceof Error ? err.message : String(err);
+  return msg.includes("503") || msg.includes("UNAVAILABLE") || msg.includes("overloaded");
+}
+
+export async function callGeminiWithRetry<T>(
+  fn: () => Promise<T>,
+  retries = 2
+): Promise<T> {
+  let lastErr: unknown;
+  for (let attempt = 0; attempt <= retries; attempt++) {
+    try {
+      return await fn();
+    } catch (err) {
+      lastErr = err;
+      if (attempt < retries && isRetryableError(err)) {
+        await new Promise((r) => setTimeout(r, 1000 * (attempt + 1)));
+        continue;
+      }
+      throw err;
+    }
+  }
+  throw lastErr;
+}

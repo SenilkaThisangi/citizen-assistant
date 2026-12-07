@@ -1,0 +1,573 @@
+import { useEffect, useMemo, useState, type FormEvent } from "react";
+import { Link, useParams } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+import {
+  collection,
+  doc,
+  getDoc,
+  getDocs,
+  query,
+  where
+} from "firebase/firestore";
+import {
+  AlertTriangle,
+  ArrowLeft,
+  ArrowRight,
+  Building2,
+  CheckCircle2,
+  Clock,
+  ExternalLink,
+  FileCheck2,
+  Loader2,
+  MapPin,
+  MessageSquarePlus
+} from "lucide-react";
+import { db } from "@/config/firebase";
+import { useAuth } from "@/context/AuthContext";
+import { useLang } from "@/context/LangContext";
+import { useProfiles } from "@/context/ProfileContext";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import {
+  getEffectiveDocumentsForRoute,
+  resolveServiceRoute
+} from "@shared/lk";
+import {
+  tField,
+  type DocumentType,
+  type OfficeNote,
+  type ServiceRecord
+} from "@shared/schemas";
+
+export function ServicePage() {
+  const { serviceId } = useParams<{ serviceId: string }>();
+  const { t } = useTranslation();
+  const { lang } = useLang();
+  const { getIdToken } = useAuth();
+  const { activeProfile } = useProfiles();
+
+  const [service, setService] = useState<ServiceRecord | null>(null);
+  const [docTypes, setDocTypes] = useState<Record<string, DocumentType>>({});
+  const [officeNotes, setOfficeNotes] = useState<OfficeNote[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  const [answers, setAnswers] = useState<Record<string, string>>({});
+  const [questionIndex, setQuestionIndex] = useState(0);
+  const [intakeComplete, setIntakeComplete] = useState(false);
+
+  const [showTipForm, setShowTipForm] = useState(false);
+  const [tipOffice, setTipOffice] = useState("");
+  const [tipDistrict, setTipDistrict] = useState("");
+  const [tipText, setTipText] = useState("");
+  const [tipSaving, setTipSaving] = useState(false);
+  const [tipSuccess, setTipSuccess] = useState(false);
+
+  useEffect(() => {
+    if (!db || !serviceId) {
+      setLoading(false);
+      return;
+    }
+
+    setLoading(true);
+    setAnswers({});
+    setQuestionIndex(0);
+    setIntakeComplete(false);
+
+    Promise.all([
+      getDoc(doc(db, "services", serviceId)),
+      getDocs(collection(db, "documentTypes")),
+      getDocs(
+        query(
+          collection(db, "officeNotes"),
+          where("serviceId", "==", serviceId),
+          where("status", "in", ["verified", "community_tip"])
+        )
+      )
+    ])
+      .then(([svcSnap, dtSnap, notesSnap]) => {
+        if (svcSnap.exists()) {
+          const data = svcSnap.data() as ServiceRecord;
+          setService(data);
+          if (!data.intakeQuestions || data.intakeQuestions.length === 0) {
+            setIntakeComplete(true);
+          }
+        } else {
+          setService(null);
+        }
+
+        const dtMap: Record<string, DocumentType> = {};
+        dtSnap.docs.forEach((d) => {
+          dtMap[d.id] = d.data() as DocumentType;
+        });
+        setDocTypes(dtMap);
+
+        setOfficeNotes(notesSnap.docs.map((d) => d.data() as OfficeNote));
+      })
+      .finally(() => setLoading(false));
+  }, [serviceId]);
+
+  useEffect(() => {
+    if (activeProfile?.walletFacts?.district && !tipDistrict) {
+      setTipDistrict(activeProfile.walletFacts.district);
+    }
+  }, [activeProfile, tipDistrict]);
+
+  const activeQuestions = useMemo(() => {
+    if (!service) return [];
+    return service.intakeQuestions.filter((q) => {
+      if (!q.when) return true;
+      return Object.entries(q.when).every(([k, v]) => answers[k] === v);
+    });
+  }, [service, answers]);
+
+  const resolvedRoute = useMemo(() => {
+    if (!service) return null;
+    return resolveServiceRoute(service, answers);
+  }, [service, answers]);
+
+  const effectiveDocs = useMemo(() => {
+    if (!resolvedRoute) return [];
+    return getEffectiveDocumentsForRoute(resolvedRoute, answers);
+  }, [resolvedRoute, answers]);
+
+  const sortedOfficeNotes = useMemo(() => {
+    const userDistrict = activeProfile?.walletFacts?.district?.toLowerCase() ?? "";
+    return [...officeNotes].sort((a, b) => {
+      const aMatch = a.district.toLowerCase() === userDistrict ? 1 : 0;
+      const bMatch = b.district.toLowerCase() === userDistrict ? 1 : 0;
+      return bMatch - aMatch;
+    });
+  }, [officeNotes, activeProfile]);
+
+  function handleSelectOption(questionId: string, value: string) {
+    const nextAnswers = { ...answers, [questionId]: value };
+    setAnswers(nextAnswers);
+
+    const nextVisible = (service?.intakeQuestions ?? []).filter((q) => {
+      if (!q.when) return true;
+      return Object.entries(q.when).every(([k, v]) => nextAnswers[k] === v);
+    });
+
+    if (questionIndex + 1 < nextVisible.length) {
+      setQuestionIndex(questionIndex + 1);
+    } else {
+      setIntakeComplete(true);
+    }
+  }
+
+  async function handleSubmitTip(e: FormEvent) {
+    e.preventDefault();
+    if (!serviceId || !tipOffice.trim() || !tipDistrict.trim() || !tipText.trim()) return;
+    setTipSaving(true);
+    try {
+      const token = await getIdToken();
+      const res = await fetch("/api/submit-office-note", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          ...(token ? { Authorization: `Bearer ${token}` } : {})
+        },
+        body: JSON.stringify({
+          serviceId,
+          district: tipDistrict,
+          officeName: tipOffice,
+          noteText: tipText,
+          lang
+        })
+      });
+      if (res.ok) {
+        setTipSuccess(true);
+        setTipOffice("");
+        setTipText("");
+        setShowTipForm(false);
+      }
+    } finally {
+      setTipSaving(false);
+    }
+  }
+
+  if (loading) {
+    return (
+      <div className="flex justify-center py-12">
+        <Loader2 className="h-6 w-6 animate-spin text-primary" />
+      </div>
+    );
+  }
+
+  if (!service) {
+    return (
+      <Card>
+        <CardContent className="p-6 text-center space-y-3">
+          <p className="font-semibold">Service not found.</p>
+          <Link to="/services">
+            <Button variant="outline">{t("services.back")}</Button>
+          </Link>
+        </CardContent>
+      </Card>
+    );
+  }
+
+  const currentQuestion = activeQuestions[questionIndex];
+
+  return (
+    <div className="space-y-5">
+      <Link
+        to="/services"
+        className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
+      >
+        <ArrowLeft className="h-4 w-4" />
+        {t("services.heading")}
+      </Link>
+
+      <div className="space-y-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <Badge variant="verified">
+            <CheckCircle2 className="h-3.5 w-3.5" />
+            {t("services.verified")} · {service.verifiedAt}
+          </Badge>
+          {service.needsLocalConfirmation.length > 0 && (
+            <Badge variant="warning">
+              <AlertTriangle className="h-3.5 w-3.5" />
+              {t("services.confirmLocally")}
+            </Badge>
+          )}
+        </div>
+        <h1 className="text-2xl font-bold leading-snug">
+          {tField(service.titles, lang)}
+        </h1>
+        <p className="text-sm text-muted-foreground">
+          {tField(service.summary, lang)}
+        </p>
+      </div>
+
+      {!intakeComplete && currentQuestion ? (
+        <Card className="border-primary/30 shadow-md">
+          <CardHeader>
+            <p className="text-xs font-semibold uppercase tracking-wide text-primary">
+              {t("services.intakeTitle")} ·{" "}
+              {t("services.stepOf", {
+                current: questionIndex + 1,
+                total: activeQuestions.length
+              })}
+            </p>
+            <CardTitle className="text-xl">
+              {tField(currentQuestion.text, lang)}
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-3">
+            {currentQuestion.options.map((opt) => (
+              <button
+                key={opt.value}
+                type="button"
+                onClick={() => handleSelectOption(currentQuestion.id, opt.value)}
+                className="flex w-full items-center justify-between rounded-md border border-border bg-card p-4 text-left text-base font-semibold transition-colors hover:border-primary hover:bg-accent"
+              >
+                <span>{tField(opt.label, lang)}</span>
+                <ArrowRight className="h-5 w-5 shrink-0 text-primary" />
+              </button>
+            ))}
+
+            {questionIndex > 0 && (
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => setQuestionIndex((i) => Math.max(0, i - 1))}
+              >
+                <ArrowLeft className="h-4 w-4" /> {t("services.back")}
+              </Button>
+            )}
+          </CardContent>
+        </Card>
+      ) : resolvedRoute ? (
+        <div className="space-y-4">
+          <Card className="border-primary bg-primary/5">
+            <CardContent className="flex flex-wrap items-start justify-between gap-3 p-5">
+              <div className="space-y-1">
+                <span className="text-xs font-bold uppercase tracking-wider text-primary">
+                  Recommended Route
+                </span>
+                <h2 className="text-lg font-bold">
+                  {tField(resolvedRoute.titles, lang)}
+                </h2>
+                {resolvedRoute.summary && (
+                  <p className="text-sm text-foreground/85">
+                    {tField(resolvedRoute.summary, lang)}
+                  </p>
+                )}
+              </div>
+              {service.intakeQuestions.length > 0 && (
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => {
+                    setQuestionIndex(0);
+                    setIntakeComplete(false);
+                  }}
+                >
+                  {t("services.changeAnswers")}
+                </Button>
+              )}
+            </CardContent>
+          </Card>
+
+          {resolvedRoute.prerequisites.length > 0 && (
+            <Card className="border-warning-border bg-warning-bg/50">
+              <CardHeader className="pb-2">
+                <CardTitle className="text-base text-warning">
+                  {t("services.prerequisites")}
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-2">
+                {resolvedRoute.prerequisites.map((preId) => (
+                  <Link
+                    key={preId}
+                    to={`/service/${preId}`}
+                    className="flex items-center justify-between rounded-md border border-warning-border bg-card p-3 text-sm font-semibold hover:bg-accent"
+                  >
+                    <span>{preId.replace(/_/g, " ").toUpperCase()}</span>
+                    <ArrowRight className="h-4 w-4 text-warning" />
+                  </Link>
+                ))}
+              </CardContent>
+            </Card>
+          )}
+
+          <Card>
+            <CardHeader className="pb-3">
+              <CardTitle className="flex items-center gap-2 text-base">
+                <FileCheck2 className="h-5 w-5 text-primary" />
+                {t("services.documents")}
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-2.5">
+              {effectiveDocs.map((reqDoc) => {
+                const dt = docTypes[reqDoc.docType];
+                return (
+                  <div
+                    key={reqDoc.docType}
+                    className="rounded-md border border-border p-3"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-semibold text-sm">
+                        {dt ? tField(dt.names, lang) : reqDoc.docType}
+                      </span>
+                      <Badge variant={reqDoc.mandatory ? "default" : "outline"}>
+                        {reqDoc.mandatory
+                          ? t("services.mandatory")
+                          : t("services.optional")}
+                      </Badge>
+                    </div>
+                    {reqDoc.notes && (
+                      <p className="mt-1 text-xs font-medium text-warning">
+                        {tField(reqDoc.notes, lang)}
+                      </p>
+                    )}
+                  </div>
+                );
+              })}
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader className="pb-3">
+              <CardTitle className="text-base">{t("services.steps")}</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-3">
+              {resolvedRoute.steps.map((step) => (
+                <div key={step.id} className="flex gap-3">
+                  <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground">
+                    {step.order}
+                  </div>
+                  <div className="space-y-0.5 text-sm">
+                    <p className="font-semibold">{tField(step.title, lang)}</p>
+                    <p className="text-muted-foreground">
+                      {tField(step.detail, lang)}
+                    </p>
+                    {step.office && (
+                      <p className="inline-flex items-center gap-1 text-xs font-medium text-primary">
+                        <Building2 className="h-3.5 w-3.5" />
+                        {tField(step.office, lang)}
+                      </p>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader className="pb-2">
+              <CardTitle className="flex items-center gap-2 text-base">
+                <Clock className="h-5 w-5 text-primary" />
+                {t("services.fees")}
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-2 text-sm">
+              <p className="font-semibold">
+                {resolvedRoute.fees.amountLkr === 0
+                  ? "Rs. 0 (Free)"
+                  : resolvedRoute.fees.amountLkr !== null
+                    ? `Rs. ${resolvedRoute.fees.amountLkr.toLocaleString()}`
+                    : t("services.confirmLocally")}
+              </p>
+              <p className="text-muted-foreground">
+                {tField(resolvedRoute.fees.notes, lang)}
+              </p>
+              <p className="text-xs font-medium text-foreground">
+                Processing time: {tField(resolvedRoute.processingTime, lang)}
+              </p>
+              {service.yearlyFields?.deadlineNote && (
+                <p className="rounded-md border border-warning-border bg-warning-bg p-2.5 text-xs font-medium text-warning">
+                  {tField(service.yearlyFields.deadlineNote, lang)}
+                </p>
+              )}
+              {resolvedRoute.appointmentUrl && (
+                <a
+                  href={resolvedRoute.appointmentUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-primary underline"
+                >
+                  {t("services.officialPortal")}
+                  <ExternalLink className="h-4 w-4" />
+                </a>
+              )}
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader className="flex flex-row items-center justify-between pb-3">
+              <CardTitle className="flex items-center gap-2 text-base">
+                <MapPin className="h-5 w-5 text-primary" />
+                {t("services.officeNotes")}
+              </CardTitle>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => setShowTipForm((s) => !s)}
+              >
+                <MessageSquarePlus className="h-4 w-4" />
+                {t("services.addTip")}
+              </Button>
+            </CardHeader>
+            <CardContent className="space-y-3">
+              {tipSuccess && (
+                <div className="rounded-md border border-verified-border bg-verified-bg p-2.5 text-xs font-medium text-verified">
+                  {t("services.tipSubmitted")}
+                </div>
+              )}
+
+              {showTipForm && (
+                <form
+                  onSubmit={handleSubmitTip}
+                  className="space-y-2.5 rounded-md border border-border bg-muted/40 p-3 text-sm"
+                >
+                  <input
+                    required
+                    value={tipDistrict}
+                    onChange={(e) => setTipDistrict(e.target.value)}
+                    placeholder="District (e.g. Kurunegala)"
+                    className="h-10 w-full rounded-md border border-input bg-card px-3"
+                  />
+                  <input
+                    required
+                    value={tipOffice}
+                    onChange={(e) => setTipOffice(e.target.value)}
+                    placeholder="Office name (e.g. Kurunegala DS Office)"
+                    className="h-10 w-full rounded-md border border-input bg-card px-3"
+                  />
+                  <textarea
+                    required
+                    rows={2}
+                    value={tipText}
+                    onChange={(e) => setTipText(e.target.value)}
+                    placeholder="What should others know before going?"
+                    className="w-full rounded-md border border-input bg-card p-3"
+                  />
+                  <Button type="submit" size="sm" disabled={tipSaving}>
+                    {tipSaving ? <Loader2 className="h-4 w-4 animate-spin" /> : t("services.submitTip")}
+                  </Button>
+                </form>
+              )}
+
+              {sortedOfficeNotes.length === 0 ? (
+                <p className="text-xs text-muted-foreground">
+                  No local office notes recorded for this service yet.
+                </p>
+              ) : (
+                sortedOfficeNotes.map((note) => {
+                  const matchesProfile =
+                    activeProfile?.walletFacts?.district?.toLowerCase() ===
+                    note.district.toLowerCase();
+                  return (
+                    <div
+                      key={note.id}
+                      className={`rounded-md border p-3 text-sm ${
+                        matchesProfile
+                          ? "border-primary/40 bg-primary/5"
+                          : "border-border bg-card"
+                      }`}
+                    >
+                      <div className="mb-1 flex flex-wrap items-center justify-between gap-2">
+                        <span className="font-semibold">
+                          {note.officeName} ({note.district})
+                        </span>
+                        <Badge
+                          variant={
+                            note.status === "verified" ? "verified" : "warning"
+                          }
+                        >
+                          {note.status === "verified"
+                            ? t("services.verifiedNote")
+                            : t("services.communityTip")}
+                        </Badge>
+                      </div>
+                      <p className="text-foreground/85">
+                        {tField(note.note, lang)}
+                      </p>
+                    </div>
+                  );
+                })
+              )}
+            </CardContent>
+          </Card>
+
+          {service.sources.length > 0 && (
+            <div className="space-y-1 text-xs text-muted-foreground">
+              <p className="font-semibold uppercase tracking-wide">
+                {t("services.sources")}
+              </p>
+              {service.sources.map((src, i) => (
+                <a
+                  key={i}
+                  href={src.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex items-center gap-1 text-primary hover:underline"
+                >
+                  {src.title} <ExternalLink className="h-3 w-3" />
+                </a>
+              ))}
+            </div>
+          )}
+
+          <div className="sticky bottom-16 z-20 pt-2">
+            <Button
+              size="lg"
+              className="w-full shadow-md"
+              onClick={() =>
+                alert(
+                  `Ready for Piece 3: startJourney(${service.id} / ${resolvedRoute.id}) for ${activeProfile?.displayName ?? "profile"}`
+                )
+              }
+            >
+              {t("services.startJourney")}
+              <ArrowRight className="h-4 w-4" />
+            </Button>
+          </div>
+        </div>
+      ) : null}
+    </div>
+  );
+}

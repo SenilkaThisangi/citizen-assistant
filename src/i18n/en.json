@@ -1,0 +1,66 @@
+{
+  "appName": "Citizen Service Assistant",
+  "tagline": "Get it right before you go.",
+  "nav": {
+    "journeys": "Journeys",
+    "services": "Services",
+    "wallet": "Wallet",
+    "letter": "Letter"
+  },
+  "menu": {
+    "officer": "Officer View",
+    "admin": "Admin Panel",
+    "resetDemo": "Reset Demo Data",
+    "signOut": "Sign Out"
+  },
+  "auth": {
+    "welcomeTitle": "Prepare once. Visit the office once.",
+    "welcomeBody": "Know the exact documents and route for Sri Lankan government services, check your documents for mismatches, and fill forms by voice in Sinhala, Tamil, or English.",
+    "tryDemo": "Try Demo (Nimali's Family)",
+    "signInGoogle": "Sign in with Google",
+    "demoNote": "Starts an isolated private session with synthetic sample profiles (Nimali, Thaththa, Kasun)."
+  },
+  "profile": {
+    "switch": "Family Profile",
+    "add": "Add family member",
+    "district": "District"
+  },
+  "services": {
+    "heading": "Government Services",
+    "searchPlaceholder": "Search or type what you need (e.g. police report, pension, DS-4)...",
+    "searchButton": "Find",
+    "searching": "Checking verified services...",
+    "allCategories": "All",
+    "verified": "Verified",
+    "unverified": "Unverified — confirm with office",
+    "unverifiedNotice": "This service is not in our verified knowledge base yet. Confirm all documents and fees with the relevant office before travelling.",
+    "intakeTitle": "Quick check to find your exact route",
+    "stepOf": "Question {{current}} of {{total}}",
+    "changeAnswers": "Change answers",
+    "prerequisites": "Required First (Linked Service)",
+    "documents": "Required Documents",
+    "mandatory": "Mandatory",
+    "optional": "If applicable",
+    "steps": "Step-by-Step Process",
+    "fees": "Fees & Processing Time",
+    "confirmLocally": "Confirm locally before paying",
+    "officialPortal": "Open Official Portal / Booking",
+    "officeNotes": "Local Office Notes",
+    "verifiedNote": "Verified office note",
+    "communityTip": "Community tip · confirm locally",
+    "addTip": "Share a tip for your office",
+    "submitTip": "Submit for review",
+    "tipSubmitted": "Thanks — your tip has been submitted for review.",
+    "sources": "Official Sources",
+    "startJourney": "Start this Journey",
+    "back": "Back",
+    "next": "Next"
+  },
+  "comingSoon": {
+    "journeys": "My Journeys will be wired in Piece 3.",
+    "wallet": "Document Wallet & Mismatch Checker will be wired in Piece 4.",
+    "letter": "Letter Explainer will be wired in Piece 6.",
+    "officer": "Officer Counter Token View will be wired in Piece 6.",
+    "admin": "Admin Service Onboarding will be wired in Piece 6."
+  }
+}
