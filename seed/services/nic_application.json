@@ -1,0 +1,131 @@
+{
+  "id": "nic_application",
+  "status": "published",
+  "category": "identity",
+  "titles": {
+    "en": "National Identity Card (NIC)",
+    "si": "ජාතික හැඳුනුම්පත (NIC)",
+    "ta": "தேசிய அடையாள அட்டை (NIC)"
+  },
+  "summary": {
+    "en": "Apply for a first-time NIC (age 15+) or replace a lost NIC through the Department for Registration of Persons (DRP).",
+    "si": "පුද්ගලයන් ලියාපදිංචි කිරීමේ දෙපාර්තමේන්තුව හරහා පළමු වරට NIC (වයස 15+) හෝ නැති වූ NIC නැවත ලබා ගැනීම.",
+    "ta": "ஆட்பதிவுத் திணைக்களம் மூலம் முதன்முறை NIC (வயது 15+) அல்லது தொலைந்த NIC க்கு விண்ணப்பித்தல்."
+  },
+  "intakeQuestions": [
+    {
+      "id": "application_type",
+      "text": {
+        "en": "Are you applying for a first-time NIC or replacing a lost one?",
+        "si": "ඔබ පළමු වරට NIC ඉල්ලුම් කරන්නේද නැති වූ එකක් වෙනුවටද?",
+        "ta": "முதன்முறை NIC க்கா அல்லது தொலைந்த NIC க்கு மாற்றாகவா விண்ணப்பிக்கிறீர்கள்?"
+      },
+      "options": [
+        { "value": "first_time", "label": { "en": "First-time NIC (age 15+)", "si": "පළමු වරට NIC (වයස 15+)", "ta": "முதன்முறை NIC (வயது 15+)" } },
+        { "value": "lost", "label": { "en": "Lost NIC replacement", "si": "නැති වූ NIC නැවත ලබා ගැනීම", "ta": "தொலைந்த NIC மாற்று" } }
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "id": "first_time",
+      "when": { "application_type": "first_time" },
+      "titles": {
+        "en": "First-Time NIC Application (Form D.R.P/1,7,8)",
+        "si": "පළමු වරට NIC අයදුම්පත (D.R.P/1,7,8)",
+        "ta": "முதன்முறை NIC விண்ணப்பம் (D.R.P/1,7,8)"
+      },
+      "prerequisites": [],
+      "requiredDocuments": [
+        { "docType": "birth_cert", "mandatory": true },
+        { "docType": "icao_photo", "mandatory": true, "maxAgeDays": 180 }
+      ],
+      "conditionalDocuments": [],
+      "steps": [
+        {
+          "id": "nic_1_1",
+          "order": 1,
+          "type": "document",
+          "docTypes": ["birth_cert", "icao_photo"],
+          "title": { "en": "Prepare Birth Certificate & ICAO photo receipt", "si": "උප්පැන්න සහතිකය සහ ICAO ඡායාරූප රිසිට්පත සූදානම් කරන්න", "ta": "பிறப்புச் சான்றிதழ் மற்றும் ICAO புகைப்பட ரசீதைத் தயார் செய்யவும்" },
+          "detail": { "en": "Photo must be taken at an approved studio within the last 6 months.", "si": "ඡායාරූපය අනුමත චිත්‍රාගාරයකින් මාස 6ක් ඇතුළත ගත් එකක් විය යුතුය.", "ta": "புகைப்படம் கடந்த 6 மாதங்களுக்குள் எடுக்கப்பட்டதாக இருக்க வேண்டும்." }
+        },
+        {
+          "id": "nic_1_2",
+          "order": 2,
+          "type": "visit",
+          "title": { "en": "Certify Form D.R.P/1,7,8 (School Principal or GN + DS)", "si": "D.R.P/1,7,8 පෝරමය සහතික කරගන්න", "ta": "D.R.P/1,7,8 படிவத்தைச் சான்றளிக்கவும்" },
+          "detail": { "en": "School applicants certify via Principal. Non-school applicants must certify via GN with mandatory Divisional Secretary counter-signature.", "si": "පාසල් අයදුම්කරුවන් විදුහල්පති මගින්ද, අනෙක් අය ග්‍රාම නිලධාරී සහ ප්‍රා.ලේ. අනුඅත්සන මගින්ද සහතික කළ යුතුය.", "ta": "பள்ளி விண்ணப்பதாரர்கள் அதிபர் மூலமும், மற்றவர்கள் கிராம அலுவலர் மற்றும் பிரதேச செயலாளர் மேலொப்பத்துடனும் சான்றளிக்க வேண்டும்." },
+          "office": { "en": "School / GN & Divisional Secretariat", "si": "පාසල / ග්‍රාම නිලධාරී සහ ප්‍රා.ලේ. කාර්යාලය", "ta": "பள்ளி / கிராம அலுவலர் மற்றும் பிரதேச செயலகம்" }
+        },
+        {
+          "id": "nic_1_3",
+          "order": 3,
+          "type": "visit",
+          "title": { "en": "Submit via certifying officer (or Battaramulla/Galle for 1-day)", "si": "සහතික කළ නිලධාරියා මගින් හෝ එක්දින සේවාවට භාර දෙන්න", "ta": "சான்றளிக்கும் அதிகாரி அல்லது ஒருநாள் சேவை மூலம் சமர்ப்பிக்கவும்" },
+          "detail": { "en": "Normal service posts the card. One-day service is available at DRP Head Office (Battaramulla, 7:30 am–12:30 pm) or Galle Provincial Office.", "si": "සාමාන්‍ය සේවාව තැපෑලෙන් එවනු ලැබේ. එක්දින සේවාව බත්තරමුල්ල හෝ ගාල්ල කාර්යාලයේදී ලබා ගත හැකිය.", "ta": "சாதாரண சேவை தபாலில் அனுப்பப்படும். ஒருநாள் சேவை பத்தரமுல்ல அல்லது காலி அலுவலகத்தில் உள்ளது." },
+          "office": { "en": "Department for Registration of Persons (DRP)", "si": "පුද්ගලයන් ලියාපදිංචි කිරීමේ දෙපාර්තමේන්තුව", "ta": "ஆட்பதிவுத் திணைக்களம்" }
+        }
+      ],
+      "fees": {
+        "amountLkr": 200,
+        "notes": { "en": "Rs. 200 normal · Rs. 2,000 one-day service · Rs. 2,500 late penalty if not applied within 1 year of turning 15.", "si": "සාමාන්‍ය රු. 200 · එක්දින රු. 2,000 · වයස 15 සම්පූර්ණ වී වසරක් ඇතුළත අයදුම් නොකළේ නම් දඩය රු. 2,500.", "ta": "சாதாரணம் ரூ. 200 · ஒருநாள் ரூ. 2,000 · தாமதக் கட்டணம் ரூ. 2,500." }
+      },
+      "processingTime": { "en": "Posted (normal) or same day (Battaramulla/Galle)", "si": "තැපෑලෙන් (සාමාන්‍ය) හෝ එදිනම (එක්දින)", "ta": "தபால் மூலம் அல்லது அதே நாளில் (ஒருநாள்)" }
+    },
+    {
+      "id": "lost_replacement",
+      "when": { "application_type": "lost" },
+      "titles": {
+        "en": "Lost NIC Replacement",
+        "si": "නැති වූ NIC නැවත ලබා ගැනීම",
+        "ta": "தொலைந்த NIC மாற்று விண்ணப்பம்"
+      },
+      "prerequisites": [],
+      "requiredDocuments": [
+        { "docType": "police_complaint", "mandatory": true },
+        { "docType": "birth_cert", "mandatory": true },
+        { "docType": "icao_photo", "mandatory": true, "maxAgeDays": 180 }
+      ],
+      "conditionalDocuments": [],
+      "steps": [
+        {
+          "id": "nic_l_1",
+          "order": 1,
+          "type": "visit",
+          "title": { "en": "Report lost NIC at the nearest police station first", "si": "පළමුව ළඟම පොලිස් ස්ථානයේ පැමිණිල්ලක් දමන්න", "ta": "முதலில் அருகிலுள்ள பொலிஸ் நிலையத்தில் முறைப்பாடு செய்யவும்" },
+          "detail": { "en": "Obtain the original police complaint copy — it is mandatory for replacement.", "si": "මුල් පොලිස් පැමිණිලි පිටපත ලබා ගන්න.", "ta": "அசல் பொலிஸ் முறைப்பாட்டுப் பிரதியைப் பெறவும்." },
+          "office": { "en": "Nearest Police Station", "si": "ළඟම පොලිස් ස්ථානය", "ta": "அருகிலுள்ள பொலிஸ் நிலையம்" }
+        },
+        {
+          "id": "nic_l_2",
+          "order": 2,
+          "type": "document",
+          "docTypes": ["police_complaint", "birth_cert", "icao_photo"],
+          "title": { "en": "Scan police complaint, birth certificate & ICAO photo", "si": "පොලිස් පැමිණිල්ල, උප්පැන්න සහතිකය සහ ඡායාරූප රිසිට්පත ස්කෑන් කරන්න", "ta": "பொலிஸ் முறைப்பாடு, பிறப்புச் சான்றிதழ் மற்றும் புகைப்பட ரசீதை ஸ்கேன் செய்யவும்" },
+          "detail": { "en": "Ensure all originals are ready for GN and DS certification.", "si": "ග්‍රාම නිලධාරී සහ ප්‍රා.ලේ. සහතික කිරීම සඳහා මුල් පිටපත් සූදානම් කරන්න.", "ta": "கிராம அலுவலர் மற்றும் பிரதேச செயலாளர் சான்றளிப்பிற்கு அசல் ஆவணங்களைத் தயார் செய்யவும்." }
+        },
+        {
+          "id": "nic_l_3",
+          "order": 3,
+          "type": "visit",
+          "title": { "en": "Certify Form D.R.P/1,7,8 via GN & Divisional Secretary", "si": "ග්‍රාම නිලධාරී සහ ප්‍රා.ලේ. මගින් D.R.P/1,7,8 සහතික කරගන්න", "ta": "கிராம அலுவலர் மற்றும் பிரதேச செயலாளர் மூலம் படிவத்தைச் சான்றளிக்கவும்" },
+          "detail": { "en": "Submit for normal service or visit Battaramulla/Galle for one-day service.", "si": "සාමාන්‍ය සේවාවට භාර දෙන්න හෝ එක්දින සේවාවට බත්තරමුල්ල/ගාල්ලට යන්න.", "ta": "சாதாரண சேவை அல்லது ஒருநாள் சேவைக்கு பத்தரமுல்ல/காலி செல்லவும்." },
+          "office": { "en": "GN & Divisional Secretariat / DRP", "si": "ග්‍රාම නිලධාරී සහ ප්‍රා.ලේ. / DRP", "ta": "கிராம அலுவலர் மற்றும் பிரதேச செயலகம் / DRP" }
+        }
+      ],
+      "fees": {
+        "amountLkr": 1000,
+        "notes": { "en": "Rs. 1,000 (+ Rs. 120 registered post for normal service). Confirm if SLUDI rollout changed fees.", "si": "රු. 1,000 (+ සාමාන්‍ය සේවාවට ලියාපදිංචි තැපැල් රු. 120).", "ta": "ரூ. 1,000 (+ சாதாரண சேவைக்கு பதிவுத் தபால் ரூ. 120)." }
+      },
+      "processingTime": { "en": "Posted (normal) or same day (one-day)", "si": "තැපෑලෙන් හෝ එදිනම", "ta": "தபால் மூலம் அல்லது அதே நாளில்" }
+    }
+  ],
+  "sources": [
+    { "title": "Department for Registration of Persons — Normal Service", "url": "https://drp.gov.lk/en/normal.php" }
+  ],
+  "needsLocalConfirmation": ["sludi_updates"],
+  "verifiedBy": "Team Research",
+  "verifiedAt": "2026-12-02",
+  "version": 1
+}

@@ -8,7 +8,9 @@
     "dev:full": "vercel dev",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test:lk": "npx tsx scripts/test-lk.ts",
+    "seed": "npx tsx scripts/seed-firestore.ts"
   },
   "dependencies": {
     "@google/genai": "^1.0.0",

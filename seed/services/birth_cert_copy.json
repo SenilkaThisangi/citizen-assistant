@@ -1,0 +1,115 @@
+{
+  "id": "birth_cert_copy",
+  "status": "published",
+  "category": "civil",
+  "titles": {
+    "en": "Birth Certificate Certified Copy",
+    "si": "උප්පැන්න සහතිකයේ සහතික කළ පිටපතක්",
+    "ta": "பிறப்புச் சான்றிதழ் உறுதிப்படுத்தப்பட்ட பிரதி"
+  },
+  "summary": {
+    "en": "Request an official certified copy online via eBMD or in person at a Divisional Secretariat. Knowing your certificate number saves the search fee.",
+    "si": "eBMD හරහා අන්තර්ජාලයෙන් හෝ ප්‍රාදේශීය ලේකම් කාර්යාලයෙන් උප්පැන්න සහතික පිටපතක් ලබා ගන්න. සහතික අංකය දැන සිටීමෙන් සෙවුම් ගාස්තුව ඉතිරි වේ.",
+    "ta": "eBMD மூலம் இணையவழி அல்லது பிரதேச செயலகத்தில் நேரில் பிறப்புச் சான்றிதழ் பிரதி பெறவும். சான்றிதழ் எண் தெரிந்தால் தேடல் கட்டணம் மிச்சமாகும்."
+  },
+  "intakeQuestions": [
+    {
+      "id": "know_cert_number",
+      "text": {
+        "en": "Do you know the certificate number and registration date (or have an old copy)?",
+        "si": "ඔබට සහතික අංකය සහ ලියාපදිංචි දිනය (හෝ පැරණි පිටපතක්) තිබේද?",
+        "ta": "சான்றிதழ் எண் மற்றும் பதிவுத் திகதி (அல்லது பழைய பிரதி) உள்ளதா?"
+      },
+      "options": [
+        { "value": "yes", "label": { "en": "Yes — I have the number / old copy (Rs. 120)", "si": "ඔව් — අංකය / පැරණි පිටපත තිබේ (රු. 120)", "ta": "ஆம் — எண் / பழைய பிரதி உள்ளது (ரூ. 120)" } },
+        { "value": "no", "label": { "en": "No — needs a registry search (Rs. 250)", "si": "නැත — සෙවුමක් අවශ්‍යයි (රු. 250)", "ta": "இல்லை — பதிவுத் தேடல் தேவை (ரூ. 250)" } }
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "id": "ebmd_or_any_ds",
+      "when": { "know_cert_number": "yes" },
+      "titles": {
+        "en": "Fast Route — Online (eBMD) or Any DS One-Day Service",
+        "si": "වේගවත් ක්‍රමය — අන්තර්ජාලයෙන් (eBMD) හෝ ඕනෑම ප්‍රා.ලේ. කාර්යාලයකින්",
+        "ta": "விரைவு முறை — இணையவழி (eBMD) அல்லது எந்த பிரதேச செயலகத்திலும்"
+      },
+      "prerequisites": [],
+      "requiredDocuments": [
+        { "docType": "birth_cert", "mandatory": false, "notes": { "en": "Scan your old copy so the app extracts the registration number and date.", "si": "ලියාපදිංචි අංකය සහ දිනය ලබා ගැනීමට පැරණි පිටපත ස්කෑන් කරන්න.", "ta": "பதிவு எண் மற்றும் திகதியைப் பெற பழைய பிரதியை ஸ்கேன் செய்யவும்." } },
+        { "docType": "nic", "mandatory": true }
+      ],
+      "conditionalDocuments": [],
+      "steps": [
+        {
+          "id": "bc_1",
+          "order": 1,
+          "type": "document",
+          "docTypes": ["nic"],
+          "title": { "en": "Prepare NIC & old birth certificate details", "si": "NIC සහ පැරණි උප්පැන්න විස්තර සූදානම් කරන්න", "ta": "NIC மற்றும் பழைய பிறப்புச் சான்றிதழ் விவரங்களைத் தயார் செய்யவும்" },
+          "detail": { "en": "Keep the certificate number, registration date, and district ready.", "si": "සහතික අංකය, ලියාපදිංචි දිනය සහ දිස්ත්‍රික්කය සූදානම් කරගන්න.", "ta": "சான்றிதழ் எண், பதிவுத் திகதி மற்றும் மாவட்டத்தைத் தயார் செய்யவும்." }
+        },
+        {
+          "id": "bc_2",
+          "order": 2,
+          "type": "manual",
+          "title": { "en": "Request via eBMD online or visit any DS Registrar Division", "si": "eBMD හරහා අන්තර්ජාලයෙන් හෝ ඕනෑම ප්‍රා.ලේ. කාර්යාලයකින් ඉල්ලුම් කරන්න", "ta": "eBMD இணையவழி அல்லது எந்த பிரதேச செயலகத்திலும் விண்ணப்பிக்கவும்" },
+          "detail": { "en": "If the record is in eBMD, any DS office can issue it same-day. If not in eBMD, apply at the original registering DS office.", "si": "වාර්තාව eBMD පද්ධතියේ ඇත්නම් ඕනෑම ප්‍රා.ලේ. කාර්යාලයකින් එදිනම ලබා ගත හැකිය.", "ta": "eBMD இல் இருந்தால் எந்த பிரதேச செயலகத்திலும் அதே நாளில் பெறலாம்." },
+          "office": { "en": "Divisional Secretariat — Registrar Division", "si": "ප්‍රාදේශීය ලේකම් කාර්යාලය — රෙජිස්ට්‍රාර් අංශය", "ta": "பிரதேச செயலகம் — பதிவாளர் பிரிவு" }
+        }
+      ],
+      "fees": {
+        "amountLkr": 120,
+        "notes": { "en": "Rs. 120 per copy when certificate number and registration date are known.", "si": "සහතික අංකය සහ දිනය දන්නා විට පිටපතකට රු. 120.", "ta": "சான்றிதழ் எண் மற்றும் திகதி தெரிந்தால் ஒரு பிரதிக்கு ரூ. 120." }
+      },
+      "processingTime": { "en": "One-day service (if in eBMD)", "si": "එක්දින සේවාව (eBMD හි ඇත්නම්)", "ta": "ஒருநாள் சேவை (eBMD இல் இருந்தால்)" },
+      "appointmentUrl": "https://online.ebmd.rgd.gov.lk"
+    },
+    {
+      "id": "registry_search",
+      "when": { "know_cert_number": "no" },
+      "titles": {
+        "en": "Registry Search Route (Original Registering DS Office)",
+        "si": "ලේඛන සෙවුම් ක්‍රමය (මුලින් ලියාපදිංචි කළ ප්‍රා.ලේ. කාර්යාලය)",
+        "ta": "பதிவுத் தேடல் முறை (மூலப் பதிவு பிரதேச செயலகம்)"
+      },
+      "prerequisites": [],
+      "requiredDocuments": [
+        { "docType": "nic", "mandatory": true }
+      ],
+      "conditionalDocuments": [],
+      "steps": [
+        {
+          "id": "bc_s_1",
+          "order": 1,
+          "type": "document",
+          "docTypes": ["nic"],
+          "title": { "en": "Gather approximate birth year, hospital/place & parents' names", "si": "ආසන්න උපන් වර්ෂය, රෝහල/ස්ථානය සහ දෙමාපියන්ගේ නම් සූදානම් කරන්න", "ta": "தோராயமான பிறந்த ஆண்டு, இடம் மற்றும் பெற்றோர் பெயர்களைத் தயார் செய்யவும்" },
+          "detail": { "en": "The Registrar Division can search up to 2 years of records around the given date.", "si": "ලබා දෙන දිනය වටා වසර 2ක් දක්වා ලේඛන සෙවිය හැකිය.", "ta": "வழங்கப்பட்ட திகதியைச் சுற்றி 2 ஆண்டுகள் வரை பதிவுகளைத் தேடலாம்." }
+        },
+        {
+          "id": "bc_s_2",
+          "order": 2,
+          "type": "visit",
+          "title": { "en": "Apply at the Divisional Secretariat where the birth was registered", "si": "උපත ලියාපදිංචි කළ ප්‍රාදේශීය ලේකම් කාර්යාලයට අයදුම් කරන්න", "ta": "பிறப்பு பதிவு செய்யப்பட்ட பிரதேச செயலகத்தில் விண்ணப்பிக்கவும்" },
+          "detail": { "en": "Request a registry search form at the Registrar Division and pay Rs. 250 (Rs. 120 per extra copy).", "si": "රෙජිස්ට්‍රාර් අංශයෙන් සෙවුම් අයදුම්පත ලබාගෙන රු. 250 ගෙවන්න.", "ta": "பதிவாளர் பிரிவில் தேடல் படிவத்தைப் பெற்று ரூ. 250 செலுத்தவும்." },
+          "office": { "en": "Original Registering Divisional Secretariat", "si": "මුලින් ලියාපදිංචි කළ ප්‍රාදේශීය ලේකම් කාර්යාලය", "ta": "மூலப் பதிவு பிரதேச செயலகம்" }
+        }
+      ],
+      "fees": {
+        "amountLkr": 250,
+        "notes": { "en": "Rs. 250 for a search covering up to 2 years of records, plus Rs. 120 per extra copy.", "si": "වසර 2ක් දක්වා සෙවුමකට රු. 250 (අමතර පිටපතකට රු. 120).", "ta": "2 ஆண்டு தேடலுக்கு ரூ. 250, கூடுதல் பிரதிக்கு ரூ. 120." }
+      },
+      "processingTime": { "en": "Depends on archive search", "si": "ලේඛන සෙවුම මත රඳා පවතී", "ta": "பதிவுத் தேடலைப் பொறுத்தது" }
+    }
+  ],
+  "sources": [
+    { "title": "Registrar General's Department — Birth Certificate Copies", "url": "https://rgd.gov.lk/web/index.php/en/services/civil-registration/birth/obtain-certified-copies-translations" },
+    { "title": "eBMD Online Request Portal", "url": "https://online.ebmd.rgd.gov.lk" }
+  ],
+  "needsLocalConfirmation": [],
+  "verifiedBy": "Team Research",
+  "verifiedAt": "2026-12-02",
+  "version": 1
+}

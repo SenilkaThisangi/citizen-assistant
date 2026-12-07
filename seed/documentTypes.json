@@ -1,0 +1,145 @@
+[
+  {
+    "id": "nic",
+    "names": {
+      "en": "National Identity Card (NIC)",
+      "si": "ජාතික හැඳුනුම්පත (NIC)",
+      "ta": "தேசிய அடையாள அட்டை (NIC)"
+    },
+    "icon": "id-card",
+    "extractFields": ["fullName", "nicNumber", "address", "dob"],
+    "rules": { "mustMatch": ["fullName", "address"] }
+  },
+  {
+    "id": "birth_cert",
+    "names": {
+      "en": "Birth Certificate",
+      "si": "උප්පැන්න සහතිකය",
+      "ta": "பிறப்புச் சான்றிதழ்"
+    },
+    "icon": "file-text",
+    "extractFields": ["fullName", "dob", "registrationNumber", "registrationDate"],
+    "rules": { "mustMatch": ["fullName"] }
+  },
+  {
+    "id": "passport",
+    "names": {
+      "en": "Sri Lankan Passport",
+      "si": "ශ්‍රී ලංකා විදේශ ගමන් බලපත්‍රය",
+      "ta": "இலங்கை கடவுச்சீட்டு"
+    },
+    "icon": "book-open",
+    "extractFields": ["fullName", "passportNumber", "nicNumber", "expiryDate"],
+    "rules": { "mustMatch": ["fullName"] }
+  },
+  {
+    "id": "gn_residence_cert",
+    "names": {
+      "en": "GN Residence & Character Certificate (DS-4)",
+      "si": "ග්‍රාම නිලධාරී පදිංචි හා චරිත සහතිකය (DS-4)",
+      "ta": "கிராம அலுவலர் வதிவிட மற்றும் நன்னடத்தைச் சான்றிதழ் (DS-4)"
+    },
+    "icon": "badge-check",
+    "extractFields": ["fullName", "nicNumber", "address", "gnDivision", "issueDate"],
+    "rules": { "maxAgeDays": 180, "mustMatch": ["fullName", "address"] }
+  },
+  {
+    "id": "electoral_register",
+    "names": {
+      "en": "Electoral Register Extract / Utility Bill",
+      "si": "ඡන්ද හිමි නාමලේඛනය / විදුලි හෝ ජල බිල්පත",
+      "ta": "வாக்காளர் இடாப்பு / மின்சார அல்லது நீர் கட்டணப் பற்றுச்சீட்டு"
+    },
+    "icon": "home",
+    "extractFields": ["fullName", "address", "issueDate"],
+    "rules": { "maxAgeDays": 90, "mustMatch": ["address"] }
+  },
+  {
+    "id": "unmarried_affidavit",
+    "names": {
+      "en": "Unmarried Status Affidavit",
+      "si": "අවිවාහක බව තහවුරු කරන දිවුරුම් ප්‍රකාශය",
+      "ta": "திருமணமாகாதவர் என உறுதிப்படுத்தும் சத்தியக்கடதாசி"
+    },
+    "icon": "scale",
+    "extractFields": ["fullName", "nicNumber", "issueDate"],
+    "rules": { "mustMatch": ["fullName"] }
+  },
+  {
+    "id": "marriage_cert",
+    "names": {
+      "en": "Original Marriage Certificate",
+      "si": "මුල් විවාහ සහතිකය",
+      "ta": "அசல் திருமணச் சான்றிதழ்"
+    },
+    "icon": "heart",
+    "extractFields": ["fullName", "spouseName", "registrationDate"],
+    "rules": { "mustMatch": ["fullName"] }
+  },
+  {
+    "id": "spouse_death_cert",
+    "names": {
+      "en": "Original Death Certificate of Spouse",
+      "si": "කලත්‍රයාගේ මුල් මරණ සහතිකය",
+      "ta": "துணைவரின் அசல் இறப்புச் சான்றிதழ்"
+    },
+    "icon": "file-minus",
+    "extractFields": ["fullName", "issueDate"],
+    "rules": { "mustMatch": [] }
+  },
+  {
+    "id": "divorce_decree",
+    "names": {
+      "en": "Original Divorce Decree",
+      "si": "මුල් දික්කසාද තීන්දු ප්‍රකාශය",
+      "ta": "அசல் விவாகரத்துத் தீர்ப்பு"
+    },
+    "icon": "file-warning",
+    "extractFields": ["fullName", "issueDate"],
+    "rules": { "mustMatch": ["fullName"] }
+  },
+  {
+    "id": "name_affidavit",
+    "names": {
+      "en": "Name Mismatch Affidavit (Attorney / JP)",
+      "si": "නම වෙනස් වීම පිළිබඳ දිවුරුම් ප්‍රකාශය",
+      "ta": "பெயர் வேறுபாட்டிற்கான சத்தியக்கடதாசி"
+    },
+    "icon": "file-signature",
+    "extractFields": ["fullName", "nicNumber", "issueDate"],
+    "rules": { "mustMatch": [] }
+  },
+  {
+    "id": "police_complaint",
+    "names": {
+      "en": "Original Police Complaint (Lost NIC)",
+      "si": "මුල් පොලිස් පැමිණිල්ල (නැති වූ NIC)",
+      "ta": "அசல் பொலிஸ் முறைப்பாடு (தொலைந்த NIC)"
+    },
+    "icon": "shield-alert",
+    "extractFields": ["fullName", "nicNumber", "issueDate"],
+    "rules": { "mustMatch": ["fullName"] }
+  },
+  {
+    "id": "icao_photo",
+    "names": {
+      "en": "ICAO Standard Photo Receipt (within 6 months)",
+      "si": "ICAO ප්‍රමිති ඡායාරූප රිසිට්පත (මාස 6ක් ඇතුළත)",
+      "ta": "ICAO தர புகைப்பட ரசீது (6 மாதங்களுக்குள்)"
+    },
+    "icon": "camera",
+    "extractFields": ["issueDate"],
+    "rules": { "maxAgeDays": 180, "mustMatch": [] }
+  },
+  {
+    "id": "pension_letter",
+    "names": {
+      "en": "Department of Pensions Letter / Pension ID",
+      "si": "විශ්‍රාම වැටුප් දෙපාර්තමේන්තු ලිපිය / විශ්‍රාම අංකය",
+      "ta": "ஓய்வூதியத் திணைக்களக் கடிதம் / ஓய்வூதிய எண்"
+    },
+    "icon": "mail",
+    "extractFields": ["fullName", "nicNumber", "pensionId"],
+    "rules": { "mustMatch": ["fullName"] }
+  }
+]

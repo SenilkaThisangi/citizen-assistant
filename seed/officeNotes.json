@@ -1,0 +1,54 @@
+[
+  {
+    "id": "note_kurunegala_ds4",
+    "serviceId": "gn_residence_character",
+    "district": "Kurunegala",
+    "officeName": "Kurunegala Divisional Secretariat & GN Offices",
+    "note": {
+      "en": "Bring 2 photocopies of your NIC along with the original. Most GN offices accept DS-4 requests on Tuesday, Thursday, and Saturday mornings.",
+      "si": "මුල් NIC සමඟ ඡායාපිටපත් 2ක් රැගෙන යන්න. බොහෝ ග්‍රාම නිලධාරී කාර්යාල අඟහරුවාදා, බ්‍රහස්පතින්දා සහ සෙනසුරාදා පෙරවරුවේ DS-4 ඉල්ලීම් භාර ගනී.",
+      "ta": "அசல் NIC உடன் 2 நிழற்பிரதிகளை எடுத்துச் செல்லவும். பெரும்பாலான கிராம அலுவலர் அலுவலகங்கள் செவ்வாய், வியாழன் மற்றும் சனி காலைகளில் DS-4 விண்ணப்பங்களை ஏற்கும்."
+    },
+    "status": "verified",
+    "createdAt": "2026-12-02T00:00:00Z"
+  },
+  {
+    "id": "note_kurunegala_pension",
+    "serviceId": "pension_life_cert",
+    "district": "Kurunegala",
+    "officeName": "Kurunegala Divisional Secretariat — Pension Counter",
+    "note": {
+      "en": "Counter-signing closes at 3:00 PM on weekdays. Bring your NIC and keep the detached GN acknowledgement slip.",
+      "si": "සතියේ දිනවල පස්වරු 3.00 ට කවුළුව වැසේ. NIC රැගෙන යන්න; ග්‍රාම නිලධාරී භාරගැනීමේ කුවිතාන්සිය සුරැකිව තබා ගන්න.",
+      "ta": "வார நாட்களில் மாலை 3:00 மணிக்கு கவுண்டர் மூடப்படும். NIC ஐ கொண்டு வரவும்; கிராம அலுவலர் பற்றுச்சீட்டை பத்திரமாக வைத்திருக்கவும்."
+    },
+    "status": "verified",
+    "createdAt": "2026-12-02T00:00:00Z"
+  },
+  {
+    "id": "note_colombo_police_local",
+    "serviceId": "police_report",
+    "district": "Colombo",
+    "officeName": "Colombo Area Local Police Stations",
+    "note": {
+      "en": "Bring a clear photocopy of your GN certificate and NIC. Ask for a receipt with your collection date (usually 48 hours).",
+      "si": "ග්‍රාම නිලධාරී සහතිකයේ සහ NIC පැහැදිලි ඡායාපිටපත් රැගෙන යන්න. ලබා ගන්නා දිනය සඳහන් රිසිට්පතක් ඉල්ලා ගන්න (සාමාන්‍යයෙන් පැය 48).",
+      "ta": "கிராம அலுவலர் சான்றிதழ் மற்றும் NIC இன் தெளிவான நிழற்பிரதிகளை கொண்டு வரவும். பெற்றுக்கொள்ளும் திகதியுடன் கூடிய ரசீதை கேட்டுப் பெறவும் (பொதுவாக 48 மணிநேரம்)."
+    },
+    "status": "community_tip",
+    "createdAt": "2026-12-02T00:00:00Z"
+  },
+  {
+    "id": "note_kurunegala_passport",
+    "serviceId": "passport_application",
+    "district": "Kurunegala",
+    "officeName": "Kurunegala Regional Passport Office",
+    "note": {
+      "en": "Online appointment booking is mandatory before visiting the regional office (effective 29 Oct 2026).",
+      "si": "ප්‍රාදේශීය කාර්යාලයට පැමිණීමට පෙර අන්තර්ජාලයෙන් වේලාව වෙන් කිරීම අනිවාර්ය වේ (2026 ඔක්තෝබර් 29 සිට).",
+      "ta": "பிராந்திய அலுவலகத்திற்கு வருவதற்கு முன் இணையவழி முன்பதிவு கட்டாயமாகும் (29 அக் 2026 முதல்)."
+    },
+    "status": "verified",
+    "createdAt": "2026-12-02T00:00:00Z"
+  }
+]

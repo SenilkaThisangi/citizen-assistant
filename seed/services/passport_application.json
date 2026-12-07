@@ -1,0 +1,123 @@
+{
+  "id": "passport_application",
+  "status": "published",
+  "category": "travel",
+  "titles": {
+    "en": "Sri Lankan Passport (Ordinary, All Countries)",
+    "si": "ශ්‍රී ලංකා විදේශ ගමන් බලපත්‍රය (සියලුම රටවල්)",
+    "ta": "இலங்கை கடவுச்சீட்டு (அனைத்து நாடுகளும்)"
+  },
+  "summary": {
+    "en": "Apply online (age 16+ living in Sri Lanka) or in person with a mandatory appointment at Head Office or Regional Offices.",
+    "si": "අන්තර්ජාලයෙන් (වයස 16+) හෝ ප්‍රධාන / ප්‍රාදේශීය කාර්යාලයක වේලාව වෙන් කර අයදුම් කරන්න.",
+    "ta": "இணையவழி (வயது 16+) அல்லது தலைமை / பிராந்திய அலுவலகத்தில் கட்டாய முன்பதிவுடன் விண்ணப்பிக்கவும்."
+  },
+  "intakeQuestions": [
+    {
+      "id": "applicant_age",
+      "text": {
+        "en": "Is the applicant 16 or older and living in Sri Lanka?",
+        "si": "අයදුම්කරු වයස 16 හෝ ඊට වැඩි ශ්‍රී ලංකාවේ පදිංචිකරුවෙක්ද?",
+        "ta": "விண்ணப்பதாரர் 16 வயது அல்லது அதற்கு மேற்பட்டவராகவும் இலங்கையில் வசிப்பவராகவும் உள்ளாரா?"
+      },
+      "options": [
+        { "value": "16_plus", "label": { "en": "Yes (16+ — eligible for online route)", "si": "ඔව් (16+ — අන්තර්ජාල ක්‍රමයට සුදුසුයි)", "ta": "ஆம் (16+ — இணையவழி முறைக்குத் தகுதியானது)" } },
+        { "value": "under_16_or_special", "label": { "en": "No (under 16 or special case — in person)", "si": "නැත (16 ට අඩු හෝ විශේෂ අවස්ථා — පැමිණ අයදුම් කරන්න)", "ta": "இல்லை (16 க்குக் கீழ் அல்லது விசேட நிலை — நேரில்)" } }
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "id": "online_16_plus",
+      "when": { "applicant_age": "16_plus" },
+      "titles": {
+        "en": "Online Application + Biometrics Appointment",
+        "si": "අන්තර්ජාල අයදුම්පත + ඇඟිලි සලකුණු වේලාව වෙන් කිරීම",
+        "ta": "இணையவழி விண்ணப்பம் + கைரேகை முன்பதிவு"
+      },
+      "prerequisites": [],
+      "requiredDocuments": [
+        { "docType": "nic", "mandatory": true },
+        { "docType": "birth_cert", "mandatory": true }
+      ],
+      "conditionalDocuments": [],
+      "steps": [
+        {
+          "id": "pass_on_1",
+          "order": 1,
+          "type": "document",
+          "docTypes": ["nic", "birth_cert"],
+          "title": { "en": "Prepare NIC & Birth Certificate JPEGs (<5 MB each)", "si": "NIC සහ උප්පැන්න සහතිකයේ JPEG (<5 MB) සූදානම් කරන්න", "ta": "NIC மற்றும் பிறப்புச் சான்றிதழ் JPEG (<5 MB) தயார் செய்யவும்" },
+          "detail": { "en": "Application must be filled in English. Include marriage certificate if using married name.", "si": "අයදුම්පත ඉංග්‍රීසියෙන් පිරවිය යුතුය.", "ta": "விண்ணப்பம் ஆங்கிலத்தில் நிரப்பப்பட வேண்டும்." }
+        },
+        {
+          "id": "pass_on_2",
+          "order": 2,
+          "type": "manual",
+          "title": { "en": "Apply & pay online at immigration.gov.lk", "si": "immigration.gov.lk හරහා අයදුම් කර ගෙවන්න", "ta": "immigration.gov.lk இல் விண்ணப்பித்து பணம் செலுத்தவும்" },
+          "detail": { "en": "Choose Head Office, Regional Office, or a DS-DRP unit. Pay online by card or at Bank of Ceylon, then wait for the acknowledgement SMS.", "si": "ප්‍රධාන/ප්‍රාදේශීය කාර්යාලය හෝ DS-DRP ඒකකය තෝරා ගෙවීම් කර SMS පණිවිඩය ලැබෙන තෙක් රැඳී සිටින්න.", "ta": "அலுவலகத்தைத் தேர்ந்தெடுத்து பணம் செலுத்தி, உறுதிப்படுத்தல் SMS க்காகக் காத்திருக்கவும்." }
+        },
+        {
+          "id": "pass_on_3",
+          "order": 3,
+          "type": "visit",
+          "title": { "en": "Attend appointment with originals & registered phone", "si": "මුල් ලේඛන සහ ලියාපදිංචි දුරකථනය සමඟ පැමිණෙන්න", "ta": "அசல் ஆவணங்கள் மற்றும் பதிவு செய்யப்பட்ட தொலைபேசியுடன் செல்லவும்" },
+          "detail": { "en": "Bring appointment SMS, original Birth Certificate, original NIC, existing passport (if any). Fingerprints and photo captured at the office.", "si": "වේලාව වෙන් කළ SMS, මුල් උප්පැන්න සහතිකය, මුල් NIC රැගෙන යන්න.", "ta": "முன்பதிவு SMS, அசல் பிறப்புச் சான்றிதழ், அசல் NIC கொண்டு வரவும்." },
+          "office": { "en": "Selected Immigration / DS-DRP Office", "si": "තෝරාගත් ආගමන විගමන / DS-DRP කාර්යාලය", "ta": "தேர்ந்தெடுக்கப்பட்ட குடிவரவு / DS-DRP அலுவலகம்" }
+        }
+      ],
+      "fees": {
+        "amountLkr": 10000,
+        "notes": { "en": "Online route: Normal Rs. 10,000 (30 days post) · Urgent Rs. 15,000 (3-day courier). Confirm urgent fee on portal.", "si": "අන්තර්ජාල ක්‍රමය: සාමාන්‍ය රු. 10,000 (දින 30) · හදිසි රු. 15,000 (දින 3).", "ta": "இணையவழி: சாதாரணம் ரூ. 10,000 (30 நாட்கள்) · அவசரம் ரூ. 15,000 (3 நாட்கள்)." }
+      },
+      "processingTime": { "en": "3 days urgent (courier) · 30 days normal (post)", "si": "හදිසි දින 3 · සාමාන්‍ය දින 30", "ta": "அவசரம் 3 நாட்கள் · சாதாரணம் 30 நாட்கள்" },
+      "appointmentUrl": "https://www.immigration.gov.lk"
+    },
+    {
+      "id": "in_person",
+      "when": { "applicant_age": "under_16_or_special" },
+      "titles": {
+        "en": "In-Person Application (Head Office / Regional Offices)",
+        "si": "පැමිණ අයදුම් කිරීම (ප්‍රධාන / ප්‍රාදේශීය කාර්යාල)",
+        "ta": "நேரில் விண்ணப்பித்தல் (தலைமை / பிராந்திய அலுவலகங்கள்)"
+      },
+      "prerequisites": [],
+      "requiredDocuments": [
+        { "docType": "birth_cert", "mandatory": true },
+        { "docType": "nic", "mandatory": true },
+        { "docType": "icao_photo", "mandatory": true }
+      ],
+      "conditionalDocuments": [],
+      "steps": [
+        {
+          "id": "pass_ip_1",
+          "order": 1,
+          "type": "manual",
+          "title": { "en": "Book mandatory online appointment first", "si": "පළමුව අනිවාර්ය අන්තර්ජාල වේලාව වෙන් කරගන්න", "ta": "முதலில் கட்டாய இணையவழி முன்பதிவு செய்யவும்" },
+          "detail": { "en": "Online booking is mandatory at Head Office and Regional Offices (Kandy, Matara, Vavuniya, Kurunegala, Jaffna).", "si": "ප්‍රධාන සහ ප්‍රාදේශීය කාර්යාල සඳහා අන්තර්ජාල වේලාව වෙන් කිරීම අනිවාර්ය වේ.", "ta": "தலைமை மற்றும் பிராந்திய அலுவலகங்களுக்கு இணையவழி முன்பதிவு கட்டாயம்." }
+        },
+        {
+          "id": "pass_ip_2",
+          "order": 2,
+          "type": "visit",
+          "title": { "en": "Visit with originals, copies & photo studio receipt", "si": "මුල් ලේඛන, පිටපත් සහ ඡායාරූප රිසිට්පත සමඟ පැමිණෙන්න", "ta": "அசல் ஆவணங்கள், பிரதிகள் மற்றும் புகைப்பட ரசீதுடன் செல்லவும்" },
+          "detail": { "en": "For under-16 applicants, both parents or legal guardian must attend with a consent letter and parent NICs/passports.", "si": "16 ට අඩු අය සඳහා දෙමාපියන් දෙදෙනාම හෝ නීත්‍යානුකූල භාරකරු කැමැත්තේ ලිපිය සමඟ පැමිණිය යුතුය.", "ta": "16 வயதிற்குட்பட்டவர்களுக்கு இரு பெற்றோரும் சம்மதக் கடிதத்துடன் வர வேண்டும்." },
+          "office": { "en": "Immigration Head / Regional Office", "si": "ආගමන විගමන ප්‍රධාන / ප්‍රාදේශීය කාර්යාලය", "ta": "குடிவரவு தலைமை / பிராந்திய அலுவலகம்" }
+        }
+      ],
+      "fees": {
+        "amountLkr": 10000,
+        "notes": { "en": "In-person: Normal Rs. 10,000 (30 working days) · Same-day Urgent Rs. 20,000. Under-16 3-yr: Rs. 3,000 / 9,000.", "si": "පැමිණ අයදුම් කිරීම: සාමාන්‍ය රු. 10,000 · එක්දින රු. 20,000.", "ta": "நேரில்: சாதாரணம் ரூ. 10,000 · அதே நாள் அவசரம் ரூ. 20,000." }
+      },
+      "processingTime": { "en": "Same day (urgent) · 30 working days (normal)", "si": "එදිනම (හදිසි) · වැඩකරන දින 30 (සාමාන්‍ය)", "ta": "அதே நாளில் (அவசரம்) · 30 வேலை நாட்கள் (சாதாரணம்)" },
+      "appointmentUrl": "https://www.immigration.gov.lk"
+    }
+  ],
+  "sources": [
+    { "title": "Department of Immigration & Emigration — Travel Documents", "url": "https://immigration.gov.lk/pages_e.php?id=8" }
+  ],
+  "needsLocalConfirmation": ["urgent_fee_by_route"],
+  "verifiedBy": "Team Research",
+  "verifiedAt": "2026-12-02",
+  "version": 1
+}

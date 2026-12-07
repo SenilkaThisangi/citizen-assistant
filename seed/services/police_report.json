@@ -1,0 +1,134 @@
+{
+  "id": "police_report",
+  "status": "published",
+  "category": "police",
+  "titles": {
+    "en": "Police Report / Police Clearance Certificate",
+    "si": "පොලිස් වාර්තාව / පොලිස් නිෂ්කාශන සහතිකය",
+    "ta": "பொலிஸ் அறிக்கை / பொலிஸ் நற்சான்றிதழ்"
+  },
+  "summary": {
+    "en": "Two different processes depending on purpose: local jobs use your local police station (+ GN certificate), while visas use Police Headquarters online (+ passport).",
+    "si": "අරමුණ අනුව ක්‍රම දෙකකි: දේශීය රැකියා සඳහා ප්‍රාදේශීය පොලිසිය (+ ග්‍රාම නිලධාරී සහතිකය), වීසා සඳහා පොලිස් මූලස්ථානය අන්තර්ජාලයෙන් (+ විදේශ ගමන් බලපත්‍රය).",
+    "ta": "நோக்கத்தைப் பொறுத்து இரண்டு முறைகள்: உள்ளூர் வேலைக்கு உள்ளூர் பொலிஸ் நிலையம் (+ கிராம அலுவலர் சான்றிதழ்), விசாவிற்கு பொலிஸ் தலைமையகம் இணையவழி (+ கடவுச்சீட்டு)."
+  },
+  "intakeQuestions": [
+    {
+      "id": "purpose",
+      "text": {
+        "en": "What is this police report for?",
+        "si": "මෙම පොලිස් වාර්තාව අවශ්‍ය කුමක් සඳහාද?",
+        "ta": "இந்த பொலிஸ் அறிக்கை எதற்காகத் தேவை?"
+      },
+      "options": [
+        { "value": "local", "label": { "en": "Local job, education, or business in Sri Lanka", "si": "ශ්‍රී ලංකාව තුළ රැකියාවක්, අධ්‍යාපනය හෝ ව්‍යාපාරයක්", "ta": "இலங்கையில் உள்ளூர் வேலை, கல்வி அல்லது வணிகம்" } },
+        { "value": "visa", "label": { "en": "Visa, foreign employment, or embassy", "si": "වීසා, විදේශ රැකියා හෝ තානාපති කාර්යාලය", "ta": "விசா, வெளிநாட்டு வேலை அல்லது தூதரகம்" } }
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "id": "local_station",
+      "when": { "purpose": "local" },
+      "titles": {
+        "en": "Local Police Report (Local Police Station)",
+        "si": "ප්‍රාදේශීය පොලිස් වාර්තාව (ප්‍රාදේශීය පොලිස් ස්ථානය)",
+        "ta": "உள்ளூர் பொலிஸ் அறிக்கை (உள்ளூர் பொலிஸ் நிலையம்)"
+      },
+      "summary": {
+        "en": "Police HQ does not issue clearance for local private employers. Get a GN residence certificate first, then apply at your local police station.",
+        "si": "පෞද්ගලික ආයතන සඳහා පොලිස් මූලස්ථානයෙන් වාර්තා නිකුත් නොකෙරේ. පළමුව ග්‍රාම නිලධාරී සහතිකය ගෙන ප්‍රාදේශීය පොලිස් ස්ථානයට අයදුම් කරන්න.",
+        "ta": "உள்ளூர் தனியார் நிறுவனங்களுக்கு பொலிஸ் தலைமையகம் வழங்காது. முதலில் கிராம அலுவலர் சான்றிதழைப் பெற்று உள்ளூர் பொலிஸ் நிலையத்தில் விண்ணப்பிக்கவும்."
+      },
+      "prerequisites": ["gn_residence_character"],
+      "requiredDocuments": [
+        { "docType": "gn_residence_cert", "mandatory": true },
+        { "docType": "nic", "mandatory": true }
+      ],
+      "conditionalDocuments": [],
+      "steps": [
+        {
+          "id": "pol_loc_1",
+          "order": 1,
+          "type": "document",
+          "docTypes": ["gn_residence_cert"],
+          "title": { "en": "Obtain GN Residence Certificate (DS-4) first", "si": "පළමුව ග්‍රාම නිලධාරී පදිංචි සහතිකය (DS-4) ලබා ගන්න", "ta": "முதலில் கிராம அலுவலர் வதிவிடச் சான்றிதழை (DS-4) பெறவும்" },
+          "detail": { "en": "Complete the linked GN Residence Certificate journey first. Remember the Nov 2025 marital status proof rule.", "si": "සම්බන්ධිත ග්‍රාම නිලධාරී ගමන පළමුව සම්පූර්ණ කරන්න. 2025 නොවැම්බර් විවාහක තත්ත්ව සාක්ෂි නීතිය මතක තබා ගන්න.", "ta": "இணைக்கப்பட்ட கிராம அலுவலர் பயணத்தை முதலில் முடிக்கவும்." }
+        },
+        {
+          "id": "pol_loc_2",
+          "order": 2,
+          "type": "document",
+          "docTypes": ["nic"],
+          "title": { "en": "Verify NIC matches GN certificate", "si": "NIC සහ ග්‍රාම නිලධාරී සහතිකය ගැළපෙන බව පරීක්ෂා කරන්න", "ta": "NIC மற்றும் கிராம அலுவலர் சான்றிதழ் பொருந்துவதைச் சரிபார்க்கவும்" },
+          "detail": { "en": "Bring your original NIC (or foreign passport). No Public Security Committee letter is needed.", "si": "මුල් NIC රැගෙන යන්න. මහජන ආරක්ෂක කමිටු ලිපියක් අවශ්‍ය නොවේ.", "ta": "அசல் NIC ஐ கொண்டு வரவும்." }
+        },
+        {
+          "id": "pol_loc_3",
+          "order": 3,
+          "type": "visit",
+          "title": { "en": "Submit request to OIC of your local police station", "si": "ප්‍රාදේශීය පොලිස් ස්ථානාධිපති වෙත ඉල්ලීම භාර දෙන්න", "ta": "உங்கள் உள்ளூர் பொலிஸ் நிலைய OIC இடம் விண்ணப்பிக்கவும்" },
+          "detail": { "en": "Declare any pending court cases, foreign deportations, or Tri-Forces/Police service (mandatory). Issued within 48 hours.", "si": "විභාග වන නඩු, විදේශ පිටුවහල් කිරීම් හෝ ත්‍රිවිධ හමුදා/පොලිස් සේවය අනිවාර්යයෙන් ප්‍රකාශ කරන්න. පැය 48ක් ඇතුළත නිකුත් කෙරේ.", "ta": "நிலுவையிலுள்ள வழக்குகள் அல்லது படை/பொலிஸ் சேவையை கட்டாயம் தெரிவிக்கவும். 48 மணிநேரத்திற்குள் வழங்கப்படும்." },
+          "office": { "en": "Local Police Station (OIC)", "si": "ප්‍රාදේශීය පොලිස් ස්ථානය", "ta": "உள்ளூர் பொலிஸ் நிலையம்" }
+        }
+      ],
+      "fees": {
+        "amountLkr": null,
+        "notes": { "en": "Fee not published online — confirm at your local police station.", "si": "ගාස්තුව අන්තර්ජාලයේ ප්‍රකාශිත නැත — ප්‍රාදේශීය පොලිස් ස්ථානයෙන් තහවුරු කරගන්න.", "ta": "கட்டணம் இணையத்தில் வெளியிடப்படவில்லை — உள்ளூர் பொலிஸ் நிலையத்தில் உறுதிப்படுத்தவும்." }
+      },
+      "processingTime": { "en": "Within 48 hours", "si": "පැය 48ක් ඇතුළත", "ta": "48 மணிநேரத்திற்குள்" }
+    },
+    {
+      "id": "hq_visa_clearance",
+      "when": { "purpose": "visa" },
+      "titles": {
+        "en": "Police HQ Clearance Certificate (Online for Visas)",
+        "si": "පොලිස් මූලස්ථාන නිෂ්කාශන සහතිකය (වීසා සඳහා අන්තර්ජාලයෙන්)",
+        "ta": "பொலிஸ் தலைமையக நற்சான்றிதழ் (விசாவிற்கு இணையவழி)"
+      },
+      "summary": {
+        "en": "Needs your NIC and Passport (not a GN certificate). Issued only in the name on your NIC — attach an affidavit if passport name differs.",
+        "si": "NIC සහ විදේශ ගමන් බලපත්‍රය අවශ්‍යයි (ග්‍රාම නිලධාරී සහතිකය අවශ්‍ය නැත). NIC හි ඇති නමින් පමණක් නිකුත් කෙරේ.",
+        "ta": "NIC மற்றும் கடவுச்சீட்டு தேவை (கிராம அலுவலர் சான்றிதழ் தேவையில்லை). NIC பெயரில் மட்டுமே வழங்கப்படும்."
+      },
+      "prerequisites": [],
+      "requiredDocuments": [
+        { "docType": "nic", "mandatory": true },
+        { "docType": "passport", "mandatory": true },
+        { "docType": "name_affidavit", "mandatory": false, "notes": { "en": "Required only if your name differs between NIC and Passport (certified by Attorney/JP).", "si": "NIC සහ විදේශ ගමන් බලපත්‍රයේ නම වෙනස් නම් පමණක් අවශ්‍යයි.", "ta": "NIC மற்றும் கடவுச்சீட்டில் பெயர் வேறுபட்டால் மட்டும் தேவை." } }
+      ],
+      "conditionalDocuments": [],
+      "steps": [
+        {
+          "id": "pol_hq_1",
+          "order": 1,
+          "type": "document",
+          "docTypes": ["nic", "passport"],
+          "title": { "en": "Scan NIC & Passport and check name match", "si": "NIC සහ විදේශ ගමන් බලපත්‍රය ස්කෑන් කර නම් ගැළපීම පරීක්ෂා කරන්න", "ta": "NIC மற்றும் கடவுச்சீட்டை ஸ்கேன் செய்து பெயர் பொருத்தத்தைச் சரிபார்க்கவும்" },
+          "detail": { "en": "Prepare PDFs of NIC (front/back) and Passport (bio + all countries page). Check file size limit (often <250 KB).", "si": "NIC (දෙපැත්ත) සහ විදේශ ගමන් බලපත්‍රයේ PDF සූදානම් කරන්න.", "ta": "NIC மற்றும் கடவுச்சீட்டு PDF களை தயார் செய்யவும்." }
+        },
+        {
+          "id": "pol_hq_2",
+          "order": 2,
+          "type": "manual",
+          "title": { "en": "Apply and pay online on eservices.police.lk", "si": "eservices.police.lk හරහා අන්තර්ජාලයෙන් අයදුම් කර ගෙවන්න", "ta": "eservices.police.lk இல் இணையவழி விண்ணப்பித்து பணம் செலுத்தவும்" },
+          "detail": { "en": "Enter Sri Lanka residence periods only (exclude time abroad) with accurate police areas.", "si": "ශ්‍රී ලංකාවේ පදිංචි කාල සීමාවන් පමණක් නිවැරදි පොලිස් වසම් සමඟ ඇතුළත් කරන්න.", "ta": "இலங்கையில் வசித்த காலங்களை மட்டும் சரியான பொலிஸ் பிரிவுகளுடன் உள்ளிடவும்." }
+        }
+      ],
+      "fees": {
+        "amountLkr": 5000,
+        "notes": { "en": "Official portal lists Rs. 5,000 (some local reports mention Rs. 1,500 from Oct 2026) — confirm on the payment screen.", "si": "නිල වෙබ් අඩවියේ රු. 5,000 ලෙස දැක්වේ — ගෙවීම් තිරයේදී තහවුරු කරගන්න.", "ta": "அதிகாரப்பூர்வ தளத்தில் ரூ. 5,000 என உள்ளது — கட்டணத் திரையில் உறுதிப்படுத்தவும்." }
+      },
+      "processingTime": { "en": "Within 14 working days", "si": "වැඩකරන දින 14ක් ඇතුළත", "ta": "14 வேலை நாட்களுக்குள்" },
+      "appointmentUrl": "https://eservices.police.lk/ClearanceCertificate/home.action"
+    }
+  ],
+  "sources": [
+    { "title": "Sri Lanka Police — Local Police Report", "url": "https://www.police.lk/?p=21493" },
+    { "title": "Sri Lanka Police — Clearance E-Service", "url": "https://eservices.police.lk/ClearanceCertificate/home.action" }
+  ],
+  "needsLocalConfirmation": ["fee", "online_portal_status"],
+  "verifiedBy": "Team Research",
+  "verifiedAt": "2026-12-02",
+  "version": 1
+}

@@ -1,0 +1,169 @@
+{
+  "id": "gn_residence_character",
+  "status": "published",
+  "category": "gn",
+  "titles": {
+    "en": "GN Residence & Character Certificate (Form DS-4)",
+    "si": "ග්‍රාම නිලධාරී පදිංචි හා චරිත සහතිකය (DS-4)",
+    "ta": "கிராம அலுவலர் வதிவிட மற்றும் நன்னடத்தைச் சான்றிதழ் (DS-4)"
+  },
+  "summary": {
+    "en": "Official Grama Niladhari certificate confirming your residence and character. Since Nov 2025, original marital status proof is mandatory.",
+    "si": "ඔබේ පදිංචිය සහ චරිතය තහවුරු කරන නිල ග්‍රාම නිලධාරී සහතිකය. 2025 නොවැම්බර් සිට මුල් විවාහක/අවිවාහක තත්ත්ව සාක්ෂිය අනිවාර්ය වේ.",
+    "ta": "உங்கள் வதிவிடம் மற்றும் நன்னடத்தையை உறுதிப்படுத்தும் கிராம அலுவலர் சான்றிதழ். நவம்பர் 2025 முதல் திருமண நிலை ஆதாரம் கட்டாயமாகும்."
+  },
+  "intakeQuestions": [
+    {
+      "id": "purpose",
+      "text": {
+        "en": "What do you need the DS-4 certificate for?",
+        "si": "ඔබට DS-4 සහතිකය අවශ්‍ය කුමක් සඳහාද?",
+        "ta": "DS-4 சான்றிதழ் எதற்காகத் தேவை?"
+      },
+      "options": [
+        { "value": "normal", "label": { "en": "Local police report / bank / general use", "si": "ප්‍රාදේශීය පොලිස් වාර්තාව / බැංකු / සාමාන්‍ය භාවිතය", "ta": "உள்ளூர் பொலிஸ் அறிக்கை / வங்கி / பொதுப் பயன்பாடு" } },
+        { "value": "mfa_or_ds", "label": { "en": "Foreign Ministry attestation or job requiring DS stamp", "si": "විදේශ අමාත්‍යාංශ සහතික කිරීම හෝ ප්‍රා.ලේ. මුද්‍රාව අවශ්‍ය රැකියා", "ta": "வெளிவிவகார அமைச்சு சான்றளிப்பு அல்லது பிரதேச செயலாளர் முத்திரை" } }
+      ]
+    },
+    {
+      "id": "marital_status",
+      "text": {
+        "en": "What is the applicant's marital status? (Required since Nov 2025)",
+        "si": "අයදුම්කරුගේ විවාහක තත්ත්වය කුමක්ද? (2025 නොවැම්බර් සිට අනිවාර්යයි)",
+        "ta": "விண்ணப்பதாரரின் திருமண நிலை என்ன? (நவம்பர் 2025 முதல் கட்டாயம்)"
+      },
+      "options": [
+        { "value": "unmarried", "label": { "en": "Unmarried", "si": "අවිවාහක", "ta": "திருமணமாகாதவர்" } },
+        { "value": "married", "label": { "en": "Married", "si": "විවාහක", "ta": "திருமணமானவர்" } },
+        { "value": "widowed", "label": { "en": "Widowed", "si": "වැන්දඹු", "ta": "விதவை / விதவர்" } },
+        { "value": "divorced", "label": { "en": "Divorced", "si": "දික්කසාද", "ta": "விவாகரத்து பெற்றவர்" } }
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "id": "ds4_with_ds_stamp",
+      "when": { "purpose": "mfa_or_ds" },
+      "titles": {
+        "en": "Form DS-4 + Divisional Secretariat Counter-Signature",
+        "si": "DS-4 පෝරමය + ප්‍රාදේශීය ලේකම් අනුඅත්සන",
+        "ta": "DS-4 படிவம் + பிரதேச செயலாளர் மேலொப்பம்"
+      },
+      "prerequisites": [],
+      "requiredDocuments": [
+        { "docType": "nic", "mandatory": true },
+        { "docType": "electoral_register", "mandatory": true }
+      ],
+      "conditionalDocuments": [
+        { "when": { "marital_status": "unmarried" }, "docType": "unmarried_affidavit", "mandatory": true, "notes": { "en": "Mandatory since Nov 2025 for unmarried applicants.", "si": "2025 නොවැම්බර් සිට අවිවාහක අයට අනිවාර්යයි.", "ta": "நவம்பர் 2025 முதல் திருமணமாகாதவர்களுக்குக் கட்டாயம்." } },
+        { "when": { "marital_status": "married" }, "docType": "marriage_cert", "mandatory": true },
+        { "when": { "marital_status": "widowed" }, "docType": "spouse_death_cert", "mandatory": true },
+        { "when": { "marital_status": "divorced" }, "docType": "divorce_decree", "mandatory": true }
+      ],
+      "steps": [
+        {
+          "id": "gn_ds_1",
+          "order": 1,
+          "type": "document",
+          "docTypes": ["nic", "electoral_register"],
+          "title": { "en": "Scan NIC & address proof", "si": "NIC සහ පදිංචි සාක්ෂිය ස්කෑන් කරන්න", "ta": "NIC மற்றும் முகவரி ஆதாரத்தை ஸ்கேன் செய்யவும்" },
+          "detail": { "en": "Ensure your NIC address matches your electoral register / residence details.", "si": "NIC ලිපිනය සහ ඡන්ද හිමි නාමලේඛන ලිපිනය ගැළපෙන බව තහවුරු කරන්න.", "ta": "NIC முகவரியும் வாக்காளர் இடாப்பு முகவரியும் பொருந்துவதை உறுதிப்படுத்தவும்." }
+        },
+        {
+          "id": "gn_ds_2",
+          "order": 2,
+          "type": "form",
+          "title": { "en": "Fill Form DS-4 by voice", "si": "හඬින් DS-4 පෝරමය පුරවන්න", "ta": "குரல் மூலம் DS-4 படிவத்தை நிரப்பவும்" },
+          "detail": { "en": "Speak in Sinhala, Tamil, or English to pre-fill your DS-4 details.", "si": "සිංහල, දෙමළ හෝ ඉංග්‍රීසි භාෂාවෙන් කතා කර DS-4 පෝරමය පුරවන්න.", "ta": "சிங்களம், தமிழ் அல்லது ஆங்கிலத்தில் பேசி DS-4 படிவத்தை நிரப்பவும்." }
+        },
+        {
+          "id": "gn_ds_3",
+          "order": 3,
+          "type": "visit",
+          "title": { "en": "Visit your Grama Niladhari with originals", "si": "මුල් ලේඛන සමඟ ග්‍රාම නිලධාරී හමුවන්න", "ta": "அசல் ஆவணங்களுடன் கிராம அலுவலரை சந்திக்கவும்" },
+          "detail": { "en": "Bring your NIC, marital status proof, and filled DS-4 to the GN of the division where you actually live.", "si": "ඔබ පදිංචි වසමේ ග්‍රාම නිලධාරී වෙත NIC, විවාහක තත්ත්ව සාක්ෂිය සහ DS-4 රැගෙන යන්න.", "ta": "நீங்கள் வசிக்கும் பிரிவின் கிராம அலுவலரிடம் NIC, திருமண நிலை ஆதாரம் மற்றும் DS-4 ஐ எடுத்துச் செல்லவும்." },
+          "office": { "en": "Grama Niladhari Office", "si": "ග්‍රාම නිලධාරී කාර්යාලය", "ta": "கிராம அலுவலர் அலுவலகம்" }
+        },
+        {
+          "id": "gn_ds_4",
+          "order": 4,
+          "type": "visit",
+          "title": { "en": "Get Divisional Secretariat counter-signature & stamp", "si": "ප්‍රාදේශීය ලේකම් කාර්යාලයේ අනුඅත්සන සහ මුද්‍රාව ලබා ගන්න", "ta": "பிரதேச செயலக மேலொப்பம் மற்றும் முத்திரையைப் பெறவும்" },
+          "detail": { "en": "Required for Foreign Ministry attestation and certain employers. Ensure GN name stamp is clearly visible.", "si": "විදේශ අමාත්‍යාංශ සහතික කිරීම සඳහා ප්‍රා.ලේ. මුද්‍රාව සහ ග්‍රාම නිලධාරී නමේ මුද්‍රාව අවශ්‍ය වේ.", "ta": "வெளிவிவகார அமைச்சு சான்றளிப்பிற்கு பிரதேச செயலக முத்திரை அவசியம்." },
+          "office": { "en": "Divisional Secretariat", "si": "ප්‍රාදේශීය ලේකම් කාර්යාලය", "ta": "பிரதேச செயலகம்" }
+        }
+      ],
+      "fees": {
+        "amountLkr": null,
+        "notes": { "en": "Confirm any nominal stamp/form fee locally at your GN office.", "si": "ගාස්තු තිබේ නම් ඔබේ ග්‍රාම නිලධාරී කාර්යාලයෙන් තහවුරු කරගන්න.", "ta": "கட்டணம் இருந்தால் உங்கள் கிராம அலுவலர் அலுவலகத்தில் உறுதிப்படுத்தவும்." }
+      },
+      "processingTime": { "en": "Same day (GN + DS visit)", "si": "එදිනම", "ta": "அதே நாளில்" },
+      "formTemplateId": "ds4"
+    },
+    {
+      "id": "ds4_standard",
+      "when": {},
+      "titles": {
+        "en": "Standard Form DS-4 (GN Office Only)",
+        "si": "සාමාන්‍ය DS-4 පෝරමය (ග්‍රාම නිලධාරී කාර්යාලය පමණි)",
+        "ta": "சாதாரண DS-4 படிவம் (கிராம அலுவலர் அலுவலகம் மட்டும்)"
+      },
+      "summary": {
+        "en": "Divisional Secretary counter-signature is no longer required for normal local uses (effective Feb 2020).",
+        "si": "සාමාන්‍ය භාවිතය සඳහා ප්‍රාදේශීය ලේකම් අනුඅත්සන තවදුරටත් අවශ්‍ය නොවේ (2020 පෙබරවාරි සිට).",
+        "ta": "சாதாரண பயன்பாட்டிற்கு பிரதேச செயலாளர் மேலொப்பம் தேவையில்லை (பெப்ரவரி 2020 முதல்)."
+      },
+      "prerequisites": [],
+      "requiredDocuments": [
+        { "docType": "nic", "mandatory": true },
+        { "docType": "electoral_register", "mandatory": true }
+      ],
+      "conditionalDocuments": [
+        { "when": { "marital_status": "unmarried" }, "docType": "unmarried_affidavit", "mandatory": true, "notes": { "en": "Mandatory since Nov 2025 for unmarried applicants.", "si": "2025 නොවැම්බර් සිට අවිවාහක අයට අනිවාර්යයි.", "ta": "நவம்பர் 2025 முதல் திருமணமாகாதவர்களுக்குக் கட்டாயம்." } },
+        { "when": { "marital_status": "married" }, "docType": "marriage_cert", "mandatory": true },
+        { "when": { "marital_status": "widowed" }, "docType": "spouse_death_cert", "mandatory": true },
+        { "when": { "marital_status": "divorced" }, "docType": "divorce_decree", "mandatory": true }
+      ],
+      "steps": [
+        {
+          "id": "gn_std_1",
+          "order": 1,
+          "type": "document",
+          "docTypes": ["nic", "electoral_register"],
+          "title": { "en": "Scan NIC & address proof", "si": "NIC සහ පදිංචි සාක්ෂිය ස්කෑන් කරන්න", "ta": "NIC மற்றும் முகவரி ஆதாரத்தை ஸ்கேன் செய்யவும்" },
+          "detail": { "en": "Check that your NIC address matches your electoral register entry before visiting.", "si": "යාමට පෙර NIC ලිපිනය ඡන්ද හිමි නාමලේඛනයට ගැළපෙන බව පරීක්ෂා කරන්න.", "ta": "செல்வதற்கு முன் NIC முகவரி வாக்காளர் இடாப்புடன் பொருந்துவதைச் சரிபார்க்கவும்." }
+        },
+        {
+          "id": "gn_std_2",
+          "order": 2,
+          "type": "form",
+          "title": { "en": "Fill Form DS-4 by voice", "si": "හඬින් DS-4 පෝරමය පුරවන්න", "ta": "குரல் மூலம் DS-4 படிவத்தை நிரப்பவும்" },
+          "detail": { "en": "Pre-fill from your scanned NIC and speak the remaining details in Sinhala, Tamil, or English.", "si": "ස්කෑන් කළ NIC වලින් දත්ත පුරවා ඉතිරිය හඬින් සම්පූර්ණ කරන්න.", "ta": "ஸ்கேன் செய்த NIC இலிருந்து நிரப்பி, மீதியை குரல் மூலம் பூர்த்தி செய்யவும்." }
+        },
+        {
+          "id": "gn_std_3",
+          "order": 3,
+          "type": "visit",
+          "title": { "en": "Visit your Grama Niladhari with originals", "si": "මුල් ලේඛන සමඟ ග්‍රාම නිලධාරී හමුවන්න", "ta": "அசல் ஆவணங்களுடன் கிராம அலுவலரை சந்திக்கவும்" },
+          "detail": { "en": "Bring your NIC, original marital status proof, and DS-4 form to the GN where you reside.", "si": "NIC, මුල් විවාහක/අවිවාහක සාක්ෂිය සහ DS-4 රැගෙන ග්‍රාම නිලධාරී හමුවන්න.", "ta": "NIC, அசல் திருமண நிலை ஆதாரம் மற்றும் DS-4 உடன் கிராம அலுவலரை சந்திக்கவும்." },
+          "office": { "en": "Grama Niladhari Office", "si": "ග්‍රාම නිලධාරී කාර්යාලය", "ta": "கிராம அலுவலர் அலுவலகம்" }
+        }
+      ],
+      "fees": {
+        "amountLkr": null,
+        "notes": { "en": "Confirm any nominal fee locally at your GN office.", "si": "ගාස්තු තිබේ නම් ඔබේ ග්‍රාම නිලධාරී කාර්යාලයෙන් තහවුරු කරගන්න.", "ta": "கட்டணம் இருந்தால் உங்கள் கிராம அலுவலர் அலுவலகத்தில் உறுதிப்படுத்தவும்." }
+      },
+      "processingTime": { "en": "Same day", "si": "එදිනම", "ta": "அதே நாளில்" },
+      "formTemplateId": "ds4"
+    }
+  ],
+  "sources": [
+    { "title": "Marital status proof mandatory (Nov 2025)", "url": "https://srilankamirror.com/2025/11/13/news/marital-status-proof-now-mandatory-for-grama-niladhari-certificate" },
+    { "title": "DS signature no longer necessary (Feb 2020)", "url": "https://sundaytimes.lk/online/news-online/dss-signature-no-longer-necessary-for-grama-niladhari-certificates/2-1114622" },
+    { "title": "Foreign Ministry Attestation Rules", "url": "https://mfa.gov.lk/en/?p=39857" }
+  ],
+  "needsLocalConfirmation": ["fee"],
+  "verifiedBy": "Team Research",
+  "verifiedAt": "2026-12-02",
+  "version": 1
+}

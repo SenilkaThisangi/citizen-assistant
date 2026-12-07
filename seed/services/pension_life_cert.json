@@ -1,0 +1,171 @@
+{
+  "id": "pension_life_cert",
+  "status": "published",
+  "category": "pension",
+  "titles": {
+    "en": "Annual Pensioner Life Certificate",
+    "si": "වාර්ෂික විශ්‍රාමික ජීවිත සහතිකය",
+    "ta": "வருடாந்த ஓய்வூதியர் உயிர்வாழ் சான்றிதழ்"
+  },
+  "summary": {
+    "en": "Annual confirmation required for government pensioners to prevent pension suspension. Eligible pensioners can verify via bank fingerprint without a paper form.",
+    "si": "විශ්‍රාම වැටුප අත්හිටුවීම වැළැක්වීම සඳහා වාර්ෂිකව ජීවතුන් අතර සිටින බව තහවුරු කිරීම. සුදුසුකම් ඇති අයට බැංකු ඇඟිලි සලකුණෙන් පෝරම නොමැතිව තහවුරු කළ හැකිය.",
+    "ta": "ஓய்வூதியம் நிறுத்தப்படுவதைத் தவிர்க்க வருடாந்த உறுதிப்படுத்தல். தகுதியுள்ள ஓய்வூதியர்கள் காகிதப் படிவம் இன்றி வங்கி கைரேகை மூலம் உறுதிப்படுத்தலாம்."
+  },
+  "intakeQuestions": [
+    {
+      "id": "retired_after_2016",
+      "text": {
+        "en": "Did the pensioner retire after 2016?",
+        "si": "විශ්‍රාමිකයා 2016 න් පසු විශ්‍රාම ගත්තාද?",
+        "ta": "ஓய்வூதியர் 2016 க்குப் பிறகு ஓய்வு பெற்றாரா?"
+      },
+      "options": [
+        { "value": "yes", "label": { "en": "Yes (after 2016)", "si": "ඔව් (2016 න් පසු)", "ta": "ஆம் (2016 க்குப் பிறகு)" } },
+        { "value": "no", "label": { "en": "No (2016 or earlier)", "si": "නැත (2016 හෝ ඊට පෙර)", "ta": "இல்லை (2016 அல்லது அதற்கு முன்)" } }
+      ]
+    },
+    {
+      "id": "fingerprints_registered",
+      "text": {
+        "en": "Are their fingerprints already registered with the Department of Pensions?",
+        "si": "විශ්‍රාම වැටුප් දෙපාර්තමේන්තුවේ ඇඟිලි සලකුණු දැනටමත් ලියාපදිංචි කර තිබේද?",
+        "ta": "ஓய்வூதியத் திணைக்களத்தில் கைரேகை ஏற்கனவே பதிவு செய்யப்பட்டுள்ளதா?"
+      },
+      "when": { "retired_after_2016": "yes" },
+      "options": [
+        { "value": "yes", "label": { "en": "Yes, registered", "si": "ඔව්, ලියාපදිංචි කර ඇත", "ta": "ஆம், பதிவு செய்யப்பட்டுள்ளது" } },
+        { "value": "no", "label": { "en": "No / Not sure", "si": "නැත / විශ්වාස නැත", "ta": "இல்லை / உறுதியாகத் தெரியவில்லை" } }
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "id": "bank_fingerprint",
+      "when": { "retired_after_2016": "yes", "fingerprints_registered": "yes" },
+      "titles": {
+        "en": "Bank Fingerprint Route (No Paper Form Needed)",
+        "si": "බැංකු ඇඟිලි සලකුණු ක්‍රමය (පෝරම අවශ්‍ය නැත)",
+        "ta": "வங்கி கைரேகை முறை (படிவம் தேவையில்லை)"
+      },
+      "summary": {
+        "en": "No Grama Niladhari visit or paper form required. Verify digitally at a participating bank.",
+        "si": "ග්‍රාම නිලධාරී හමුවීම හෝ පෝරම පිරවීම අවශ්‍ය නැත. සහභාගී වන බැංකුවකින් ඩිජිටල් ලෙස තහවුරු කරන්න.",
+        "ta": "கிராம அலுவலர் சந்திப்பு அல்லது படிவம் தேவையில்லை. பங்கேற்கும் வங்கியில் டிஜிட்டல் முறையில் உறுதிப்படுத்தவும்."
+      },
+      "prerequisites": [],
+      "requiredDocuments": [
+        { "docType": "nic", "mandatory": true },
+        { "docType": "pension_letter", "mandatory": false }
+      ],
+      "conditionalDocuments": [],
+      "steps": [
+        {
+          "id": "p_bank_1",
+          "order": 1,
+          "type": "document",
+          "docTypes": ["nic"],
+          "title": { "en": "Prepare NIC and Pension Number", "si": "NIC සහ විශ්‍රාම අංකය සූදානම් කරන්න", "ta": "NIC மற்றும் ஓய்வூதிய எண்ணைத் தயார் செய்யவும்" },
+          "detail": { "en": "Bring your original NIC and pension ID number.", "si": "ඔබේ මුල් NIC සහ විශ්‍රාම වැටුප් අංකය රැගෙන යන්න.", "ta": "உங்கள் அசல் NIC மற்றும் ஓய்வூதிய எண்ணைக் கொண்டு வரவும்." }
+        },
+        {
+          "id": "p_bank_2",
+          "order": 2,
+          "type": "visit",
+          "title": { "en": "Verify fingerprint at a participating bank (e.g. DFCC)", "si": "සහභාගී වන බැංකුවකදී ඇඟිලි සලකුණ තහවුරු කරන්න", "ta": "பங்கேற்கும் வங்கியில் கைரேகையை உறுதிப்படுத்தவும்" },
+          "detail": { "en": "Complete digital life certificate verification at the counter. No GN or DS form is needed (Pension Circular 02/2020).", "si": "කවුළුවේදී ඩිජිටල් ජීවිත සහතිකය තහවුරු කරන්න. ග්‍රාම නිලධාරී පෝරමය අවශ්‍ය නැත.", "ta": "கவுண்டரில் டிஜிட்டல் உயிர்வாழ் சான்றிதழை உறுதிப்படுத்தவும். கிராம அலுவலர் படிவம் தேவையில்லை." },
+          "office": { "en": "Participating Bank Branch", "si": "සහභාගී වන බැංකු ශාඛාව", "ta": "பங்கேற்கும் வங்கிக் கிளை" }
+        },
+        {
+          "id": "p_bank_3",
+          "order": 3,
+          "type": "manual",
+          "title": { "en": "Confirm status online on pensions.gov.lk", "si": "pensions.gov.lk හි තත්ත්වය පරීක්ෂා කරන්න", "ta": "pensions.gov.lk இல் நிலையைச் சரிபார்க்கவும்" },
+          "detail": { "en": "Look up your life certificate status by NIC to confirm it is recorded.", "si": "ඔබේ NIC අංකයෙන් ජීවිත සහතික තත්ත්වය සටහන් වී ඇති බව තහවුරු කරගන්න.", "ta": "உங்கள் NIC எண் மூலம் சான்றிதழ் பதிவானதை உறுதிப்படுத்தவும்." }
+        }
+      ],
+      "fees": {
+        "amountLkr": 0,
+        "notes": { "en": "Free of charge.", "si": "නොමිලේ.", "ta": "இலவசம்." }
+      },
+      "processingTime": {
+        "en": "Immediate at bank counter",
+        "si": "බැංකු කවුළුවේදී එවෙලේම",
+        "ta": "வங்கி கவுண்டரில் உடனடியாக"
+      },
+      "appointmentUrl": "https://www.pensions.gov.lk"
+    },
+    {
+      "id": "gn_paper_form",
+      "when": {},
+      "titles": {
+        "en": "Paper Form Route (GN Attestation + DS Counter-Sign)",
+        "si": "ලිඛිත පෝරම ක්‍රමය (ග්‍රාම නිලධාරී + ප්‍රාදේශීය ලේකම්)",
+        "ta": "காகிதப் படிவ முறை (கிராம அலுவலர் + பிரதேச செயலாளர்)"
+      },
+      "prerequisites": [],
+      "requiredDocuments": [
+        { "docType": "nic", "mandatory": true },
+        { "docType": "pension_letter", "mandatory": false }
+      ],
+      "conditionalDocuments": [],
+      "steps": [
+        {
+          "id": "p_paper_1",
+          "order": 1,
+          "type": "document",
+          "docTypes": ["nic"],
+          "title": { "en": "Verify NIC and mobile number", "si": "NIC සහ ජංගම දුරකථන අංකය තහවුරු කරන්න", "ta": "NIC மற்றும் கையடக்கத் தொலைபேசி எண்ணைச் சரிபார்க்கவும்" },
+          "detail": { "en": "NIC and mobile number (for pension SMS alerts) are mandatory on the form.", "si": "NIC සහ ජංගම දුරකථන අංකය (විශ්‍රාම SMS සඳහා) පෝරමයේ අනිවාර්ය වේ.", "ta": "NIC மற்றும் கையடக்கத் தொலைபேசி எண் படிவத்தில் கட்டாயமாகும்." }
+        },
+        {
+          "id": "p_paper_2",
+          "order": 2,
+          "type": "form",
+          "title": { "en": "Fill and sign the Life Certificate form", "si": "ජීවිත සහතික පෝරමය පුරවා අත්සන් කරන්න", "ta": "உயிர்வாழ் சான்றிதழ் படிவத்தை நிரப்பி கையொப்பமிடவும்" },
+          "detail": { "en": "Include name with initials, NIC, DOB, pension number, address, mobile number, and GN division.", "si": "මුලකුරු සමඟ නම, NIC, උපන් දිනය, විශ්‍රාම අංකය, ලිපිනය, දුරකථන අංකය සහ ග්‍රාම නිලධාරී වසම සඳහන් කරන්න.", "ta": "பெயர், NIC, பிறந்த திகதி, ஓய்வூதிய எண், முகவரி, தொலைபேசி எண் மற்றும் கிராம அலுவலர் பிரிவைக் குறிப்பிடவும்." }
+        },
+        {
+          "id": "p_paper_3",
+          "order": 3,
+          "type": "visit",
+          "title": { "en": "Submit to Grama Niladhari and keep acknowledgement slip", "si": "ග්‍රාම නිලධාරී වෙත භාර දී කුවිතාන්සිය තබා ගන්න", "ta": "கிராம அலுவலரிடம் சமர்ப்பித்து பற்றுச்சீட்டை வைத்திருக்கவும்" },
+          "detail": { "en": "The GN fills observations, signs, stamps, and hands back the detached acknowledgement slip as proof.", "si": "ග්‍රාම නිලධාරී නිරීක්ෂණ සටහන් කර අත්සන් හා මුද්‍රා තබා භාරගැනීමේ කුවිතාන්සිය ආපසු ලබා දෙයි.", "ta": "கிராம அலுவலர் கையொப்பமிட்டு முத்திரையிட்டு பற்றுச்சீட்டைத் திருப்பித் தருவார்." },
+          "office": { "en": "Local Grama Niladhari Office", "si": "ප්‍රාදේශීය ග්‍රාම නිලධාරී කාර්යාලය", "ta": "உள்ளூர் கிராம அலுவலர் அலுவலகம்" }
+        },
+        {
+          "id": "p_paper_4",
+          "order": 4,
+          "type": "visit",
+          "title": { "en": "Counter-sign at Divisional Secretariat", "si": "ප්‍රාදේශීය ලේකම් කාර්යාලයෙන් අනුඅත්සන් ලබා ගන්න", "ta": "பிரதேச செயலகத்தில் மேலொப்பம் பெறவும்" },
+          "detail": { "en": "The Divisional Secretariat where your pension is paid counter-signs and stamps the form.", "si": "විශ්‍රාම වැටුප ගෙවන ප්‍රාදේශීය ලේකම් කාර්යාලය පෝරමය අනුඅත්සන් කර මුද්‍රා තබයි.", "ta": "ஓய்வூதியம் வழங்கப்படும் பிரதேச செயலகம் மேலொப்பமிட்டு முத்திரையிடும்." },
+          "office": { "en": "Divisional Secretariat (Pension Branch)", "si": "ප්‍රාදේශීය ලේකම් කාර්යාලය (විශ්‍රාම අංශය)", "ta": "பிரதேச செயலகம் (ஓய்வூதியப் பிரிவு)" }
+        }
+      ],
+      "fees": {
+        "amountLkr": 0,
+        "notes": { "en": "Free (form is issued free of charge).", "si": "නොමිලේ (පෝරමය නොමිලේ නිකුත් කෙරේ).", "ta": "இலவசம் (படிவம் இலவசமாக வழங்கப்படும்)." }
+      },
+      "processingTime": {
+        "en": "Same day at GN & DS offices",
+        "si": "ග්‍රාම නිලධාරී සහ ප්‍රාදේශීය ලේකම් කාර්යාලවල එදිනම",
+        "ta": "கிராம அலுவலர் மற்றும் பிரதேச செயலகத்தில் அதே நாளில்"
+      }
+    }
+  ],
+  "yearlyFields": {
+    "deadlineNote": {
+      "en": "Annual deadline varies each year — check the Department of Pensions special letter on pensions.gov.lk.",
+      "si": "වාර්ෂික අවසන් දිනය වසරින් වසර වෙනස් වේ — pensions.gov.lk හි විශේෂ ලිපිය පරීක්ෂා කරන්න.",
+      "ta": "வருடாந்த கடைசித் திகதி ஆண்டுதோறும் மாறுபடும் — pensions.gov.lk இல் சரிபார்க்கவும்."
+    }
+  },
+  "sources": [
+    { "title": "Department of Pensions — Life Certificate Form", "url": "https://www.pensions.gov.lk/images/pdf/downloads/Sp07_2022/LC-Form-E-2023.pdf" },
+    { "title": "Life Certificate Status Lookup Guide (2026)", "url": "https://pensions.gov.lk/images/fupload/en_1769153846_Life_Certificate_status.pdf" }
+  ],
+  "needsLocalConfirmation": ["annual_deadline"],
+  "verifiedBy": "Team Research",
+  "verifiedAt": "2026-12-02",
+  "version": 1
+}
