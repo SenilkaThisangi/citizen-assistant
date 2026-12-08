@@ -10,10 +10,10 @@ import {
   CalendarClock,
   CheckCircle2,
   Circle,
+  FileText,
   FolderCheck,
   Link2,
   Loader2,
-  Mic,
   QrCode,
   Sparkles
 } from "lucide-react";
@@ -25,6 +25,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { ProgressRing } from "@/shared/ProgressRing";
+import { ListenButton } from "@/shared/ListenButton";
 import { tField, type Journey, type JourneyStep } from "@shared/schemas";
 
 export function JourneyPage() {
@@ -241,9 +242,16 @@ export function JourneyPage() {
       {nextStep && (
         <Card className="border-primary bg-primary text-primary-foreground shadow-md">
           <CardContent className="space-y-3 p-5">
-            <span className="text-xs font-bold uppercase tracking-wider text-white/75">
-              {t("journeys.nextStepLabel")}
-            </span>
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs font-bold uppercase tracking-wider text-white/75">
+                {t("journeys.nextStepLabel")}
+              </span>
+              <ListenButton
+                variant="dark"
+                label={t("tts.listen")}
+                text={`${tField(nextStep.title, lang)}. ${tField(nextStep.detail, lang)}`}
+              />
+            </div>
             <h2 className="text-lg font-bold leading-snug">
               {tField(nextStep.title, lang)}
             </h2>
@@ -266,11 +274,11 @@ export function JourneyPage() {
                   variant="outline"
                   className="border-white bg-white text-primary hover:bg-white/90"
                   onClick={() =>
-                    alert("Voice form filler will be wired in Piece 5.")
+                    navigate(`/form/${resolvedProfileId}/${journey.id}`)
                   }
                 >
-                  <Mic className="h-4 w-4" />
-                  {t("journeys.fillByVoice")}
+                  <FileText className="h-4 w-4" />
+                  {t("journeys.fillForm")}
                 </Button>
               )}
               <Button

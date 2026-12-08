@@ -29,6 +29,7 @@ import { useProfiles } from "@/context/ProfileContext";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { ListenButton } from "@/shared/ListenButton";
 import {
   getEffectiveDocumentsForRoute,
   resolveServiceRoute
@@ -334,18 +335,26 @@ export function ServicePage() {
                   </p>
                 )}
               </div>
-              {service.intakeQuestions.length > 0 && (
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() => {
-                    setQuestionIndex(0);
-                    setIntakeComplete(false);
-                  }}
-                >
-                  {t("services.changeAnswers")}
-                </Button>
-              )}
+              <div className="flex items-center gap-2">
+                <ListenButton
+                  label={t("tts.listen")}
+                  text={`${tField(resolvedRoute.titles, lang)}. ${
+                    resolvedRoute.summary ? tField(resolvedRoute.summary, lang) : ""
+                  }`}
+                />
+                {service.intakeQuestions.length > 0 && (
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => {
+                      setQuestionIndex(0);
+                      setIntakeComplete(false);
+                    }}
+                  >
+                    {t("services.changeAnswers")}
+                  </Button>
+                )}
+              </div>
             </CardContent>
           </Card>
 

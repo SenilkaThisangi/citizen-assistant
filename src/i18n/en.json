@@ -69,7 +69,7 @@
     "hasPrerequisite": "Prerequisite linked",
     "nextStepLabel": "Next step",
     "openWallet": "Open Document Wallet",
-    "fillByVoice": "Fill Form by Voice",
+    "fillForm": "Review & Fill Form",
     "markStepDone": "Mark Done",
     "linkedPrerequisites": "Required First (Linked Journey)",
     "autoVerified": "Auto-verified",
@@ -93,6 +93,19 @@
     "crossCheckFound": "Found {{count}} potential mismatch(es) across documents.",
     "crossCheckClean": "All documents match with no mismatches detected.",
     "empty": "No documents scanned for this profile yet."
+  },
+  "tts": {
+    "listen": "Listen"
+  },
+  "forms": {
+    "subtitle": "Pre-filled from your Document Wallet. Review or edit any field, then save and download your printable PDF.",
+    "prefilledBadge": "{{count}} fields pre-filled from wallet",
+    "fieldsHeading": "Application Details",
+    "fromWallet": "From wallet",
+    "saveForm": "Save Form",
+    "downloadPdf": "Download PDF",
+    "print": "Print",
+    "savedNotice": "Form saved and journey step marked complete."
   },
   "comingSoon": {
     "journeys": "My Journeys will be wired in Piece 3.",

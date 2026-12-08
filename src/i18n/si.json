@@ -69,7 +69,7 @@
     "hasPrerequisite": "පූර්ව අවශ්‍යතාවක් ඇත",
     "nextStepLabel": "ඊළඟ පියවර",
     "openWallet": "ලේඛන පසුම්බිය විවෘත කරන්න",
-    "fillByVoice": "හඬින් පෝරමය පුරවන්න",
+    "fillForm": "පෝරමය පරීක්ෂා කර පුරවන්න",
     "markStepDone": "අවසන් ලෙස සලකුණු කරන්න",
     "linkedPrerequisites": "පළමුව සම්පූර්ණ කළ යුතු ගමන",
     "autoVerified": "ස්වයංක්‍රීයව තහවුරු විය",
@@ -93,6 +93,19 @@
     "crossCheckFound": "ලේඛන අතර නොගැළපීම් {{count}} ක් හමු විය.",
     "crossCheckClean": "සියලු ලේඛන නිවැරදිව ගැළපේ.",
     "empty": "මෙම පැතිකඩ සඳහා තවම ලේඛන ස්කෑන් කර නොමැත."
+  },
+  "tts": {
+    "listen": "අහන්න"
+  },
+  "forms": {
+    "subtitle": "ඔබේ ලේඛන පසුම්බියෙන් දත්ත පුරවා ඇත. ඕනෑම ක්ෂේත්‍රයක් සංස්කරණය කර PDF බාගත කරන්න.",
+    "prefilledBadge": "පසුම්බියෙන් ක්ෂේත්‍ර {{count}} ක් පුරවා ඇත",
+    "fieldsHeading": "අයදුම්පත් විස්තර",
+    "fromWallet": "පසුම්බියෙන්",
+    "saveForm": "සුරකින්න",
+    "downloadPdf": "PDF බාගන්න",
+    "print": "මුද්‍රණය",
+    "savedNotice": "පෝරමය සුරැකුණු අතර පියවර සම්පූර්ණ ලෙස සලකුණු විය."
   },
   "comingSoon": {
     "journeys": "My Journeys 3 වන කොටසේදී එක් කෙරේ.",

@@ -11,6 +11,7 @@ import { ServicePage } from "@/features/guide/ServicePage";
 import { JourneysListPage } from "@/features/journeys/JourneysListPage";
 import { JourneyPage } from "@/features/journeys/JourneyPage";
 import { WalletPage } from "@/features/wallet/WalletPage";
+import { FormFillerPage } from "@/features/forms/FormFillerPage";
 
 function AppRoutes() {
   const { user, loading } = useAuth();
@@ -38,6 +39,7 @@ function AppRoutes() {
         <Route path="/services" element={<ServicesHomePage />} />
         <Route path="/service/:serviceId" element={<ServicePage />} />
         <Route path="/wallet" element={<WalletPage />} />
+        <Route path="/form/:profileId/:journeyId" element={<FormFillerPage />} />
         <Route
           path="/letter"
           element={
