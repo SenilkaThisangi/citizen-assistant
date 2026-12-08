@@ -26,6 +26,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { ProgressRing } from "@/shared/ProgressRing";
 import { ListenButton } from "@/shared/ListenButton";
+import { CounterTokenModal } from "@/features/officer/CounterTokenModal";
 import { tField, type Journey, type JourneyStep } from "@shared/schemas";
 
 export function JourneyPage() {
@@ -43,6 +44,7 @@ export function JourneyPage() {
   const [linkedJourneys, setLinkedJourneys] = useState<Journey[]>([]);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [showTokenModal, setShowTokenModal] = useState(false);
 
   useEffect(() => {
     if (params.profileId && params.profileId !== activeProfile?.id) {
@@ -387,9 +389,7 @@ export function JourneyPage() {
       <div className="flex flex-wrap gap-2">
         <Button
           className="flex-1"
-          onClick={() =>
-            alert("Pre-Verified Counter Token (QR + 6-digit code) will be wired in Piece 6.")
-          }
+          onClick={() => setShowTokenModal(true)}
         >
           <QrCode className="h-4 w-4" />
           {t("journeys.getCounterToken")}
@@ -414,6 +414,14 @@ export function JourneyPage() {
           </Button>
         )}
       </div>
+
+      {showTokenModal && (
+        <CounterTokenModal
+          profileId={resolvedProfileId}
+          journeyId={journey.id}
+          onClose={() => setShowTokenModal(false)}
+        />
+      )}
     </div>
   );
 }

@@ -1,10 +1,9 @@
 import { Navigate, Route, Routes } from "react-router-dom";
-import { useTranslation } from "react-i18next";
 import { Loader2 } from "lucide-react";
 import { AuthProvider, useAuth } from "@/context/AuthContext";
 import { LangProvider } from "@/context/LangContext";
 import { ProfileProvider } from "@/context/ProfileContext";
-import { AppShell, PlaceholderPage } from "@/components/layout/AppShell";
+import { AppShell } from "@/components/layout/AppShell";
 import { WelcomeLanding } from "@/features/auth/WelcomeLanding";
 import { ServicesHomePage } from "@/features/guide/ServicesHomePage";
 import { ServicePage } from "@/features/guide/ServicePage";
@@ -12,10 +11,12 @@ import { JourneysListPage } from "@/features/journeys/JourneysListPage";
 import { JourneyPage } from "@/features/journeys/JourneyPage";
 import { WalletPage } from "@/features/wallet/WalletPage";
 import { FormFillerPage } from "@/features/forms/FormFillerPage";
+import { LetterPage } from "@/features/letter/LetterPage";
+import { OfficerPage } from "@/features/officer/OfficerPage";
+import { AdminPage } from "@/features/admin/AdminPage";
 
 function AppRoutes() {
   const { user, loading } = useAuth();
-  const { t } = useTranslation();
 
   if (loading) {
     return (
@@ -40,33 +41,9 @@ function AppRoutes() {
         <Route path="/service/:serviceId" element={<ServicePage />} />
         <Route path="/wallet" element={<WalletPage />} />
         <Route path="/form/:profileId/:journeyId" element={<FormFillerPage />} />
-        <Route
-          path="/letter"
-          element={
-            <PlaceholderPage
-              title={t("nav.letter")}
-              message={t("comingSoon.letter")}
-            />
-          }
-        />
-        <Route
-          path="/officer"
-          element={
-            <PlaceholderPage
-              title={t("menu.officer")}
-              message={t("comingSoon.officer")}
-            />
-          }
-        />
-        <Route
-          path="/admin"
-          element={
-            <PlaceholderPage
-              title={t("menu.admin")}
-              message={t("comingSoon.admin")}
-            />
-          }
-        />
+        <Route path="/letter" element={<LetterPage />} />
+        <Route path="/officer" element={<OfficerPage />} />
+        <Route path="/admin" element={<AdminPage />} />
         <Route path="*" element={<Navigate to="/journeys" replace />} />
       </Routes>
     </AppShell>

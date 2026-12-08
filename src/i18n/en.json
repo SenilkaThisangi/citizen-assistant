@@ -107,6 +107,13 @@
     "print": "Print",
     "savedNotice": "Form saved and journey step marked complete."
   },
+  "letter": {
+    "heading": "Government Letter Explainer",
+    "subtitle": "Take a photo of an official letter to get a plain summary, deadline, and next steps.",
+    "analyzing": "Reading letter...",
+    "whatToDo": "What to do next",
+    "startMatchedService": "Start this Service Journey"
+  },
   "comingSoon": {
     "journeys": "My Journeys will be wired in Piece 3.",
     "wallet": "Document Wallet & Mismatch Checker will be wired in Piece 4.",
