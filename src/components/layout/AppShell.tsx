@@ -2,17 +2,17 @@ import { useState, type ReactNode } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import {
-  Briefcase,
   Compass,
   FileText,
   FolderCheck,
+  LogOut,
   Mail,
   MoreVertical,
   RotateCcw,
   Shield,
   ShieldCheck,
+  Trash2,
   UserCheck,
-  LogOut,
   Users
 } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
@@ -30,7 +30,7 @@ const LANG_OPTIONS: { code: AppLanguage; label: string }[] = [
 export function AppShell({ children }: { children: ReactNode }) {
   const { t } = useTranslation();
   const { lang, setLang } = useLang();
-  const { resetDemo, signOut, busy } = useAuth();
+  const { resetDemo, deleteMyData, signOut, busy } = useAuth();
   const { profiles, activeProfile, setActiveProfileId } = useProfiles();
   const location = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -118,11 +118,25 @@ export function AppShell({ children }: { children: ReactNode }) {
                   </button>
                   <button
                     type="button"
+                    disabled={busy}
+                    onClick={async () => {
+                      setMenuOpen(false);
+                      if (window.confirm(t("menu.deleteConfirm"))) {
+                        await deleteMyData();
+                      }
+                    }}
+                    className="flex w-full items-center gap-2.5 px-3.5 py-2.5 text-left text-danger hover:bg-danger-bg"
+                  >
+                    <Trash2 className="h-4 w-4" />
+                    {t("menu.deleteData")}
+                  </button>
+                  <button
+                    type="button"
                     onClick={async () => {
                       setMenuOpen(false);
                       await signOut();
                     }}
-                    className="flex w-full items-center gap-2.5 px-3.5 py-2.5 text-left text-danger hover:bg-danger-bg"
+                    className="flex w-full items-center gap-2.5 px-3.5 py-2.5 text-left text-muted-foreground hover:bg-accent"
                   >
                     <LogOut className="h-4 w-4" />
                     {t("menu.signOut")}
@@ -163,7 +177,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
       <main className="mx-auto max-w-3xl px-4 py-5">{children}</main>
 
-      <nav className="fixed bottom-0 left-0 right-0 z-30 border-t border-border bg-card shadow-md">
+      <nav className="fixed bottom-0 left-0 right-0 z-30 border-t border-border bg-card shadow-md print:hidden">
         <div className="mx-auto grid max-w-3xl grid-cols-4">
           {navItems.map((item) => {
             const Icon = item.icon;
@@ -189,22 +203,6 @@ export function AppShell({ children }: { children: ReactNode }) {
           })}
         </div>
       </nav>
-    </div>
-  );
-}
-
-export function PlaceholderPage({
-  title,
-  message
-}: {
-  title: string;
-  message: string;
-}) {
-  return (
-    <div className="rounded-lg border border-border bg-card p-6 text-center shadow-sm">
-      <Briefcase className="mx-auto mb-3 h-8 w-8 text-primary" />
-      <h2 className="text-lg font-bold">{title}</h2>
-      <p className="mt-1 text-sm text-muted-foreground">{message}</p>
     </div>
   );
 }

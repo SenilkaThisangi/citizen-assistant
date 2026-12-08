@@ -11,6 +11,8 @@
     "officer": "Officer View",
     "admin": "Admin Panel",
     "resetDemo": "Reset Demo Data",
+    "deleteData": "Delete My Data",
+    "deleteConfirm": "Permanently delete all your profiles, journeys, and scanned documents?",
     "signOut": "Sign Out"
   },
   "auth": {

@@ -22,6 +22,7 @@ interface AuthContextValue {
   error: string | null;
   tryDemo: () => Promise<void>;
   resetDemo: () => Promise<void>;
+  deleteMyData: () => Promise<void>;
   signInWithGoogle: () => Promise<void>;
   signOut: () => Promise<void>;
   getIdToken: () => Promise<string | null>;
@@ -92,6 +93,31 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   }
 
+  async function deleteMyData() {
+    if (!user || !auth) return;
+    setBusy(true);
+    setError(null);
+    try {
+      const token = await user.getIdToken();
+      const res = await fetch("/api/delete-my-data", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`
+        }
+      });
+      if (!res.ok) {
+        const data = (await res.json().catch(() => ({}))) as { error?: string };
+        throw new Error(data.error || "Could not delete data");
+      }
+      await fbSignOut(auth);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Delete failed");
+    } finally {
+      setBusy(false);
+    }
+  }
+
   async function signInWithGoogle() {
     if (!auth) return;
     setBusy(true);
@@ -126,6 +152,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         error,
         tryDemo,
         resetDemo,
+        deleteMyData,
         signInWithGoogle,
         signOut,
         getIdToken
