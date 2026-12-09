@@ -115,8 +115,8 @@ export default defineConfig({
         short_name: "GovAssist",
         description:
           "Get it right before you go — Sri Lanka government service preparation assistant.",
-        theme_color: "#0F2942",
-        background_color: "#F4F6F9",
+        theme_color: "#233D7B",
+        background_color: "#F5EBDD",
         display: "standalone",
         start_url: "/"
       }

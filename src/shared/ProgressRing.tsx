@@ -36,7 +36,7 @@ export function ProgressRing({
           cy={size / 2}
           r={radius}
           fill="none"
-          stroke={isDone ? "#047857" : "hsl(var(--primary))"}
+          stroke={isDone ? "#1F6B3F" : "#E2A52F"}
           strokeWidth={strokeWidth}
           strokeDasharray={circumference}
           strokeDashoffset={dashOffset}

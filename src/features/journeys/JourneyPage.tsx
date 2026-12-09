@@ -235,8 +235,8 @@ export function JourneyPage() {
       </div>
 
       {journey.deadline && (
-        <div className="flex items-center gap-2 rounded-md border border-warning-border bg-warning-bg px-3.5 py-2.5 text-xs font-semibold text-warning">
-          <CalendarClock className="h-4 w-4 shrink-0" />
+        <div className="flex items-center gap-2 rounded-md bg-[#B5462F] px-3.5 py-2.5 text-xs font-semibold text-white shadow-sm">
+          <CalendarClock className="h-4 w-4 shrink-0 text-white" />
           {t("journeys.deadlineBanner", { date: journey.deadline })}
         </div>
       )}
@@ -245,7 +245,7 @@ export function JourneyPage() {
         <Card className="border-primary bg-primary text-primary-foreground shadow-md">
           <CardContent className="space-y-3 p-5">
             <div className="flex items-center justify-between gap-2">
-              <span className="text-xs font-bold uppercase tracking-wider text-white/75">
+              <span className="inline-flex items-center rounded bg-[#E2A52F] px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider text-[#1B1F2A]">
                 {t("journeys.nextStepLabel")}
               </span>
               <ListenButton

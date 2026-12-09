@@ -19,6 +19,7 @@ import { useAuth } from "@/context/AuthContext";
 import { useLang } from "@/context/LangContext";
 import { useProfiles } from "@/context/ProfileContext";
 import { cn } from "@/lib/utils";
+import { BatikStrip } from "@/shared/BatikStrip";
 import type { AppLanguage } from "@shared/schemas";
 
 const LANG_OPTIONS: { code: AppLanguage; label: string }[] = [
@@ -43,11 +44,12 @@ export function AppShell({ children }: { children: ReactNode }) {
   ];
 
   return (
-    <div className="min-h-screen bg-background pb-20">
+    <div className="bg-batik-page min-h-screen pb-20">
       <header className="sticky top-0 z-30 bg-primary text-primary-foreground shadow-sm">
+        <BatikStrip variant="header" />
         <div className="mx-auto flex max-w-3xl items-center justify-between gap-2 px-4 py-3">
           <Link to="/services" className="flex items-center gap-2">
-            <ShieldCheck className="h-6 w-6 shrink-0" />
+            <ShieldCheck className="h-6 w-6 shrink-0 text-[#E2A52F]" />
             <span className="text-base font-bold tracking-tight leading-tight">
               {t("appName")}
             </span>

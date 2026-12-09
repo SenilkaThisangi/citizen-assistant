@@ -37,3 +37,7 @@
 
 ## Synthetic Demo Data
 All demo documents in `seed/demo/` and seeded profiles (`Nimali`, `Thaththa`, `Kasun`) are 100% synthetic and contain no real personal data.
+
+## Credits
+- Background pattern: Hero Patterns by Steve Schoger (CC BY 4.0)
+

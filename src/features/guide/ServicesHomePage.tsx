@@ -330,9 +330,9 @@ export function ServicesHomePage() {
               <h2 className="text-sm font-bold uppercase tracking-wider text-muted-foreground">
                 More Government Departments
               </h2>
-              <Badge variant="outline">
-                <Sparkles className="h-3 w-3 text-primary" /> AI Guide
-              </Badge>
+              <span className="inline-flex items-center gap-1 rounded-md border border-dashed border-[#5A5248] bg-white px-2.5 py-0.5 text-xs font-semibold text-[#5A5248]">
+                <Sparkles className="h-3 w-3" /> AI Guide
+              </span>
             </div>
 
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
@@ -385,9 +385,9 @@ export function ServicesHomePage() {
                     <CheckCircle2 className="h-3.5 w-3.5" /> {t("services.verified")}
                   </Badge>
                 ) : (
-                  <Badge variant="warning">
-                    <Sparkles className="h-3.5 w-3.5" /> AI Guide (Confirm locally)
-                  </Badge>
+                  <span className="inline-flex items-center gap-1 rounded-md border border-dashed border-[#5A5248] bg-white px-2.5 py-0.5 text-xs font-semibold text-[#5A5248]">
+                    <Sparkles className="h-3.5 w-3.5" /> AI Guide · confirm locally
+                  </span>
                 )}
               </div>
               <p className="text-xs font-medium text-muted-foreground">

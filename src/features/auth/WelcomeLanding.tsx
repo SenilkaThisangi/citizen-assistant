@@ -5,6 +5,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { useAuth } from "@/context/AuthContext";
 import { useLang } from "@/context/LangContext";
 import { cn } from "@/lib/utils";
+import { BatikStrip } from "@/shared/BatikStrip";
 import type { AppLanguage } from "@shared/schemas";
 
 const LANGS: { code: AppLanguage; label: string }[] = [
@@ -19,7 +20,7 @@ export function WelcomeLanding() {
   const { tryDemo, signInWithGoogle, busy, error } = useAuth();
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-background px-4 py-8">
+    <div className="bg-batik-page flex min-h-screen flex-col items-center justify-center px-4 py-8">
       <div className="w-full max-w-md space-y-5">
         <div className="flex justify-center">
           <div className="inline-flex rounded-md border border-border bg-card p-1 shadow-sm">
@@ -42,9 +43,10 @@ export function WelcomeLanding() {
         </div>
 
         <Card className="overflow-hidden border-primary/20 shadow-md">
+          <BatikStrip variant="header" />
           <div className="bg-primary px-6 py-7 text-primary-foreground">
             <div className="mb-3 flex items-center gap-2.5">
-              <ShieldCheck className="h-7 w-7" />
+              <ShieldCheck className="h-7 w-7 text-[#E2A52F]" />
               <span className="text-sm font-semibold uppercase tracking-wider text-white/80">
                 {t("appName")}
               </span>

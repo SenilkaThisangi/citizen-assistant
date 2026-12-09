@@ -19,6 +19,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { ProgressRing } from "@/shared/ProgressRing";
+import { BatikStrip } from "@/shared/BatikStrip";
 import { cn } from "@/lib/utils";
 import { tField, type Journey } from "@shared/schemas";
 
@@ -114,22 +115,22 @@ export function JourneysListPage() {
           to={`/journey/${upcomingDeadline.profileId}/${upcomingDeadline.id}`}
           className="block"
         >
-          <div className="flex items-center justify-between gap-3 rounded-lg border border-warning-border bg-warning-bg p-3.5 text-sm shadow-sm">
+          <div className="flex items-center justify-between gap-3 rounded-lg bg-[#B5462F] p-3.5 text-sm text-white shadow-sm">
             <div className="flex items-start gap-2.5">
-              <CalendarClock className="mt-0.5 h-5 w-5 shrink-0 text-warning" />
+              <CalendarClock className="mt-0.5 h-5 w-5 shrink-0 text-white" />
               <div>
-                <p className="font-bold text-warning">
+                <p className="font-bold text-white">
                   {t("journeys.deadlineBanner", {
                     date: upcomingDeadline.deadline
                   })}
                 </p>
-                <p className="text-xs text-foreground/85">
+                <p className="text-xs text-white/85">
                   {upcomingDeadline.profileName} ·{" "}
                   {tField(upcomingDeadline.serviceTitle, lang)}
                 </p>
               </div>
             </div>
-            <ArrowRight className="h-4 w-4 shrink-0 text-warning" />
+            <ArrowRight className="h-4 w-4 shrink-0 text-white" />
           </div>
         </Link>
       )}
@@ -181,6 +182,8 @@ export function JourneysListPage() {
           ))}
         </div>
       </div>
+
+      <BatikStrip variant="divider" />
 
       {loading ? (
         <div className="flex justify-center py-10">
