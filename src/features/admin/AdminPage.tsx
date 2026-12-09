@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from "react";
-import { collection, getDocs, query, where } from "firebase/firestore";
+
 import {
   CheckCircle2,
   Loader2,
@@ -9,7 +9,7 @@ import {
   Trash2,
   Upload
 } from "lucide-react";
-import { db } from "@/config/firebase";
+
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -32,15 +32,36 @@ export function AdminPage() {
   const [services, setServices] = useState<ServiceRecord[]>([]);
   const [pendingNotes, setPendingNotes] = useState<OfficeNote[]>([]);
 
-  async function loadAdminData() {
-    if (!db) return;
-    const [svcSnap, notesSnap] = await Promise.all([
-      getDocs(collection(db, "services")),
-      getDocs(query(collection(db, "officeNotes"), where("status", "==", "pending")))
-    ]);
-    setServices(svcSnap.docs.map((d) => d.data() as ServiceRecord));
-    setPendingNotes(notesSnap.docs.map((d) => d.data() as OfficeNote));
+  
+async function loadAdminData() {
+  setError(null);
+
+  try {
+    const res = await fetch("/api/admin-data", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ pin })
+    });
+
+    const data = await res.json();
+
+    if (!res.ok) {
+      throw new Error(data.error || "Failed to load admin data");
+    }
+
+    setServices(data.services as ServiceRecord[]);
+    setPendingNotes(data.pendingNotes as OfficeNote[]);
+  } catch (err) {
+    setError(
+      err instanceof Error
+        ? err.message
+        : "Failed to load admin data"
+    );
   }
+}
+
 
   useEffect(() => {
     if (unlocked) {
@@ -113,17 +134,47 @@ export function AdminPage() {
     }
   }
 
-  async function handleNoteAction(
-    noteId: string,
-    action: "approve_note" | "reject_note"
-  ) {
-    await fetch("/api/publish-service", {
+async function handleNoteAction(
+  noteId: string,
+  action: "approve_note" | "reject_note"
+) {
+  setBusy(true);
+  setError(null);
+  setMessage(null);
+
+  try {
+    const res = await fetch("/api/publish-service", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json"
+      },
       body: JSON.stringify({ pin, action, noteId })
     });
+
+    const data = await res.json();
+
+    if (!res.ok) {
+      throw new Error(data.error || "Failed to update office note");
+    }
+
+    setMessage(
+      action === "approve_note"
+        ? "Office note approved successfully."
+        : "Office note rejected successfully."
+    );
+
     await loadAdminData();
+  } catch (err) {
+    setError(
+      err instanceof Error
+        ? err.message
+        : "Failed to update office note"
+    );
+  } finally {
+    setBusy(false);
   }
+}
+
 
   if (!unlocked) {
     return (
