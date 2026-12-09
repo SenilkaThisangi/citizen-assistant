@@ -23,6 +23,7 @@ export const DocumentIssueSchema = z.object({
 export const WalletDocumentSchema = z.object({
   id: z.string().min(1),
   docType: z.string().min(1),
+  customTitle: z.string().optional(),
   uploadedAt: z.string().min(1),
   autoDeleteAt: z.string().min(1),
   status: z.enum(["valid", "warning", "expired", "unreadable"]),
