@@ -15,6 +15,7 @@ import { FormFillerPage } from "@/features/forms/FormFillerPage";
 import { LetterPage } from "@/features/letter/LetterPage";
 import { OfficerPage } from "@/features/officer/OfficerPage";
 import { AdminPage } from "@/features/admin/AdminPage";
+import { ProfilesPage } from "@/features/profiles/ProfilesPage";
 
 function AppRoutes() {
   const { user, loading } = useAuth();
@@ -45,6 +46,7 @@ function AppRoutes() {
         <Route path="/letter" element={<LetterPage />} />
         <Route path="/officer" element={<OfficerPage />} />
         <Route path="/admin" element={<AdminPage />} />
+        <Route path="/profiles" element={<ProfilesPage />} />
         <Route path="*" element={<Navigate to="/journeys" replace />} />
       </Routes>
     </AppShell>

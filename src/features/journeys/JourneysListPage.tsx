@@ -19,7 +19,6 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { ProgressRing } from "@/shared/ProgressRing";
-import { BatikStrip } from "@/shared/BatikStrip";
 import { cn } from "@/lib/utils";
 import { tField, type Journey } from "@shared/schemas";
 
@@ -182,8 +181,6 @@ export function JourneysListPage() {
           ))}
         </div>
       </div>
-
-      <BatikStrip variant="divider" />
 
       {loading ? (
         <div className="flex justify-center py-10">
