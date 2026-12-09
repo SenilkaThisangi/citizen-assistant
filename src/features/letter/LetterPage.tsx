@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import {
@@ -14,59 +13,12 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { CameraCapture } from "@/shared/CameraCapture";
 import { ListenButton } from "@/shared/ListenButton";
-import type { CompressedImage } from "@/lib/imageCompress";
-import { useAuth } from "@/context/AuthContext";
-import { useLang } from "@/context/LangContext";
-
-interface LetterAnalysis {
-  plainSummary: string;
-  senderAuthority: string;
-  deadlineDate?: string;
-  urgency: "high" | "medium" | "low";
-  actionItems: string[];
-  matchedServiceId?: string;
-}
+import { useLetter } from "@/context/LetterContext";
 
 export function LetterPage() {
   const { t } = useTranslation();
-  const { lang } = useLang();
-  const { getIdToken } = useAuth();
   const navigate = useNavigate();
-
-  const [preview, setPreview] = useState<string | null>(null);
-  const [analyzing, setAnalyzing] = useState(false);
-  const [result, setResult] = useState<LetterAnalysis | null>(null);
-  const [error, setError] = useState<string | null>(null);
-
-  async function handleCapture(img: CompressedImage) {
-    setPreview(img.dataUrl);
-    setAnalyzing(true);
-    setError(null);
-    setResult(null);
-
-    try {
-      const token = await getIdToken();
-      const res = await fetch("/api/analyze-letter", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          ...(token ? { Authorization: `Bearer ${token}` } : {})
-        },
-        body: JSON.stringify({
-          imageBase64: img.base64,
-          mimeType: img.mimeType,
-          lang
-        })
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Letter analysis failed");
-      setResult(data.result as LetterAnalysis);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Could not read letter");
-    } finally {
-      setAnalyzing(false);
-    }
-  }
+  const { preview, analyzing, result, error, analyzeLetter } = useLetter();
 
   return (
     <div className="space-y-5">
@@ -81,7 +33,7 @@ export function LetterPage() {
       <Card>
         <CardContent className="space-y-3 p-4">
           <CameraCapture
-            onCapture={handleCapture}
+            onCapture={analyzeLetter}
             disabled={analyzing}
             cameraLabel={analyzing ? t("letter.analyzing") : t("wallet.takePhoto")}
             uploadLabel={t("wallet.uploadPhoto")}
@@ -91,7 +43,7 @@ export function LetterPage() {
             <img
               src={preview}
               alt="Uploaded letter"
-              className="max-h-48 w-full rounded-md border border-border object-contain bg-muted/30"
+              className="max-h-48 w-full rounded-md border border-border bg-muted/30 object-contain"
             />
           )}
 

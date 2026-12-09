@@ -3,6 +3,7 @@ import { Loader2 } from "lucide-react";
 import { AuthProvider, useAuth } from "@/context/AuthContext";
 import { LangProvider } from "@/context/LangContext";
 import { ProfileProvider } from "@/context/ProfileContext";
+import { LetterProvider } from "@/context/LetterContext";
 import { AppShell } from "@/components/layout/AppShell";
 import { WelcomeLanding } from "@/features/auth/WelcomeLanding";
 import { ServicesHomePage } from "@/features/guide/ServicesHomePage";
@@ -55,7 +56,9 @@ export default function App() {
     <LangProvider>
       <AuthProvider>
         <ProfileProvider>
-          <AppRoutes />
+          <LetterProvider>
+            <AppRoutes />
+          </LetterProvider>
         </ProfileProvider>
       </AuthProvider>
     </LangProvider>

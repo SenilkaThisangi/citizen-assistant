@@ -18,6 +18,7 @@ import {
 import { useAuth } from "@/context/AuthContext";
 import { useLang } from "@/context/LangContext";
 import { useProfiles } from "@/context/ProfileContext";
+import { useLetter } from "@/context/LetterContext";
 import { cn } from "@/lib/utils";
 import { BatikStrip } from "@/shared/BatikStrip";
 import type { AppLanguage } from "@shared/schemas";
@@ -33,6 +34,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const { lang, setLang } = useLang();
   const { resetDemo, deleteMyData, signOut, busy } = useAuth();
   const { profiles, activeProfile, setActiveProfileId } = useProfiles();
+  const { analyzing: letterAnalyzing } = useLetter();
   const location = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -198,7 +200,12 @@ export function AppShell({ children }: { children: ReactNode }) {
                     : "text-muted-foreground hover:text-foreground"
                 )}
               >
-                <Icon className="h-5 w-5" />
+                <span className="relative">
+                  <Icon className="h-5 w-5" />
+                  {item.to === "/letter" && letterAnalyzing && (
+                    <span className="absolute -right-1 -top-1 h-2.5 w-2.5 animate-pulse rounded-full bg-[#E2A52F]" />
+                  )}
+                </span>
                 <span className="truncate max-w-[90%]">{item.label}</span>
               </Link>
             );
