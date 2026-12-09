@@ -1,0 +1,195 @@
+{
+  "checkedAt": "2026-12-09",
+  "categories": [
+    {
+      "id": "gn",
+      "icon": "home",
+      "journeys": true,
+      "title": { "en": "Grama Niladhari" },
+      "subtitle": { "en": "GN & Divisional Secretariat" },
+      "services": ["Residence and character certificate (DS-4)", "Pensioner life certificate (GN route)"],
+      "sources": ["https://srilankamirror.com/2025/11/13/news/marital-status-proof-now-mandatory-for-grama-niladhari-certificate"]
+    },
+    {
+      "id": "police",
+      "icon": "shield",
+      "journeys": true,
+      "title": { "en": "Police & Clearance" },
+      "subtitle": { "en": "Sri Lanka Police" },
+      "services": ["Local police report", "Police clearance for visas (Police HQ)"],
+      "sources": ["https://www.police.lk/?p=21493", "https://eservices.police.lk/ClearanceCertificate/home.action"]
+    },
+    {
+      "id": "pension",
+      "icon": "cash",
+      "journeys": true,
+      "title": { "en": "Pensions" },
+      "subtitle": { "en": "Department of Pensions" },
+      "services": ["Annual life certificate", "Life certificate by fingerprint (bank)", "Check life certificate status"],
+      "sources": ["https://www.pensions.gov.lk/images/pdf/downloads/Sp07_2022/LC-Form-E-2023.pdf"]
+    },
+    {
+      "id": "identity",
+      "icon": "id",
+      "journeys": true,
+      "title": { "en": "Identity (NIC)" },
+      "subtitle": { "en": "Department for Registration of Persons" },
+      "services": ["First NIC", "Lost NIC", "One-day NIC service"],
+      "sources": ["https://drp.gov.lk/en/normal.php"]
+    },
+    {
+      "id": "travel",
+      "icon": "plane",
+      "journeys": true,
+      "title": { "en": "Passports & Travel" },
+      "subtitle": { "en": "Department of Immigration and Emigration" },
+      "services": ["Passport (online)", "Passport (in person)", "Passport for children under 16"],
+      "sources": ["https://immigration.gov.lk/pages_e.php?id=8"]
+    },
+    {
+      "id": "civil",
+      "icon": "certificate",
+      "journeys": true,
+      "title": { "en": "Birth, Marriage & Death" },
+      "subtitle": { "en": "Registrar General's Department" },
+      "services": ["Birth certificate copy", "Marriage certificate copy", "Death certificate copy"],
+      "sources": ["https://rgd.gov.lk/web/index.php/en/services/civil-registration/birth/obtain-certified-copies-translations"]
+    },
+    {
+      "id": "vehicles",
+      "icon": "car",
+      "journeys": false,
+      "title": { "en": "Vehicles & Driving" },
+      "subtitle": { "en": "Department of Motor Traffic" },
+      "services": ["Driving licence (new or renewal)", "Vehicle ownership transfer", "Book a DMT appointment"],
+      "sources": ["https://adaderana.lk/news/250851", "https://adaderana.lk/news/251961"]
+    },
+    {
+      "id": "land",
+      "icon": "map",
+      "journeys": false,
+      "title": { "en": "Land & Property" },
+      "subtitle": { "en": "Registrar General's Dept. (Land Registries) · Land Commissioner General's Dept." },
+      "services": ["Land registry extract", "Deed copies online", "State land permits and grants"],
+      "sources": ["https://www.rgd.gov.lk/web/index.php/en/services/document-land-registration/movable-and-immovable-properties/obtaining-a-certified-copy-of-a-land-record-extract-copies1"]
+    },
+    {
+      "id": "tax",
+      "icon": "receipt",
+      "journeys": false,
+      "title": { "en": "Tax" },
+      "subtitle": { "en": "Inland Revenue Department" },
+      "services": ["TIN registration", "TIN certificate", "Check your TIN"],
+      "sources": ["https://www.newswire.lk/w0i6"]
+    },
+    {
+      "id": "business",
+      "icon": "building-store",
+      "journeys": false,
+      "title": { "en": "Business" },
+      "subtitle": { "en": "Registrar of Companies · Divisional Secretariat" },
+      "services": ["Register a company (eROC)", "Register a business name (sole proprietor)"],
+      "sources": ["https://www.industry.gov.lk/web/wp-content/uploads/2024/08/ROC_E.pdf"]
+    },
+    {
+      "id": "welfare",
+      "icon": "heart-handshake",
+      "journeys": false,
+      "title": { "en": "Welfare & Aswesuma" },
+      "subtitle": { "en": "Welfare Benefits Board · Divisional Secretariat" },
+      "services": ["Aswesuma information and recertification", "Beneficiary bank account recommendation letter", "Samurdhi"],
+      "sources": ["https://www.newswire.lk/2026/11/17/november-aswesuma-payments-expected-on-november-27-new-instructions-issued/"]
+    },
+    {
+      "id": "elders",
+      "icon": "old",
+      "journeys": false,
+      "title": { "en": "Elders" },
+      "subtitle": { "en": "National Secretariat for Elders" },
+      "services": ["Elderly allowance (70+, low income)", "Restore a stopped elderly allowance"],
+      "sources": ["https://www.dailymirror.lk/print/breaking-news/Special-drive-launched-to-restore-elderly-allowance/108-344119"]
+    },
+    {
+      "id": "disability",
+      "icon": "wheelchair",
+      "journeys": false,
+      "title": { "en": "Persons with Disabilities" },
+      "subtitle": { "en": "National Secretariat for Persons with Disabilities" },
+      "services": ["Disability allowance", "Allowance for university students with disabilities"],
+      "sources": ["https://www.themorning.lk/articles/O47CQMgMae515YwvKmeh"]
+    },
+    {
+      "id": "education",
+      "icon": "school",
+      "journeys": false,
+      "title": { "en": "Exams & Certificates" },
+      "subtitle": { "en": "Department of Examinations" },
+      "services": ["O/L and A/L certificates online", "Certificate authentication for use abroad"],
+      "sources": ["https://www.mfa.gov.lk/certificates-issued-by-the-department-of-examinations"]
+    },
+    {
+      "id": "labour",
+      "icon": "briefcase",
+      "journeys": false,
+      "title": { "en": "EPF, ETF & Labour" },
+      "subtitle": { "en": "Department of Labour · ETF Board" },
+      "services": ["EPF retirement claim", "EPF 30% pre-retirement benefit", "ETF withdrawal and balance"],
+      "sources": ["https://labourdept.gov.lk/payment-of-30-pre-benefits-from-employees-provident-fund/"]
+    },
+    {
+      "id": "elections",
+      "icon": "checkbox",
+      "journeys": false,
+      "title": { "en": "Voting" },
+      "subtitle": { "en": "Election Commission" },
+      "services": ["Check your voter registration", "Register or change address", "Voter registration statement"],
+      "sources": ["https://adaderana.lk/news/120468"]
+    },
+    {
+      "id": "legal",
+      "icon": "scale",
+      "journeys": false,
+      "title": { "en": "Legal Help" },
+      "subtitle": { "en": "Legal Aid Commission · Ministry of Justice" },
+      "services": ["Free legal aid", "Document authentication for use abroad"],
+      "sources": ["https://www.moj.gov.lk/index.php/citizens-services"]
+    },
+    {
+      "id": "consumer",
+      "icon": "shopping-cart",
+      "journeys": false,
+      "title": { "en": "Consumer Complaints" },
+      "subtitle": { "en": "Consumer Affairs Authority" },
+      "services": ["Complain about prices or products (hotline 1977)"],
+      "sources": ["https://www.dailymirror.lk/print/news/CAA-conducts-21-000-raids-collects-Rs-285-million-in-2025/239-329477"]
+    },
+    {
+      "id": "family",
+      "icon": "users",
+      "journeys": false,
+      "title": { "en": "Children & Adoption" },
+      "subtitle": { "en": "Department of Probation and Child Care Services" },
+      "services": ["Adoption", "Child protection"],
+      "sources": ["https://www.hcch.net/en/states/authorities/details3/?aid=222"]
+    },
+    {
+      "id": "customs",
+      "icon": "package",
+      "journeys": false,
+      "title": { "en": "Customs & Baggage" },
+      "subtitle": { "en": "Sri Lanka Customs" },
+      "services": ["Passenger baggage allowance", "Unaccompanied baggage"],
+      "sources": ["https://www.customs.gov.lk/personal/travellers/"]
+    },
+    {
+      "id": "council",
+      "icon": "building-community",
+      "journeys": false,
+      "title": { "en": "Local Council" },
+      "subtitle": { "en": "Municipal / Urban Councils · Pradeshiya Sabhas" },
+      "services": ["Garbage collection", "Roads and public health", "Building approval"],
+      "needsCheck": "Services vary by council; confirm locally.",
+      "sources": ["https://en.wikipedia.org/wiki/Maharagama_Urban_Council"]
+    }
+  ]
+}
