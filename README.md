@@ -33,6 +33,17 @@
    npm run dev
    ```
 
+## Roles & Staff Access (Firebase Custom Claims)
+Access to `/officer`, `/admin`, and their backing `/api/*` routes is enforced via Firebase Auth custom claims (`role: "officer" | "admin"`; everyone else defaults to `citizen`), both on the server (`api/_lib/auth.ts`) and in `firestore.rules`.
+
+1. **Bootstrap your first Admin (one-time):** Sign in with Google once in the app, then run:
+   ```bash
+   npm run set-role -- --email you@example.com --role admin
+   ```
+   Sign out and sign back in with Google so Firebase refreshes your ID token with the `admin` claim.
+2. **Add Officers or Admins in the UI:** Open `/admin` → **Staff & Roles**, enter the staff member's Google email (after they've signed in once), choose **Officer** or **Admin**, and click **Update Role**. Ask them to sign out and sign in again to pick up the new role.
+3. **Demo Staff Accounts (for judging):** The login screen includes **Demo officer** and **Demo admin** buttons backed by dedicated Firebase accounts (`demo-officer`, `demo-admin`). Set `DISABLE_DEMO_ROLES=true` in Vercel environment variables to disable them in production.
+
 ## Synthetic Demo Data
 All demo documents in `seed/demo/` and seeded profiles (`Nimali`, `Thaththa`, `Kasun`) are 100% synthetic and contain no real personal data.
 

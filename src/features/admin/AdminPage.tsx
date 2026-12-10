@@ -1,11 +1,13 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState, type FormEvent } from "react";
 import {
   CheckCircle2,
   Loader2,
   Shield,
   Sparkles,
   Trash2,
-  Upload
+  Upload,
+  UserCheck,
+  UserX
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -13,10 +15,18 @@ import { Badge } from "@/components/ui/badge";
 import { useAuth } from "@/context/AuthContext";
 import { CameraCapture } from "@/shared/CameraCapture";
 import type { CompressedImage } from "@/lib/imageCompress";
-import type { OfficeNote, ServiceRecord } from "@shared/schemas";
+import type { OfficeNote, ServiceRecord, UserRole } from "@shared/schemas";
+
+interface StaffUser {
+  uid: string;
+  email: string | null;
+  displayName: string | null;
+  role: "officer" | "admin";
+  isDemo: boolean;
+}
 
 export function AdminPage() {
-  const { getIdToken } = useAuth();
+  const { user, getIdToken } = useAuth();
 
   const [mode, setMode] = useState<"url" | "text" | "image">("url");
   const [sourceUrl, setSourceUrl] = useState("");
@@ -28,6 +38,13 @@ export function AdminPage() {
 
   const [services, setServices] = useState<ServiceRecord[]>([]);
   const [pendingNotes, setPendingNotes] = useState<OfficeNote[]>([]);
+  const [staffUsers, setStaffUsers] = useState<StaffUser[]>([]);
+
+  const [roleEmail, setRoleEmail] = useState("");
+  const [roleTarget, setRoleTarget] = useState<UserRole>("officer");
+  const [roleBusy, setRoleBusy] = useState(false);
+  const [roleMessage, setRoleMessage] = useState<string | null>(null);
+  const [roleError, setRoleError] = useState<string | null>(null);
 
   const loadAdminData = useCallback(async () => {
     setError(null);
@@ -48,6 +65,7 @@ export function AdminPage() {
 
       setServices(data.services as ServiceRecord[]);
       setPendingNotes(data.pendingNotes as OfficeNote[]);
+      setStaffUsers((data.staffUsers ?? []) as StaffUser[]);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to load admin data");
     }
@@ -154,6 +172,47 @@ export function AdminPage() {
     } finally {
       setBusy(false);
     }
+  }
+
+  async function updateUserRole(payload: {
+    email?: string;
+    uid?: string;
+    role: UserRole;
+  }) {
+    setRoleBusy(true);
+    setRoleError(null);
+    setRoleMessage(null);
+    try {
+      const token = await getIdToken();
+      const res = await fetch("/api/set-user-role", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          ...(token ? { Authorization: `Bearer ${token}` } : {})
+        },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.error || "Failed to update role");
+      }
+
+      setRoleEmail("");
+      setRoleMessage(
+        `Updated ${data.email ?? data.uid} to "${data.role}". Ask them to sign out and sign in again to apply the new role.`
+      );
+      await loadAdminData();
+    } catch (err) {
+      setRoleError(err instanceof Error ? err.message : "Failed to update role");
+    } finally {
+      setRoleBusy(false);
+    }
+  }
+
+  function handleRoleSubmit(e: FormEvent) {
+    e.preventDefault();
+    if (!roleEmail.trim()) return;
+    updateUserRole({ email: roleEmail.trim(), role: roleTarget });
   }
 
   return (
@@ -306,6 +365,92 @@ export function AdminPage() {
           </CardContent>
         </Card>
       )}
+
+      <Card>
+        <CardHeader className="pb-3">
+          <CardTitle className="flex items-center gap-2 text-base">
+            <UserCheck className="h-4 w-4 text-primary" />
+            Staff &amp; Roles
+          </CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-3">
+         
+
+          <form onSubmit={handleRoleSubmit} className="flex flex-col gap-2 sm:flex-row">
+            <input
+              type="email"
+              value={roleEmail}
+              onChange={(e) => setRoleEmail(e.target.value)}
+              placeholder="officer@example.gov.lk"
+              className="h-10 flex-1 rounded-md border border-input bg-card px-3 text-sm"
+            />
+            <select
+              value={roleTarget}
+              onChange={(e) => setRoleTarget(e.target.value as UserRole)}
+              className="h-10 rounded-md border border-input bg-card px-3 text-sm"
+            >
+              <option value="officer">Officer</option>
+              <option value="admin">Admin</option>
+              <option value="citizen">Citizen (Revoke)</option>
+            </select>
+            <Button type="submit" disabled={roleBusy || !roleEmail.trim()}>
+              {roleBusy ? <Loader2 className="h-4 w-4 animate-spin" /> : "Update Role"}
+            </Button>
+          </form>
+
+          {roleMessage && (
+            <div className="rounded-md border border-verified-border bg-verified-bg p-2.5 text-xs font-medium text-verified">
+              {roleMessage}
+            </div>
+          )}
+
+          {roleError && (
+            <div className="rounded-md border border-danger-border bg-danger-bg p-2.5 text-xs font-medium text-danger">
+              {roleError}
+            </div>
+          )}
+
+          {staffUsers.length > 0 && (
+            <div className="space-y-1.5 pt-1">
+              {staffUsers.map((s) => (
+                <div
+                  key={s.uid}
+                  className="flex flex-wrap items-center justify-between gap-2 rounded border border-border px-3 py-2 text-sm"
+                >
+                  <div className="min-w-0">
+                    <p className="truncate font-semibold">
+                      {s.email ?? s.displayName ?? s.uid}
+                    </p>
+                    {s.displayName && s.email && (
+                      <p className="truncate text-xs text-muted-foreground">
+                        {s.displayName}
+                      </p>
+                    )}
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Badge variant={s.role === "admin" ? "verified" : "default"}>
+                      {s.role}
+                      {s.isDemo ? " · demo" : ""}
+                    </Badge>
+                    {!s.isDemo && s.uid !== user?.uid && (
+                      <Button
+                        type="button"
+                        size="sm"
+                        variant="outline"
+                        disabled={roleBusy}
+                        onClick={() => updateUserRole({ uid: s.uid, role: "citizen" })}
+                      >
+                        <UserX className="h-3.5 w-3.5" />
+                        Revoke
+                      </Button>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </CardContent>
+      </Card>
 
       <Card>
         <CardHeader className="pb-2">

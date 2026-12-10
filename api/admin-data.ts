@@ -1,6 +1,8 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
 import { requireRole } from "./_lib/auth.js";
-import { getAdminDb } from "./_lib/firebaseAdmin.js";
+import { getAdminAuth, getAdminDb } from "./_lib/firebaseAdmin.js";
+
+const DEMO_UIDS = new Set(["demo-officer", "demo-admin"]);
 
 export default async function handler(
   req: VercelRequest,
@@ -15,12 +17,14 @@ export default async function handler(
 
   try {
     const db = getAdminDb();
+    const adminAuth = getAdminAuth();
 
-    const [servicesSnapshot, notesSnapshot] = await Promise.all([
+    const [servicesSnapshot, notesSnapshot, usersList] = await Promise.all([
       db.collection("services").get(),
       db.collection("officeNotes")
         .where("status", "==", "pending")
-        .get()
+        .get(),
+      adminAuth.listUsers(1000)
     ]);
 
     const services = servicesSnapshot.docs.map((doc) => ({
@@ -33,10 +37,24 @@ export default async function handler(
       id: doc.id
     }));
 
+    const staffUsers = usersList.users
+      .filter((u) => {
+        const r = u.customClaims?.role;
+        return r === "officer" || r === "admin";
+      })
+      .map((u) => ({
+        uid: u.uid,
+        email: u.email ?? null,
+        displayName: u.displayName ?? null,
+        role: u.customClaims?.role as "officer" | "admin",
+        isDemo: DEMO_UIDS.has(u.uid)
+      }));
+
     return res.status(200).json({
       ok: true,
       services,
-      pendingNotes
+      pendingNotes,
+      staffUsers
     });
   } catch (error) {
     console.error("Failed to load admin data:", error);
