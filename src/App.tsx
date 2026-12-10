@@ -21,14 +21,16 @@ import type { UserRole } from "@shared/schemas";
 
 function RequireRole({
   allow,
+  fallback,
   children
 }: {
   allow: readonly UserRole[];
+  fallback: string;
   children: ReactNode;
 }) {
   const { role } = useAuth();
   if (!allow.includes(role)) {
-    return <Navigate to="/journeys" replace />;
+    return <Navigate to={fallback} replace />;
   }
   return <>{children}</>;
 }
@@ -55,18 +57,74 @@ function AppRoutes() {
     <AppShell>
       <Routes>
         <Route path="/" element={<Navigate to={homePath} replace />} />
-        <Route path="/journeys" element={<JourneysListPage />} />
-        <Route path="/journey/:profileId/:id" element={<JourneyPage />} />
-        <Route path="/journey/:id" element={<JourneyPage />} />
-        <Route path="/services" element={<ServicesHomePage />} />
-        <Route path="/service/:serviceId" element={<ServicePage />} />
-        <Route path="/wallet" element={<WalletPage />} />
-        <Route path="/form/:profileId/:journeyId" element={<FormFillerPage />} />
-        <Route path="/letter" element={<LetterPage />} />
+        <Route
+          path="/journeys"
+          element={
+            <RequireRole allow={["citizen"]} fallback={homePath}>
+              <JourneysListPage />
+            </RequireRole>
+          }
+        />
+        <Route
+          path="/journey/:profileId/:id"
+          element={
+            <RequireRole allow={["citizen"]} fallback={homePath}>
+              <JourneyPage />
+            </RequireRole>
+          }
+        />
+        <Route
+          path="/journey/:id"
+          element={
+            <RequireRole allow={["citizen"]} fallback={homePath}>
+              <JourneyPage />
+            </RequireRole>
+          }
+        />
+        <Route
+          path="/services"
+          element={
+            <RequireRole allow={["citizen", "admin"]} fallback={homePath}>
+              <ServicesHomePage />
+            </RequireRole>
+          }
+        />
+        <Route
+          path="/service/:serviceId"
+          element={
+            <RequireRole allow={["citizen", "admin"]} fallback={homePath}>
+              <ServicePage />
+            </RequireRole>
+          }
+        />
+        <Route
+          path="/wallet"
+          element={
+            <RequireRole allow={["citizen"]} fallback={homePath}>
+              <WalletPage />
+            </RequireRole>
+          }
+        />
+        <Route
+          path="/form/:profileId/:journeyId"
+          element={
+            <RequireRole allow={["citizen"]} fallback={homePath}>
+              <FormFillerPage />
+            </RequireRole>
+          }
+        />
+        <Route
+          path="/letter"
+          element={
+            <RequireRole allow={["citizen"]} fallback={homePath}>
+              <LetterPage />
+            </RequireRole>
+          }
+        />
         <Route
           path="/officer"
           element={
-            <RequireRole allow={["officer", "admin"]}>
+            <RequireRole allow={["officer", "admin"]} fallback={homePath}>
               <OfficerPage />
             </RequireRole>
           }
@@ -74,12 +132,19 @@ function AppRoutes() {
         <Route
           path="/admin"
           element={
-            <RequireRole allow={["admin"]}>
+            <RequireRole allow={["admin"]} fallback={homePath}>
               <AdminPage />
             </RequireRole>
           }
         />
-        <Route path="/profiles" element={<ProfilesPage />} />
+        <Route
+          path="/profiles"
+          element={
+            <RequireRole allow={["citizen"]} fallback={homePath}>
+              <ProfilesPage />
+            </RequireRole>
+          }
+        />
         <Route path="*" element={<Navigate to={homePath} replace />} />
       </Routes>
     </AppShell>

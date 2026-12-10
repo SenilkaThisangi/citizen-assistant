@@ -57,7 +57,8 @@ export function ServicePage({
   const { serviceId } = useParams<{ serviceId: string }>();
   const { t } = useTranslation();
   const { lang } = useLang();
-  const { getIdToken } = useAuth();
+  const { getIdToken, role } = useAuth();
+  const isCitizen = role === "citizen";
   const { activeProfile } = useProfiles();
   const navigate = useNavigate();
 
@@ -547,14 +548,16 @@ export function ServicePage({
                 <MapPin className="h-5 w-5 text-primary" />
                 {t("services.officeNotes")}
               </CardTitle>
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => setShowTipForm((s) => !s)}
-              >
-                <MessageSquarePlus className="h-4 w-4" />
-                {t("services.addTip")}
-              </Button>
+                {isCitizen && (
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => setShowTipForm((s) => !s)}
+                  >
+                    <MessageSquarePlus className="h-4 w-4" />
+                    {t("services.addTip")}
+                  </Button>
+                )}
             </CardHeader>
             <CardContent className="space-y-3">
               {tipSuccess && (
@@ -664,7 +667,7 @@ export function ServicePage({
             </div>
           )}
 
-          {!preview && (
+          {!preview && isCitizen && (
             <div className="sticky bottom-16 z-20 pt-2">
               <Button
                 size="lg"

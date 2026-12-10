@@ -33,8 +33,8 @@ export function AppShell({ children }: { children: ReactNode }) {
   const { t } = useTranslation();
   const { lang, setLang } = useLang();
   const { role, resetDemo, deleteMyData, signOut, busy } = useAuth();
-  const canViewOfficer = role === "officer" || role === "admin";
-  const canViewAdmin = role === "admin";
+  const isCitizen = role === "citizen";
+  const isAdmin = role === "admin";
   const { profiles, activeProfile, setActiveProfileId } = useProfiles();
   const { analyzing: letterAnalyzing } = useLetter();
   const location = useLocation();
@@ -48,7 +48,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   ];
 
   return (
-    <div className="bg-batik-page min-h-screen pb-20">
+    <div className={cn("bg-batik-page min-h-screen", isCitizen ? "pb-20" : "pb-8")}>
       <header className="sticky top-0 z-30 bg-primary text-primary-foreground shadow-sm">
         <BatikStrip variant="header" />
         <div className="mx-auto flex max-w-3xl items-center justify-between gap-2 px-4 py-3">
@@ -101,28 +101,36 @@ export function AppShell({ children }: { children: ReactNode }) {
                   className="absolute right-0 mt-2 w-52 rounded-md border border-border bg-card py-1 text-sm text-foreground shadow-lg"
                   onMouseLeave={() => setMenuOpen(false)}
                 >
-                  {canViewOfficer && (
-                    <Link
-                      to="/officer"
-                      onClick={() => setMenuOpen(false)}
-                      className="flex items-center gap-2.5 px-3.5 py-2.5 hover:bg-accent"
-                    >
-                      <UserCheck className="h-4 w-4 text-primary" />
-                      {t("menu.officer")}
-                    </Link>
+                  {isAdmin && (
+                    <>
+                      <Link
+                        to="/admin"
+                        onClick={() => setMenuOpen(false)}
+                        className="flex items-center gap-2.5 px-3.5 py-2.5 hover:bg-accent"
+                      >
+                        <Shield className="h-4 w-4 text-primary" />
+                        {t("menu.admin")}
+                      </Link>
+                      <Link
+                        to="/officer"
+                        onClick={() => setMenuOpen(false)}
+                        className="flex items-center gap-2.5 px-3.5 py-2.5 hover:bg-accent"
+                      >
+                        <UserCheck className="h-4 w-4 text-primary" />
+                        {t("menu.officer")}
+                      </Link>
+                      <Link
+                        to="/services"
+                        onClick={() => setMenuOpen(false)}
+                        className="flex items-center gap-2.5 px-3.5 py-2.5 hover:bg-accent"
+                      >
+                        <FileText className="h-4 w-4 text-primary" />
+                        {t("nav.services")}
+                      </Link>
+                      <hr className="my-1 border-border" />
+                    </>
                   )}
-                  {canViewAdmin && (
-                    <Link
-                      to="/admin"
-                      onClick={() => setMenuOpen(false)}
-                      className="flex items-center gap-2.5 px-3.5 py-2.5 hover:bg-accent"
-                    >
-                      <Shield className="h-4 w-4 text-primary" />
-                      {t("menu.admin")}
-                    </Link>
-                  )}
-                  {canViewOfficer && <hr className="my-1 border-border" />}
-                  {role === "citizen" && (
+                  {isCitizen && (
                     <>
                       <button
                         type="button"
@@ -169,7 +177,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           </div>
         </div>
 
-        {profiles.length > 0 && (
+        {isCitizen && profiles.length > 0 && (
           <div className="border-t border-white/15 bg-secondary/90">
             <div className="mx-auto flex max-w-3xl items-center gap-2 overflow-x-auto px-4 py-2">
               <Users className="h-4 w-4 shrink-0 text-white/75" />
@@ -212,37 +220,39 @@ export function AppShell({ children }: { children: ReactNode }) {
         {children}
       </main>
 
-      <nav className="fixed bottom-0 left-0 right-0 z-30 border-t border-border bg-card shadow-md print:hidden">
-        <div className="mx-auto grid max-w-3xl grid-cols-4">
-          {navItems.map((item) => {
-            const Icon = item.icon;
-            const active =
-              location.pathname === item.to ||
-              (item.to === "/journeys" && location.pathname.startsWith("/journey/")) ||
-              (item.to === "/services" && location.pathname.startsWith("/service/"));
-            return (
-              <Link
-                key={item.to}
-                to={item.to}
-                className={cn(
-                  "flex flex-col items-center justify-center gap-1 py-2.5 text-xs font-semibold transition-colors",
-                  active
-                    ? "border-t-2 border-primary text-primary"
-                    : "text-muted-foreground hover:text-foreground"
-                )}
-              >
-                <span className="relative">
-                  <Icon className="h-5 w-5" />
-                  {item.to === "/letter" && letterAnalyzing && (
-                    <span className="absolute -right-1 -top-1 h-2.5 w-2.5 animate-pulse rounded-full bg-[#E2A52F]" />
+      {isCitizen && (
+        <nav className="fixed bottom-0 left-0 right-0 z-30 border-t border-border bg-card shadow-md print:hidden">
+          <div className="mx-auto grid max-w-3xl grid-cols-4">
+            {navItems.map((item) => {
+              const Icon = item.icon;
+              const active =
+                location.pathname === item.to ||
+                (item.to === "/journeys" && location.pathname.startsWith("/journey/")) ||
+                (item.to === "/services" && location.pathname.startsWith("/service/"));
+              return (
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  className={cn(
+                    "flex flex-col items-center justify-center gap-1 py-2.5 text-xs font-semibold transition-colors",
+                    active
+                      ? "border-t-2 border-primary text-primary"
+                      : "text-muted-foreground hover:text-foreground"
                   )}
-                </span>
-                <span className="truncate max-w-[90%]">{item.label}</span>
-              </Link>
-            );
-          })}
-        </div>
-      </nav>
+                >
+                  <span className="relative">
+                    <Icon className="h-5 w-5" />
+                    {item.to === "/letter" && letterAnalyzing && (
+                      <span className="absolute -right-1 -top-1 h-2.5 w-2.5 animate-pulse rounded-full bg-[#E2A52F]" />
+                    )}
+                  </span>
+                  <span className="truncate max-w-[90%]">{item.label}</span>
+                </Link>
+              );
+            })}
+          </div>
+        </nav>
+      )}
     </div>
   );
 }

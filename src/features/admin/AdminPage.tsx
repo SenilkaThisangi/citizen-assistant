@@ -9,6 +9,7 @@ import {
 } from "react";
 import {
   CheckCircle2,
+  FilePlus2,
   Loader2,
   Pencil,
   Shield,
@@ -23,7 +24,11 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { useAuth } from "@/context/AuthContext";
 import { CameraCapture } from "@/shared/CameraCapture";
-import { ServiceEditor, normalizeDraftForEditor } from "./ServiceEditor";
+import {
+  ServiceEditor,
+  createBlankServiceDraft,
+  normalizeDraftForEditor
+} from "./ServiceEditor";
 import type { CompressedImage } from "@/lib/imageCompress";
 import type {
   DocumentType,
@@ -74,7 +79,7 @@ class EditorErrorBoundary extends Component<
 export function AdminPage() {
   const { user, getIdToken } = useAuth();
 
-  const [mode, setMode] = useState<"url" | "text" | "image">("url");
+  const [mode, setMode] = useState<"url" | "text" | "image" | "manual">("url");
   const [sourceUrl, setSourceUrl] = useState("");
   const [sourceText, setSourceText] = useState("");
   const [draftService, setDraftService] = useState<ServiceRecord | null>(null);
@@ -284,7 +289,7 @@ export function AdminPage() {
         </CardHeader>
         <CardContent className="space-y-3">
           <div className="flex flex-wrap gap-2">
-            {(["url", "text", "image"] as const).map((m) => (
+            {(["url", "text", "image", "manual"] as const).map((m) => (
               <Button
                 key={m}
                 type="button"
@@ -296,7 +301,9 @@ export function AdminPage() {
                   ? "Website link"
                   : m === "text"
                     ? "Paste text"
-                    : "Upload a document"}
+                    : m === "image"
+                      ? "Upload a document"
+                      : "Start from scratch"}
               </Button>
             ))}
           </div>
@@ -373,6 +380,27 @@ export function AdminPage() {
             </div>
           )}
 
+          {mode === "manual" && (
+            <div className="space-y-2">
+              <p className="text-xs text-muted-foreground">
+                Write a new service guide yourself without using AI.
+              </p>
+              <Button
+                type="button"
+                disabled={busy}
+                onClick={() => {
+                  setError(null);
+                  setMessage(null);
+                  setDraftService(createBlankServiceDraft());
+                  setDraftKey((k) => k + 1);
+                }}
+              >
+                <FilePlus2 className="h-4 w-4" />
+                Open blank form
+              </Button>
+            </div>
+          )}
+
           {message && (
             <div className="rounded-md border border-verified-border bg-verified-bg p-2.5 text-xs font-medium text-verified">
               {message}
@@ -389,13 +417,14 @@ export function AdminPage() {
 
       {draftService && (
         <div className="space-y-3">
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between gap-3 rounded-xl border border-ink-line bg-card px-4 py-3 shadow-sm">
             <h2 className="text-base font-bold">Review &amp; edit draft</h2>
             <Button
               type="button"
               size="sm"
-              variant="ghost"
+              variant="outline"
               onClick={() => setDraftService(null)}
+              className="border-danger-border bg-danger-bg/60 font-semibold text-danger shadow-sm hover:bg-danger-bg hover:text-danger"
             >
               <X className="h-4 w-4" /> Close editor
             </Button>

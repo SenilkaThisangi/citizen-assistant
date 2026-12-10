@@ -331,10 +331,69 @@ export function normalizeDraftForEditor(input: unknown): ServiceRecord {
   };
 }
 
+export function createBlankServiceDraft(): ServiceRecord {
+  return {
+    id: "new_service",
+    status: "draft",
+    category: "gn",
+    titles: { en: "", si: "", ta: "" },
+    summary: { en: "", si: "", ta: "" },
+    intakeQuestions: [],
+    routes: [
+      {
+        id: "standard",
+        when: {},
+        titles: { en: "", si: "", ta: "" },
+        prerequisites: [],
+        requiredDocuments: [{ docType: "nic", mandatory: true }],
+        conditionalDocuments: [],
+        steps: [
+          {
+            id: "s1",
+            order: 1,
+            type: "manual",
+            title: { en: "", si: "", ta: "" },
+            detail: { en: "", si: "", ta: "" }
+          }
+        ],
+        fees: {
+          amountLkr: null,
+          notes: { en: "Confirm locally before paying.", si: "", ta: "" }
+        },
+        processingTime: { en: "", si: "", ta: "" }
+      }
+    ],
+    sources: [],
+    needsLocalConfirmation: [],
+    verifiedBy: "Admin",
+    verifiedAt: new Date().toISOString().slice(0, 10),
+    version: 1
+  };
+}
+
 function prepareForSave(values: Service, status: "draft" | "published"): ServiceRecord {
+  const generatedId =
+    values.titles.en
+      .trim()
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "_")
+      .replace(/^_|_$/g, "") || `service_${Date.now()}`;
+
+  const cleanSources = (values.sources ?? [])
+    .filter((s) => typeof s?.url === "string" && s.url.trim().length > 0)
+    .map((s) => ({
+      title: s.title?.trim() || s.url.trim(),
+      url: s.url.trim()
+    }));
+
   return {
     ...values,
+    id:
+      !values.id || values.id === "new_service"
+        ? generatedId
+        : values.id,
     status,
+    sources: cleanSources,
     routes: values.routes.map((r) => ({
       ...r,
       fees: {
@@ -384,6 +443,7 @@ export function ServiceEditor({
   });
 
   const routes = useFieldArray({ control, name: "routes", keyName: "_key" });
+  const sources = useFieldArray({ control, name: "sources", keyName: "_key" });
   const [activeRoute, setActiveRoute] = useState(0);
   const [savingDraft, setSavingDraft] = useState(false);
   const live = watch();
@@ -460,21 +520,51 @@ export function ServiceEditor({
         </Section>
 
         <Section title="Where this information came from">
-          {(live.sources ?? []).length === 0 ? (
-            <p className="hint">No source URL attached.</p>
+          {sources.fields.length === 0 ? (
+            <p className="hint">No source URL attached yet.</p>
           ) : (
-            (live.sources ?? []).map((s, i) => (
-              <a
-                key={i}
-                href={s.url}
-                target="_blank"
-                rel="noreferrer"
-                className="block break-all text-sm text-indigo underline"
-              >
-                {s.title || s.url}
-              </a>
-            ))
+            <div className="space-y-2">
+              {sources.fields.map((s, i) => {
+                const liveUrl = live.sources?.[i]?.url;
+                return (
+                  <div key={(s as any)._key ?? i} className="space-y-1.5 rounded-lg border border-ink-line p-2.5">
+                    <div className="flex items-center gap-2">
+                      <input
+                        {...register(`sources.${i}.title` as any)}
+                        placeholder="Source name (e.g. gov.lk)"
+                        className="input flex-1"
+                      />
+                      <IconBtn label="Remove source" onClick={() => sources.remove(i)}>
+                        ✕
+                      </IconBtn>
+                    </div>
+                    <input
+                      {...register(`sources.${i}.url` as any)}
+                      placeholder="https://www.gov.lk/..."
+                      className="input w-full"
+                    />
+                    {liveUrl && /^https?:\/\//i.test(liveUrl) && (
+                      <a
+                        href={liveUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="block break-all text-xs text-indigo underline"
+                      >
+                        Open source ↗
+                      </a>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
           )}
+          <button
+            type="button"
+            className="btn-link"
+            onClick={() => sources.append({ title: "", url: "" })}
+          >
+            + Add source link
+          </button>
           <p className="hint">
             Check the details above against this source before publishing.
           </p>
@@ -489,7 +579,7 @@ export function ServiceEditor({
           </pre>
         </details>
 
-        <div className="sticky bottom-16 z-20 flex gap-3 rounded-lg border border-ink-line bg-cream-light px-3 py-3 shadow-sm lg:bottom-4">
+        <div className="sticky bottom-4 z-20 flex gap-3 rounded-lg border border-ink-line bg-cream-light px-3 py-3 shadow-sm">
           <button
             type="button"
             className="btn-secondary flex-1"
