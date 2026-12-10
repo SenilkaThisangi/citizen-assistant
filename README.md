@@ -1,6 +1,8 @@
-# Citizen Service Assistant
+# Ekawara
 
-**Get it right before you go.** Know the exact route and documents for Sri Lankan government services, check physical documents for mismatches before leaving home, pre-fill printable forms from your wallet, and hand off a pre-verified counter token to the officer — in Sinhala, Tamil, or English.
+**Get it right before you go.** Know the exact route and documents for Sri Lankan government services, check physical documents for mismatches before leaving home, pre-fill printable forms from your wallet, and hand off a pre-verified counter token to the officer — in සිංහල, தமிழ், or English.
+
+> Built for **AI Kasthiram, DevFest Sri Lanka 2026** — Track 1: Government Digitalisation. *(Not an official government app.)*
 
 ## Key Features
 - **Smart-Routing Service Guide:** Wizard intake questions pick the exact route (e.g., Pensioner Bank Fingerprint route vs. GN Paper Form; Local Police Report vs. Police HQ Visa Clearance) with verified sources, conditional document rules (Nov 2025 marital status proof), official booking links, and district-matched local office notes. Unknown services fall back to Gemini with an **Unverified — confirm with office** badge.
@@ -10,12 +12,12 @@
 - **Read-Aloud (TTS):** One-tap audio playback in Sinhala, Tamil, and English for older users.
 - **Pre-Verified Counter Token & Officer View (`/officer`):** Document-gated counter token (`QR` + 6-digit code + 1-click Demo Packet) with zero PII inside the QR.
 - **Letter Explainer (`/letter`):** Snap a photo of an official letter for a plain summary, deadline, audio playback, and 1-tap journey start.
-- **Admin AI Onboarding (`/admin`):** Draft new trilingual services from a URL, pasted text, or circular image, validated with Zod before publishing.
+- **Admin Service Editor & Staff Roles (`/admin`):** Draft trilingual service guides from an official URL, pasted text, photo/PDF circular, or a blank form—then review and edit in a visual form with live citizen preview and Zod validation before publishing, plus manage Officer/Admin roles by email.
 
 ## Tech Stack (\$0 Free-Tier Architecture)
-- **Frontend:** React 19, Vite, TypeScript, Tailwind CSS, `vite-plugin-pwa`, `i18next`, `pdf-lib`, `qrcode`, `html5-qrcode`
-- **Backend:** Vercel Serverless Functions (`/api/*.ts`) + Zod shared schemas (`shared/`)
-- **Auth & Database:** Firebase Auth (isolated Anonymous Demo sessions + Google) & Cloud Firestore (Spark Free Plan)
+- **Frontend:** React 19, Vite, TypeScript, Tailwind CSS, `vite-plugin-pwa`, `i18next`, `react-hook-form`, `pdf-lib`, `qrcode`, `html5-qrcode`
+- **Backend:** Consolidated Vercel Serverless router (`api/index.ts` → `api/_handlers/`) + shared Zod schemas & deterministic Sri Lanka rules (`shared/`)
+- **Auth & Database:** Firebase Auth (Custom Claims RBAC + isolated Anonymous Demo sessions + Google) & Cloud Firestore (Spark Free Plan)
 - **AI:** Google Gemini (`@google/genai`) for Vision, structured JSON, grounding fallback, and TTS
 
 ## Local Development

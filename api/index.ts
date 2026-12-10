@@ -15,7 +15,6 @@ import setUserRole from "./_handlers/set-user-role.js";
 import speak from "./_handlers/speak.js";
 import startJourney from "./_handlers/start-journey.js";
 import submitOfficeNote from "./_handlers/submit-office-note.js";
-import testGemini from "./_handlers/test-gemini.js";
 
 type ApiHandler = (req: VercelRequest, res: VercelResponse) => unknown | Promise<unknown>;
 
@@ -35,8 +34,7 @@ const ROUTES: Record<string, ApiHandler> = {
   "set-user-role": setUserRole,
   speak,
   "start-journey": startJourney,
-  "submit-office-note": submitOfficeNote,
-  "test-gemini": testGemini
+  "submit-office-note": submitOfficeNote
 };
 
 function resolveRouteName(req: VercelRequest): string {
