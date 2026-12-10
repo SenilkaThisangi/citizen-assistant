@@ -5,6 +5,7 @@ import { compressImageFile, type CompressedImage } from "@/lib/imageCompress";
 
 interface CameraCaptureProps {
   onCapture: (img: CompressedImage) => void;
+  onPdfCapture?: (pdf: { base64: string; mimeType: "application/pdf" }) => void;
   disabled?: boolean;
   cameraLabel?: string;
   uploadLabel?: string;
@@ -12,6 +13,7 @@ interface CameraCaptureProps {
 
 export function CameraCapture({
   onCapture,
+  onPdfCapture,
   disabled,
   cameraLabel = "Take Photo",
   uploadLabel = "Upload Image"
@@ -27,8 +29,19 @@ export function CameraCapture({
 
     setCompressing(true);
     try {
-      const compressed = await compressImageFile(file);
-      onCapture(compressed);
+      if (onPdfCapture && file.type === "application/pdf") {
+        const dataUrl = await new Promise<string>((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(String(reader.result ?? ""));
+          reader.onerror = () => reject(new Error("Could not read PDF file"));
+          reader.readAsDataURL(file);
+        });
+        const base64 = dataUrl.split(",")[1] ?? "";
+        onPdfCapture({ base64, mimeType: "application/pdf" });
+      } else {
+        const compressed = await compressImageFile(file);
+        onCapture(compressed);
+      }
     } finally {
       setCompressing(false);
     }
@@ -49,7 +62,7 @@ export function CameraCapture({
       <input
         ref={fileInputRef}
         type="file"
-        accept="image/*"
+        accept={onPdfCapture ? "image/*,application/pdf" : "image/*"}
         onChange={handleFileChange}
         className="hidden"
       />

@@ -12,7 +12,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (!caller) return;
 
   const { action = "publish_service", service, noteId } = (req.body ?? {}) as {
-    action?: "publish_service" | "approve_note" | "reject_note";
+    action?: "publish_service" | "save_draft" | "approve_note" | "reject_note";
     service?: unknown;
     noteId?: string;
   };
@@ -30,14 +30,15 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       return res.status(200).json({ ok: true });
     }
 
+    const status = action === "save_draft" ? "draft" : "published";
     const parsed = ServiceSchema.parse({
       ...(service as Record<string, unknown>),
-      status: "published",
+      status,
       verifiedAt: new Date().toISOString().slice(0, 10)
     });
 
     await db.collection("services").doc(parsed.id).set(parsed);
-    return res.status(200).json({ ok: true, serviceId: parsed.id });
+    return res.status(200).json({ ok: true, serviceId: parsed.id, status });
   } catch (err) {
     return res.status(400).json({
       error: err instanceof Error ? err.message : "Validation or publish failed"

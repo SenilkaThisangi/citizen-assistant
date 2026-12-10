@@ -203,7 +203,14 @@ export function AppShell({ children }: { children: ReactNode }) {
         )}
       </header>
 
-      <main className="mx-auto max-w-3xl px-4 py-5">{children}</main>
+      <main
+        className={cn(
+          "mx-auto px-4 py-5",
+          location.pathname === "/admin" ? "max-w-6xl" : "max-w-3xl"
+        )}
+      >
+        {children}
+      </main>
 
       <nav className="fixed bottom-0 left-0 right-0 z-30 border-t border-border bg-card shadow-md print:hidden">
         <div className="mx-auto grid max-w-3xl grid-cols-4">

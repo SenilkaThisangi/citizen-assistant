@@ -19,13 +19,15 @@ export default async function handler(
     const db = getAdminDb();
     const adminAuth = getAdminAuth();
 
-    const [servicesSnapshot, notesSnapshot, usersList] = await Promise.all([
-      db.collection("services").get(),
-      db.collection("officeNotes")
-        .where("status", "==", "pending")
-        .get(),
-      adminAuth.listUsers(1000)
-    ]);
+    const [servicesSnapshot, notesSnapshot, docTypesSnapshot, usersList] =
+      await Promise.all([
+        db.collection("services").get(),
+        db.collection("officeNotes")
+          .where("status", "==", "pending")
+          .get(),
+        db.collection("documentTypes").get(),
+        adminAuth.listUsers(1000)
+      ]);
 
     const services = servicesSnapshot.docs.map((doc) => ({
       ...doc.data(),
@@ -33,6 +35,11 @@ export default async function handler(
     }));
 
     const pendingNotes = notesSnapshot.docs.map((doc) => ({
+      ...doc.data(),
+      id: doc.id
+    }));
+
+    const documentTypes = docTypesSnapshot.docs.map((doc) => ({
       ...doc.data(),
       id: doc.id
     }));
@@ -54,6 +61,7 @@ export default async function handler(
       ok: true,
       services,
       pendingNotes,
+      documentTypes,
       staffUsers
     });
   } catch (error) {

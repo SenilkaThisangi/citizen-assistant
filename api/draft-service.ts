@@ -59,7 +59,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 {
   "id": "snake_case_service_id",
   "status": "draft",
-  "category": "gn" | "identity" | "pension" | "travel" | "civil" | "police",
+  "category": "gn" | "identity" | "pension" | "travel" | "civil" | "police" | "vehicles" | "land" | "tax" | "business" | "welfare" | "elders" | "disability" | "education" | "labour" | "elections" | "legal" | "consumer" | "family" | "customs" | "council",
   "titles": { "en": "...", "si": "...", "ta": "..." },
   "summary": { "en": "...", "si": "...", "ta": "..." },
   "intakeQuestions": [],
@@ -108,7 +108,12 @@ Rules:
       })
     );
 
-    const draft = JSON.parse(aiRes.text ?? "{}");
+    const rawText = (aiRes.text ?? "{}")
+      .trim()
+      .replace(/^```(?:json)?\s*/i, "")
+      .replace(/\s*```$/i, "");
+    const parsed = JSON.parse(rawText);
+    const draft = Array.isArray(parsed) ? (parsed[0] ?? {}) : parsed;
     return res.status(200).json({ ok: true, draft });
   } catch (err) {
     return res.status(500).json({

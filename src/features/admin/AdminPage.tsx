@@ -1,21 +1,36 @@
-import { useCallback, useEffect, useState, type FormEvent } from "react";
+import {
+  Component,
+  useCallback,
+  useEffect,
+  useState,
+  type ErrorInfo,
+  type FormEvent,
+  type ReactNode
+} from "react";
 import {
   CheckCircle2,
   Loader2,
+  Pencil,
   Shield,
   Sparkles,
   Trash2,
-  Upload,
   UserCheck,
-  UserX
+  UserX,
+  X
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { useAuth } from "@/context/AuthContext";
 import { CameraCapture } from "@/shared/CameraCapture";
+import { ServiceEditor, normalizeDraftForEditor } from "./ServiceEditor";
 import type { CompressedImage } from "@/lib/imageCompress";
-import type { OfficeNote, ServiceRecord, UserRole } from "@shared/schemas";
+import type {
+  DocumentType,
+  OfficeNote,
+  ServiceRecord,
+  UserRole
+} from "@shared/schemas";
 
 interface StaffUser {
   uid: string;
@@ -25,19 +40,52 @@ interface StaffUser {
   isDemo: boolean;
 }
 
+class EditorErrorBoundary extends Component<
+  { fallbackData: unknown; children: ReactNode },
+  { error: Error | null }
+> {
+  state: { error: Error | null } = { error: null };
+
+  static getDerivedStateFromError(error: Error) {
+    return { error };
+  }
+
+  componentDidCatch(error: Error, info: ErrorInfo) {
+    console.error("[ServiceEditor crash]", error, info);
+  }
+
+  render() {
+    if (this.state.error) {
+      return (
+        <div className="space-y-3 rounded-lg border border-danger-border bg-danger-bg p-4 text-sm text-danger">
+          <p className="font-semibold">
+            Could not open the visual editor: {this.state.error.message}
+          </p>
+          <pre className="max-h-72 overflow-auto rounded bg-ink p-3 text-xs text-cream">
+            {JSON.stringify(this.props.fallbackData, null, 2)}
+          </pre>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
+
 export function AdminPage() {
   const { user, getIdToken } = useAuth();
 
   const [mode, setMode] = useState<"url" | "text" | "image">("url");
   const [sourceUrl, setSourceUrl] = useState("");
   const [sourceText, setSourceText] = useState("");
-  const [draftJson, setDraftJson] = useState("");
+  const [draftService, setDraftService] = useState<ServiceRecord | null>(null);
+  const [draftKey, setDraftKey] = useState(0);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   const [services, setServices] = useState<ServiceRecord[]>([]);
   const [pendingNotes, setPendingNotes] = useState<OfficeNote[]>([]);
+  const [documentTypes, setDocumentTypes] = useState<DocumentType[]>([]);
   const [staffUsers, setStaffUsers] = useState<StaffUser[]>([]);
 
   const [roleEmail, setRoleEmail] = useState("");
@@ -65,6 +113,7 @@ export function AdminPage() {
 
       setServices(data.services as ServiceRecord[]);
       setPendingNotes(data.pendingNotes as OfficeNote[]);
+      setDocumentTypes((data.documentTypes ?? []) as DocumentType[]);
       setStaffUsers((data.staffUsers ?? []) as StaffUser[]);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to load admin data");
@@ -95,8 +144,9 @@ export function AdminPage() {
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Drafting failed");
-      setDraftJson(JSON.stringify(data.draft, null, 2));
-      setMessage("AI draft generated. Review or edit the JSON below, then click Publish Live.");
+      setDraftService(normalizeDraftForEditor(data.draft as Record<string, unknown>));
+      setDraftKey((k) => k + 1);
+      setMessage("Draft ready. Review the details below, then save or publish.");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Drafting failed");
     } finally {
@@ -104,12 +154,13 @@ export function AdminPage() {
     }
   }
 
-  async function handlePublish() {
-    setBusy(true);
+  async function saveOrPublishService(
+    service: ServiceRecord,
+    action: "save_draft" | "publish_service"
+  ) {
     setError(null);
     setMessage(null);
     try {
-      const parsed = JSON.parse(draftJson);
       const token = await getIdToken();
       const res = await fetch("/api/publish-service", {
         method: "POST",
@@ -117,22 +168,22 @@ export function AdminPage() {
           "Content-Type": "application/json",
           ...(token ? { Authorization: `Bearer ${token}` } : {})
         },
-        body: JSON.stringify({
-          action: "publish_service",
-          service: parsed
-        })
+        body: JSON.stringify({ action, service })
       });
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Publish failed");
-      setMessage(`Service "${data.serviceId}" published live to /services.`);
-      setDraftJson("");
-      setSourceUrl("");
-      setSourceText("");
+      if (!res.ok) throw new Error(data.error || "Save failed");
+
+      if (action === "publish_service") {
+        setMessage(`Service "${data.serviceId}" published live to /services.`);
+        setDraftService(null);
+        setSourceUrl("");
+        setSourceText("");
+      } else {
+        setMessage(`Draft "${data.serviceId}" saved.`);
+      }
       await loadAdminData();
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Invalid JSON or publish failed");
-    } finally {
-      setBusy(false);
+      setError(err instanceof Error ? err.message : "Save failed");
     }
   }
 
@@ -220,19 +271,19 @@ export function AdminPage() {
       <div>
         <h1 className="flex items-center gap-2 text-xl font-bold">
           <Shield className="h-5 w-5 text-primary" />
-          Admin: Add Services with AI
+          Add a new service
         </h1>
         <p className="text-sm text-muted-foreground">
-          Paste a gov.lk link, paste official text, or upload a circular — AI drafts a trilingual service record for review.
+          Share the official information, and AI will write the service guide for you to check.
         </p>
       </div>
 
       <Card>
         <CardHeader className="pb-3">
-          <CardTitle className="text-base">Draft New Service</CardTitle>
+          <CardTitle className="text-base">Where&apos;s the information from?</CardTitle>
         </CardHeader>
         <CardContent className="space-y-3">
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
             {(["url", "text", "image"] as const).map((m) => (
               <Button
                 key={m}
@@ -241,31 +292,47 @@ export function AdminPage() {
                 variant={mode === m ? "default" : "outline"}
                 onClick={() => setMode(m)}
               >
-                {m === "url" ? "gov.lk URL" : m === "text" ? "Paste Text" : "Image / Circular"}
+                {m === "url"
+                  ? "Website link"
+                  : m === "text"
+                    ? "Paste text"
+                    : "Upload a document"}
               </Button>
             ))}
           </div>
 
           {mode === "url" && (
-            <div className="flex gap-2">
-              <input
-                value={sourceUrl}
-                onChange={(e) => setSourceUrl(e.target.value)}
-                placeholder="https://www.gov.lk/..."
-                className="h-11 flex-1 rounded-md border border-input bg-card px-3 text-sm"
-              />
-              <Button
-                disabled={busy || !sourceUrl.trim()}
-                onClick={() => handleDraft()}
-              >
-                {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />}
-                Draft
-              </Button>
+            <div className="space-y-2">
+              <p className="text-xs text-muted-foreground">
+                Paste a link to an official government page.
+              </p>
+              <div className="flex gap-2">
+                <input
+                  value={sourceUrl}
+                  onChange={(e) => setSourceUrl(e.target.value)}
+                  placeholder="https://www.gov.lk/..."
+                  className="h-11 flex-1 rounded-md border border-input bg-card px-3 text-sm"
+                />
+                <Button
+                  disabled={busy || !sourceUrl.trim()}
+                  onClick={() => handleDraft()}
+                >
+                  {busy ? (
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                  ) : (
+                    <Sparkles className="h-4 w-4" />
+                  )}
+                  Draft
+                </Button>
+              </div>
             </div>
           )}
 
           {mode === "text" && (
             <div className="space-y-2">
+              <p className="text-xs text-muted-foreground">
+                Copy and paste the requirements from an official source.
+              </p>
               <textarea
                 rows={4}
                 value={sourceText}
@@ -277,21 +344,33 @@ export function AdminPage() {
                 disabled={busy || !sourceText.trim()}
                 onClick={() => handleDraft()}
               >
-                {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />}
+                {busy ? (
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                ) : (
+                  <Sparkles className="h-4 w-4" />
+                )}
                 Draft with AI
               </Button>
             </div>
           )}
 
           {mode === "image" && (
-            <CameraCapture
-              disabled={busy}
-              onCapture={(img: CompressedImage) =>
-                handleDraft({ imageBase64: img.base64, mimeType: img.mimeType })
-              }
-              cameraLabel="Capture Circular"
-              uploadLabel="Upload Screenshot"
-            />
+            <div className="space-y-2">
+              <p className="text-xs text-muted-foreground">
+                A photo or PDF of a circular, form or notice.
+              </p>
+              <CameraCapture
+                disabled={busy}
+                onCapture={(img: CompressedImage) =>
+                  handleDraft({ imageBase64: img.base64, mimeType: img.mimeType })
+                }
+                onPdfCapture={(pdf) =>
+                  handleDraft({ imageBase64: pdf.base64, mimeType: pdf.mimeType })
+                }
+                cameraLabel="Take photo"
+                uploadLabel="Upload file"
+              />
+            </div>
           )}
 
           {message && (
@@ -305,26 +384,36 @@ export function AdminPage() {
               {error}
             </div>
           )}
-
-          {draftJson && (
-            <div className="space-y-2 pt-2">
-              <label className="block text-xs font-bold uppercase text-muted-foreground">
-                Editable Draft JSON (Validated by Zod on Publish)
-              </label>
-              <textarea
-                rows={12}
-                value={draftJson}
-                onChange={(e) => setDraftJson(e.target.value)}
-                className="w-full rounded-md border border-input bg-secondary p-3 font-mono text-xs text-secondary-foreground"
-              />
-              <Button disabled={busy} onClick={handlePublish} className="w-full">
-                {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Upload className="h-4 w-4" />}
-                Approve &amp; Publish Live
-              </Button>
-            </div>
-          )}
         </CardContent>
       </Card>
+
+      {draftService && (
+        <div className="space-y-3">
+          <div className="flex items-center justify-between">
+            <h2 className="text-base font-bold">Review &amp; edit draft</h2>
+            <Button
+              type="button"
+              size="sm"
+              variant="ghost"
+              onClick={() => setDraftService(null)}
+            >
+              <X className="h-4 w-4" /> Close editor
+            </Button>
+          </div>
+          <EditorErrorBoundary
+            key={`boundary-${draftService.id}-${draftKey}`}
+            fallbackData={draftService}
+          >
+            <ServiceEditor
+              key={`${draftService.id}-${draftKey}`}
+              draft={draftService}
+              documentTypes={documentTypes}
+              onSaveDraft={(s) => saveOrPublishService(s, "save_draft")}
+              onPublish={(s) => saveOrPublishService(s, "publish_service")}
+            />
+          </EditorErrorBoundary>
+        </div>
+      )}
 
       {pendingNotes.length > 0 && (
         <Card>
@@ -374,7 +463,9 @@ export function AdminPage() {
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-3">
-         
+          <p className="text-xs text-muted-foreground">
+            Assign Officer or Admin access by Google email. The person must sign in with Google once first, then sign out and back in after you update their role.
+          </p>
 
           <form onSubmit={handleRoleSubmit} className="flex flex-col gap-2 sm:flex-row">
             <input
@@ -455,17 +546,36 @@ export function AdminPage() {
       <Card>
         <CardHeader className="pb-2">
           <CardTitle className="text-base">
-            Published Services ({services.length})
+            Services ({services.length})
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-2 text-sm">
           {services.map((s) => (
             <div
               key={s.id}
-              className="flex items-center justify-between rounded border border-border px-3 py-2"
+              className="flex flex-wrap items-center justify-between gap-2 rounded border border-border px-3 py-2"
             >
               <span className="font-semibold">{s.titles.en}</span>
-              <Badge variant="verified">v{s.version} · {s.verifiedAt}</Badge>
+              <div className="flex items-center gap-2">
+                <Badge variant={s.status === "draft" ? "warning" : "verified"}>
+                  {s.status === "draft" ? "Draft" : `v${s.version} · ${s.verifiedAt}`}
+                </Badge>
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="outline"
+                  onClick={() => {
+                    setDraftService(
+                      normalizeDraftForEditor(s as unknown as Record<string, unknown>)
+                    );
+                    setDraftKey((k) => k + 1);
+                    window.scrollTo({ top: 0, behavior: "smooth" });
+                  }}
+                >
+                  <Pencil className="h-3.5 w-3.5" />
+                  Edit
+                </Button>
+              </div>
             </div>
           ))}
         </CardContent>

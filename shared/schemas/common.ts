@@ -18,9 +18,15 @@ export function parseUserRole(value: unknown): UserRole {
 }
 
 export function tField(
-  field: Partial<LocalizedText> | undefined,
+  field: Partial<LocalizedText> | string | undefined | null,
   lang: AppLanguage
 ): string {
   if (!field) return "";
-  return field[lang]?.trim() || field.en?.trim() || "";
+  if (typeof field === "string") return field.trim();
+  if (typeof field !== "object") return String(field);
+  const localized = field[lang];
+  if (typeof localized === "string" && localized.trim()) return localized.trim();
+  const fallback = field.en;
+  if (typeof fallback === "string" && fallback.trim()) return fallback.trim();
+  return "";
 }

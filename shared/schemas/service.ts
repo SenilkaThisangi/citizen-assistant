@@ -7,7 +7,22 @@ export const ServiceCategorySchema = z.enum([
   "pension",
   "travel",
   "civil",
-  "police"
+  "police",
+  "vehicles",
+  "land",
+  "tax",
+  "business",
+  "welfare",
+  "elders",
+  "disability",
+  "education",
+  "labour",
+  "elections",
+  "legal",
+  "consumer",
+  "family",
+  "customs",
+  "council"
 ]);
 
 export const IntakeOptionSchema = z.object({

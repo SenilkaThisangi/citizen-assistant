@@ -41,7 +41,19 @@ import {
   type ServiceRecord
 } from "@shared/schemas";
 
-export function ServicePage() {
+interface ServicePageProps {
+  service?: ServiceRecord;
+  preview?: boolean;
+  documentTypes?: DocumentType[];
+  previewRouteIndex?: number;
+}
+
+export function ServicePage({
+  service: previewService,
+  preview = false,
+  documentTypes: previewDocTypes,
+  previewRouteIndex = 0
+}: ServicePageProps = {}) {
   const { serviceId } = useParams<{ serviceId: string }>();
   const { t } = useTranslation();
   const { lang } = useLang();
@@ -52,14 +64,14 @@ export function ServicePage() {
   const [startingJourney, setStartingJourney] = useState(false);
   const [startError, setStartError] = useState<string | null>(null);
 
-  const [service, setService] = useState<ServiceRecord | null>(null);
-  const [docTypes, setDocTypes] = useState<Record<string, DocumentType>>({});
+  const [fetchedService, setFetchedService] = useState<ServiceRecord | null>(null);
+  const [fetchedDocTypes, setFetchedDocTypes] = useState<Record<string, DocumentType>>({});
   const [officeNotes, setOfficeNotes] = useState<OfficeNote[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(!preview);
 
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [questionIndex, setQuestionIndex] = useState(0);
-  const [intakeComplete, setIntakeComplete] = useState(false);
+  const [intakeComplete, setIntakeComplete] = useState(preview);
 
   const [showTipForm, setShowTipForm] = useState(false);
   const [tipOffice, setTipOffice] = useState("");
@@ -69,6 +81,10 @@ export function ServicePage() {
   const [tipSuccess, setTipSuccess] = useState(false);
 
   useEffect(() => {
+    if (preview) {
+      setLoading(false);
+      return;
+    }
     if (!db || !serviceId) {
       setLoading(false);
       return;
@@ -93,24 +109,37 @@ export function ServicePage() {
       .then(([svcSnap, dtSnap, notesSnap]) => {
         if (svcSnap.exists()) {
           const data = svcSnap.data() as ServiceRecord;
-          setService(data);
+          setFetchedService(data);
           if (!data.intakeQuestions || data.intakeQuestions.length === 0) {
             setIntakeComplete(true);
           }
         } else {
-          setService(null);
+          setFetchedService(null);
         }
 
         const dtMap: Record<string, DocumentType> = {};
         dtSnap.docs.forEach((d) => {
           dtMap[d.id] = d.data() as DocumentType;
         });
-        setDocTypes(dtMap);
+        setFetchedDocTypes(dtMap);
 
         setOfficeNotes(notesSnap.docs.map((d) => d.data() as OfficeNote));
       })
       .finally(() => setLoading(false));
-  }, [serviceId]);
+  }, [serviceId, preview]);
+
+  const service = preview ? (previewService ?? null) : fetchedService;
+
+  const docTypes = useMemo(() => {
+    if (preview && previewDocTypes) {
+      const map: Record<string, DocumentType> = {};
+      previewDocTypes.forEach((dt) => {
+        map[dt.id] = dt;
+      });
+      return map;
+    }
+    return fetchedDocTypes;
+  }, [preview, previewDocTypes, fetchedDocTypes]);
 
   useEffect(() => {
     if (activeProfile?.walletFacts?.district && !tipDistrict) {
@@ -120,7 +149,7 @@ export function ServicePage() {
 
   const activeQuestions = useMemo(() => {
     if (!service) return [];
-    return service.intakeQuestions.filter((q) => {
+    return (service.intakeQuestions ?? []).filter((q) => {
       if (!q.when) return true;
       return Object.entries(q.when).every(([k, v]) => answers[k] === v);
     });
@@ -128,13 +157,19 @@ export function ServicePage() {
 
   const resolvedRoute = useMemo(() => {
     if (!service) return null;
+    if (preview) {
+      return service.routes?.[previewRouteIndex] ?? service.routes?.[0] ?? null;
+    }
     return resolveServiceRoute(service, answers);
-  }, [service, answers]);
+  }, [service, answers, preview, previewRouteIndex]);
 
   const effectiveDocs = useMemo(() => {
     if (!resolvedRoute) return [];
+    if (preview) {
+      return resolvedRoute.requiredDocuments ?? [];
+    }
     return getEffectiveDocumentsForRoute(resolvedRoute, answers);
-  }, [resolvedRoute, answers]);
+  }, [resolvedRoute, answers, preview]);
 
   const sortedOfficeNotes = useMemo(() => {
     const userDistrict = activeProfile?.walletFacts?.district?.toLowerCase() ?? "";
@@ -250,22 +285,26 @@ export function ServicePage() {
   const currentQuestion = activeQuestions[questionIndex];
 
   return (
-    <div className="space-y-5">
-      <Link
-        to="/services"
-        className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
-      >
-        <ArrowLeft className="h-4 w-4" />
-        {t("services.heading")}
-      </Link>
+    <div className={preview ? "space-y-4 p-4" : "space-y-5"}>
+      {!preview && (
+        <Link
+          to="/services"
+          className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
+        >
+          <ArrowLeft className="h-4 w-4" />
+          {t("services.heading")}
+        </Link>
+      )}
 
       <div className="space-y-2">
         <div className="flex flex-wrap items-center gap-2">
           <Badge variant="verified">
             <CheckCircle2 className="h-3.5 w-3.5" />
-            {t("services.verified")} · {service.verifiedAt}
+            {t("services.verified")}
+            {service.verifiedAt ? ` · ${service.verifiedAt}` : ""}
           </Badge>
-          {service.needsLocalConfirmation.length > 0 && (
+          {Array.isArray(service.needsLocalConfirmation) &&
+            service.needsLocalConfirmation.length > 0 && (
             <Badge variant="warning">
               <AlertTriangle className="h-3.5 w-3.5" />
               {t("services.confirmLocally")}
@@ -280,7 +319,7 @@ export function ServicePage() {
         </p>
       </div>
 
-      {!intakeComplete && currentQuestion ? (
+      {!preview && !intakeComplete && currentQuestion ? (
         <Card className="border-primary/30 shadow-md">
           <CardHeader>
             <p className="text-xs font-semibold uppercase tracking-wide text-primary">
@@ -335,30 +374,33 @@ export function ServicePage() {
                   </p>
                 )}
               </div>
-              <div className="flex items-center gap-2">
-                <ListenButton
-                  label={t("tts.listen")}
-                  text={`${tField(resolvedRoute.titles, lang)}. ${
-                    resolvedRoute.summary ? tField(resolvedRoute.summary, lang) : ""
-                  }`}
-                />
-                {service.intakeQuestions.length > 0 && (
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    onClick={() => {
-                      setQuestionIndex(0);
-                      setIntakeComplete(false);
-                    }}
-                  >
-                    {t("services.changeAnswers")}
-                  </Button>
-                )}
-              </div>
+              {!preview && (
+                <div className="flex items-center gap-2">
+                  <ListenButton
+                    label={t("tts.listen")}
+                    text={`${tField(resolvedRoute.titles, lang)}. ${
+                      resolvedRoute.summary ? tField(resolvedRoute.summary, lang) : ""
+                    }`}
+                  />
+                  {(service.intakeQuestions ?? []).length > 0 && (
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => {
+                        setQuestionIndex(0);
+                        setIntakeComplete(false);
+                      }}
+                    >
+                      {t("services.changeAnswers")}
+                    </Button>
+                  )}
+                </div>
+              )}
             </CardContent>
           </Card>
 
-          {resolvedRoute.prerequisites.length > 0 && (
+          {Array.isArray(resolvedRoute.prerequisites) &&
+            resolvedRoute.prerequisites.length > 0 && (
             <Card className="border-warning-border bg-warning-bg/50">
               <CardHeader className="pb-2">
                 <CardTitle className="text-base text-warning">
@@ -366,16 +408,22 @@ export function ServicePage() {
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-2">
-                {resolvedRoute.prerequisites.map((preId) => (
-                  <Link
-                    key={preId}
-                    to={`/service/${preId}`}
-                    className="flex items-center justify-between rounded-md border border-warning-border bg-card p-3 text-sm font-semibold hover:bg-accent"
-                  >
-                    <span>{preId.replace(/_/g, " ").toUpperCase()}</span>
-                    <ArrowRight className="h-4 w-4 text-warning" />
-                  </Link>
-                ))}
+                {resolvedRoute.prerequisites.map((preId, idx) => {
+                  const label =
+                    typeof preId === "string"
+                      ? preId.replace(/_/g, " ").toUpperCase()
+                      : String(preId ?? "");
+                  return (
+                    <Link
+                      key={`${label}-${idx}`}
+                      to={`/service/${typeof preId === "string" ? preId : ""}`}
+                      className="flex items-center justify-between rounded-md border border-warning-border bg-card p-3 text-sm font-semibold hover:bg-accent"
+                    >
+                      <span>{label}</span>
+                      <ArrowRight className="h-4 w-4 text-warning" />
+                    </Link>
+                  );
+                })}
               </CardContent>
             </Card>
           )}
@@ -388,31 +436,35 @@ export function ServicePage() {
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-2.5">
-              {effectiveDocs.map((reqDoc) => {
-                const dt = docTypes[reqDoc.docType];
-                return (
-                  <div
-                    key={reqDoc.docType}
-                    className="rounded-md border border-border p-3"
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-semibold text-sm">
-                        {dt ? tField(dt.names, lang) : reqDoc.docType}
-                      </span>
-                      <Badge variant={reqDoc.mandatory ? "default" : "outline"}>
-                        {reqDoc.mandatory
-                          ? t("services.mandatory")
-                          : t("services.optional")}
-                      </Badge>
+              {(Array.isArray(effectiveDocs) ? effectiveDocs : [])
+                .filter(Boolean)
+                .map((reqDoc, idx) => {
+                  const docTypeKey =
+                    typeof reqDoc.docType === "string" ? reqDoc.docType : "";
+                  const dt = docTypes[docTypeKey];
+                  return (
+                    <div
+                      key={`${docTypeKey}-${idx}`}
+                      className="rounded-md border border-border p-3"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-semibold text-sm">
+                          {dt ? tField(dt.names, lang) : docTypeKey}
+                        </span>
+                        <Badge variant={reqDoc.mandatory ? "default" : "outline"}>
+                          {reqDoc.mandatory
+                            ? t("services.mandatory")
+                            : t("services.optional")}
+                        </Badge>
+                      </div>
+                      {reqDoc.notes && (
+                        <p className="mt-1 text-xs font-medium text-warning">
+                          {tField(reqDoc.notes, lang)}
+                        </p>
+                      )}
                     </div>
-                    {reqDoc.notes && (
-                      <p className="mt-1 text-xs font-medium text-warning">
-                        {tField(reqDoc.notes, lang)}
-                      </p>
-                    )}
-                  </div>
-                );
-              })}
+                  );
+                })}
             </CardContent>
           </Card>
 
@@ -421,10 +473,12 @@ export function ServicePage() {
               <CardTitle className="text-base">{t("services.steps")}</CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">
-              {resolvedRoute.steps.map((step) => (
-                <div key={step.id} className="flex gap-3">
+              {(Array.isArray(resolvedRoute.steps) ? resolvedRoute.steps : [])
+                .filter(Boolean)
+                .map((step, idx) => (
+                  <div key={step.id || idx} className="flex gap-3">
                   <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground">
-                    {step.order}
+                    {preview ? idx + 1 : step.order}
                   </div>
                   <div className="space-y-0.5 text-sm">
                     <p className="font-semibold">{tField(step.title, lang)}</p>
@@ -452,15 +506,18 @@ export function ServicePage() {
             </CardHeader>
             <CardContent className="space-y-2 text-sm">
               <p className="font-semibold">
-                {resolvedRoute.fees.amountLkr === 0
+                {resolvedRoute.fees?.amountLkr === 0
                   ? "Rs. 0 (Free)"
-                  : resolvedRoute.fees.amountLkr !== null
+                  : typeof resolvedRoute.fees?.amountLkr === "number" &&
+                      !Number.isNaN(resolvedRoute.fees.amountLkr)
                     ? `Rs. ${resolvedRoute.fees.amountLkr.toLocaleString()}`
                     : t("services.confirmLocally")}
               </p>
-              <p className="text-muted-foreground">
-                {tField(resolvedRoute.fees.notes, lang)}
-              </p>
+              {resolvedRoute.fees?.notes && (
+                <p className="text-muted-foreground">
+                  {tField(resolvedRoute.fees.notes, lang)}
+                </p>
+              )}
               <p className="text-xs font-medium text-foreground">
                 Processing time: {tField(resolvedRoute.processingTime, lang)}
               </p>
@@ -483,8 +540,9 @@ export function ServicePage() {
             </CardContent>
           </Card>
 
-          <Card>
-            <CardHeader className="flex flex-row items-center justify-between pb-3">
+          {!preview && (
+            <Card>
+              <CardHeader className="flex flex-row items-center justify-between pb-3">
               <CardTitle className="flex items-center gap-2 text-base">
                 <MapPin className="h-5 w-5 text-primary" />
                 {t("services.officeNotes")}
@@ -579,13 +637,14 @@ export function ServicePage() {
               )}
             </CardContent>
           </Card>
+          )}
 
-          {service.sources.length > 0 && (
+          {(service.sources ?? []).length > 0 && (
             <div className="space-y-1 text-xs text-muted-foreground">
               <p className="font-semibold uppercase tracking-wide">
                 {t("services.sources")}
               </p>
-              {service.sources.map((src, i) => (
+              {(service.sources ?? []).map((src, i) => (
                 <a
                   key={i}
                   href={src.url}
@@ -599,29 +658,31 @@ export function ServicePage() {
             </div>
           )}
 
-          {startError && (
+          {!preview && startError && (
             <div className="rounded-md border border-danger-border bg-danger-bg p-3 text-xs font-medium text-danger">
               {startError}
             </div>
           )}
 
-          <div className="sticky bottom-16 z-20 pt-2">
-            <Button
-              size="lg"
-              className="w-full shadow-md"
-              disabled={startingJourney || !activeProfile}
-              onClick={handleStartJourney}
-            >
-              {startingJourney ? (
-                <Loader2 className="h-4 w-4 animate-spin" />
-              ) : (
-                <>
-                  {t("services.startJourney")}
-                  <ArrowRight className="h-4 w-4" />
-                </>
-              )}
-            </Button>
-          </div>
+          {!preview && (
+            <div className="sticky bottom-16 z-20 pt-2">
+              <Button
+                size="lg"
+                className="w-full shadow-md"
+                disabled={startingJourney || !activeProfile}
+                onClick={handleStartJourney}
+              >
+                {startingJourney ? (
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                ) : (
+                  <>
+                    {t("services.startJourney")}
+                    <ArrowRight className="h-4 w-4" />
+                  </>
+                )}
+              </Button>
+            </div>
+          )}
         </div>
       ) : null}
     </div>
