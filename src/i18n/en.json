@@ -20,7 +20,9 @@
     "welcomeBody": "Documents, forms and steps for any government service, in සිංහල, தமிழ் or English.",
     "tryDemo": "Try the demo",
     "signInGoogle": "Sign in with Google",
-    "demoNote": "Demo uses sample profiles only."
+    "demoNote": "Demo uses sample profiles only.",
+    "demoOfficer": "Demo officer",
+    "demoAdmin": "Demo admin"
   },
   "profile": {
     "switch": "Family Profile",

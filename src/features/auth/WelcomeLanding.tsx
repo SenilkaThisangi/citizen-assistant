@@ -1,5 +1,6 @@
+import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { ShieldCheck, Loader2, Users } from "lucide-react";
+import { ShieldCheck, Loader2, Users, UserCheck, Shield } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { useAuth } from "@/context/AuthContext";
@@ -16,8 +17,17 @@ const LANGS: { code: AppLanguage; label: string }[] = [
 
 export function WelcomeLanding() {
   const { t } = useTranslation();
+  const navigate = useNavigate();
   const { lang, setLang } = useLang();
-  const { tryDemo, signInWithGoogle, busy, error } = useAuth();
+  const { tryDemo, tryDemoRole, signInWithGoogle, busy, error } = useAuth();
+
+  async function handleDemo() {
+    if (await tryDemo()) navigate("/journeys", { replace: true });
+  }
+
+  async function handleDemoRole(role: "officer" | "admin") {
+    if (await tryDemoRole(role)) navigate(`/${role}`, { replace: true });
+  }
 
   return (
     <div className="bg-batik-page flex min-h-screen flex-col items-center justify-center px-4 py-8">
@@ -64,7 +74,7 @@ export function WelcomeLanding() {
               size="lg"
               className="w-full"
               disabled={busy}
-              onClick={tryDemo}
+              onClick={handleDemo}
             >
               {busy ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -87,6 +97,33 @@ export function WelcomeLanding() {
             <p className="text-center text-xs text-muted-foreground">
               {t("auth.demoNote")}
             </p>
+
+            <div className="border-t border-border pt-3">
+              <div className="grid grid-cols-2 gap-2">
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="sm"
+                  disabled={busy}
+                  onClick={() => handleDemoRole("officer")}
+                  className="border border-border text-xs text-muted-foreground hover:text-foreground"
+                >
+                  <UserCheck className="h-3.5 w-3.5 text-primary" />
+                  {t("auth.demoOfficer")}
+                </Button>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="sm"
+                  disabled={busy}
+                  onClick={() => handleDemoRole("admin")}
+                  className="border border-border text-xs text-muted-foreground hover:text-foreground"
+                >
+                  <Shield className="h-3.5 w-3.5 text-primary" />
+                  {t("auth.demoAdmin")}
+                </Button>
+              </div>
+            </div>
 
             {error && (
               <div className="rounded-md border border-danger-border bg-danger-bg p-3 text-xs font-medium text-danger">

@@ -3,7 +3,9 @@ import { useNavigate } from "react-router-dom";
 import QRCode from "qrcode";
 import {
   AlertTriangle,
+  Check,
   CheckCircle2,
+  Copy,
   ExternalLink,
   Loader2,
   X
@@ -34,12 +36,14 @@ export function CounterTokenModal({
   journeyId,
   onClose
 }: CounterTokenModalProps) {
-  const { getIdToken } = useAuth();
+  const { getIdToken, role } = useAuth();
   const navigate = useNavigate();
+  const canViewOfficer = role === "officer" || role === "admin";
 
   const [loading, setLoading] = useState(true);
   const [packet, setPacket] = useState<PacketResponse | null>(null);
   const [qrDataUrl, setQrDataUrl] = useState<string>("");
+  const [copied, setCopied] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -156,16 +160,35 @@ export function CounterTokenModal({
             </div>
 
             <div className="flex gap-2">
-              <Button
-                className="flex-1"
-                onClick={() => {
-                  onClose();
-                  navigate(`/officer?code=${packet.code6}`);
-                }}
-              >
-                <ExternalLink className="h-4 w-4" />
-                Open in Officer View
-              </Button>
+              {canViewOfficer ? (
+                <Button
+                  className="flex-1"
+                  onClick={() => {
+                    onClose();
+                    navigate(`/officer?code=${packet.code6}`);
+                  }}
+                >
+                  <ExternalLink className="h-4 w-4" />
+                  Open in Officer View
+                </Button>
+              ) : (
+                <Button
+                  variant="secondary"
+                  className="flex-1"
+                  onClick={async () => {
+                    try {
+                      await navigator.clipboard.writeText(packet.code6);
+                      setCopied(true);
+                      setTimeout(() => setCopied(false), 2000);
+                    } catch {
+                      // Clipboard unavailable
+                    }
+                  }}
+                >
+                  {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
+                  {copied ? "Code Copied" : "Copy Code"}
+                </Button>
+              )}
               <Button variant="outline" onClick={onClose}>
                 Close
               </Button>

@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "test:lk": "npx tsx scripts/test-lk.ts",
-    "seed": "npx tsx scripts/seed-firestore.ts"
+    "seed": "npx tsx scripts/seed-firestore.ts",
+    "set-role": "npx tsx scripts/set-role.ts"
   },
   "dependencies": {
     "@google/genai": "^1.0.0",

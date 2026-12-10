@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { useSearchParams } from "react-router-dom";
 import { Html5Qrcode } from "html5-qrcode";
 import {
@@ -14,10 +14,12 @@ import {
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { useAuth } from "@/context/AuthContext";
 import { useLang } from "@/context/LangContext";
 import { tField, type OfficerPacket } from "@shared/schemas";
 
 export function OfficerPage() {
+  const { getIdToken } = useAuth();
   const { lang } = useLang();
   const [searchParams] = useSearchParams();
 
@@ -28,28 +30,31 @@ export function OfficerPage() {
   const [scanningQr, setScanningQr] = useState(false);
   const scannerRef = useRef<Html5Qrcode | null>(null);
 
-  async function resolvePacket(payload: {
-    token?: string;
-    code6?: string;
-    demo?: boolean;
-  }) {
-    setLoading(true);
-    setError(null);
-    try {
-      const res = await fetch("/api/resolve-officer-packet", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload)
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Could not load packet");
-      setPacket(data.packet as OfficerPacket);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Lookup failed");
-    } finally {
-      setLoading(false);
-    }
-  }
+  const resolvePacket = useCallback(
+    async (payload: { token?: string; code6?: string; demo?: boolean }) => {
+      setLoading(true);
+      setError(null);
+      try {
+        const idToken = await getIdToken();
+        const res = await fetch("/api/resolve-officer-packet", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            ...(idToken ? { Authorization: `Bearer ${idToken}` } : {})
+          },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || "Could not load packet");
+        setPacket(data.packet as OfficerPacket);
+      } catch (err) {
+        setError(err instanceof Error ? err.message : "Lookup failed");
+      } finally {
+        setLoading(false);
+      }
+    },
+    [getIdToken]
+  );
 
   useEffect(() => {
     const initialCode = searchParams.get("code");
@@ -59,7 +64,7 @@ export function OfficerPage() {
     } else if (initialToken) {
       resolvePacket({ token: initialToken });
     }
-  }, [searchParams]);
+  }, [searchParams, resolvePacket]);
 
   useEffect(() => {
     return () => {

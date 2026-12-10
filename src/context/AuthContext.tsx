@@ -7,31 +7,36 @@ import {
 } from "react";
 import {
   GoogleAuthProvider,
-  onAuthStateChanged,
+  onIdTokenChanged,
   signInAnonymously,
+  signInWithCustomToken,
   signInWithPopup,
   signOut as fbSignOut,
   type User
 } from "firebase/auth";
 import { auth } from "@/config/firebase";
+import { parseUserRole, type UserRole } from "@shared/schemas";
 
 interface AuthContextValue {
   user: User | null;
+  role: UserRole;
   loading: boolean;
   busy: boolean;
   error: string | null;
-  tryDemo: () => Promise<void>;
+  tryDemo: () => Promise<boolean>;
+  tryDemoRole: (role: "officer" | "admin") => Promise<boolean>;
   resetDemo: () => Promise<void>;
   deleteMyData: () => Promise<void>;
   signInWithGoogle: () => Promise<void>;
   signOut: () => Promise<void>;
-  getIdToken: () => Promise<string | null>;
+  getIdToken: (forceRefresh?: boolean) => Promise<string | null>;
 }
 
 const AuthContext = createContext<AuthContextValue | null>(null);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
+  const [role, setRole] = useState<UserRole>("citizen");
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -41,10 +46,38 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setLoading(false);
       return;
     }
-    return onAuthStateChanged(auth, (u) => {
-      setUser(u);
-      setLoading(false);
+
+    let cancelled = false;
+    const unsubscribe = onIdTokenChanged(auth, async (u) => {
+      if (!u) {
+        if (!cancelled) {
+          setUser(null);
+          setRole("citizen");
+          setLoading(false);
+        }
+        return;
+      }
+
+      try {
+        const tokenResult = await u.getIdTokenResult();
+        if (!cancelled) {
+          setUser(u);
+          setRole(parseUserRole(tokenResult.claims.role));
+          setLoading(false);
+        }
+      } catch {
+        if (!cancelled) {
+          setUser(u);
+          setRole("citizen");
+          setLoading(false);
+        }
+      }
     });
+
+    return () => {
+      cancelled = true;
+      unsubscribe();
+    };
   }, []);
 
   async function seedForUser(u: User, reset: boolean) {
@@ -63,18 +96,53 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   }
 
-  async function tryDemo() {
+  async function tryDemo(): Promise<boolean> {
     if (!auth) {
       setError("Firebase is not configured.");
-      return;
+      return false;
     }
     setBusy(true);
     setError(null);
     try {
-      const cred = user ? { user } : await signInAnonymously(auth);
+      const cred = await signInAnonymously(auth);
       await seedForUser(cred.user, false);
+      return true;
     } catch (err) {
       setError(err instanceof Error ? err.message : "Demo sign-in failed");
+      return false;
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function tryDemoRole(targetRole: "officer" | "admin"): Promise<boolean> {
+    if (!auth) {
+      setError("Firebase is not configured.");
+      return false;
+    }
+    setBusy(true);
+    setError(null);
+    try {
+      const res = await fetch("/api/demo-role-signin", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ role: targetRole })
+      });
+      const data = (await res.json().catch(() => ({}))) as {
+        customToken?: string;
+        error?: string;
+      };
+      if (!res.ok || !data.customToken) {
+        throw new Error(data.error || "Demo role sign-in failed");
+      }
+
+      const cred = await signInWithCustomToken(auth, data.customToken);
+      const tokenResult = await cred.user.getIdTokenResult(true);
+      setRole(parseUserRole(tokenResult.claims.role));
+      return true;
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Demo role sign-in failed");
+      return false;
     } finally {
       setBusy(false);
     }
@@ -125,7 +193,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     try {
       const provider = new GoogleAuthProvider();
       const cred = await signInWithPopup(auth, provider);
-      await seedForUser(cred.user, false);
+      const tokenResult = await cred.user.getIdTokenResult();
+      const signedInRole = parseUserRole(tokenResult.claims.role);
+      setRole(signedInRole);
+      if (signedInRole === "citizen") {
+        await seedForUser(cred.user, false);
+      }
     } catch (err) {
       setError(err instanceof Error ? err.message : "Google sign-in failed");
     } finally {
@@ -138,19 +211,21 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     await fbSignOut(auth);
   }
 
-  async function getIdToken() {
+  async function getIdToken(forceRefresh = false) {
     if (!user) return null;
-    return user.getIdToken();
+    return user.getIdToken(forceRefresh);
   }
 
   return (
     <AuthContext.Provider
       value={{
         user,
+        role,
         loading,
         busy,
         error,
         tryDemo,
+        tryDemoRole,
         resetDemo,
         deleteMyData,
         signInWithGoogle,

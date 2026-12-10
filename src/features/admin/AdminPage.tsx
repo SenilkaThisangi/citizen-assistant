@@ -1,25 +1,22 @@
-import { useEffect, useState, type FormEvent } from "react";
-
+import { useCallback, useEffect, useState } from "react";
 import {
   CheckCircle2,
   Loader2,
-  Lock,
   Shield,
   Sparkles,
   Trash2,
   Upload
 } from "lucide-react";
-
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { useAuth } from "@/context/AuthContext";
 import { CameraCapture } from "@/shared/CameraCapture";
 import type { CompressedImage } from "@/lib/imageCompress";
 import type { OfficeNote, ServiceRecord } from "@shared/schemas";
 
 export function AdminPage() {
-  const [pin, setPin] = useState("");
-  const [unlocked, setUnlocked] = useState(false);
+  const { getIdToken } = useAuth();
 
   const [mode, setMode] = useState<"url" | "text" | "image">("url");
   const [sourceUrl, setSourceUrl] = useState("");
@@ -32,63 +29,47 @@ export function AdminPage() {
   const [services, setServices] = useState<ServiceRecord[]>([]);
   const [pendingNotes, setPendingNotes] = useState<OfficeNote[]>([]);
 
-  
-async function loadAdminData() {
-  setError(null);
+  const loadAdminData = useCallback(async () => {
+    setError(null);
+    try {
+      const token = await getIdToken();
+      const res = await fetch("/api/admin-data", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          ...(token ? { Authorization: `Bearer ${token}` } : {})
+        }
+      });
 
-  try {
-    const res = await fetch("/api/admin-data", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({ pin })
-    });
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.error || "Failed to load admin data");
+      }
 
-    const data = await res.json();
-
-    if (!res.ok) {
-      throw new Error(data.error || "Failed to load admin data");
+      setServices(data.services as ServiceRecord[]);
+      setPendingNotes(data.pendingNotes as OfficeNote[]);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Failed to load admin data");
     }
-
-    setServices(data.services as ServiceRecord[]);
-    setPendingNotes(data.pendingNotes as OfficeNote[]);
-  } catch (err) {
-    setError(
-      err instanceof Error
-        ? err.message
-        : "Failed to load admin data"
-    );
-  }
-}
-
+  }, [getIdToken]);
 
   useEffect(() => {
-    if (unlocked) {
-      loadAdminData();
-    }
-  }, [unlocked]);
-
-  function handleUnlock(e: FormEvent) {
-    e.preventDefault();
-    if (pin.trim() === "1234") {
-      setUnlocked(true);
-      setError(null);
-    } else {
-      setError("Incorrect PIN (demo PIN is 1234)");
-    }
-  }
+    loadAdminData();
+  }, [loadAdminData]);
 
   async function handleDraft(extra?: { imageBase64?: string; mimeType?: string }) {
     setBusy(true);
     setError(null);
     setMessage(null);
     try {
+      const token = await getIdToken();
       const res = await fetch("/api/draft-service", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          ...(token ? { Authorization: `Bearer ${token}` } : {})
+        },
         body: JSON.stringify({
-          pin,
           ...(mode === "url" ? { url: sourceUrl } : {}),
           ...(mode === "text" ? { text: sourceText } : {}),
           ...extra
@@ -111,11 +92,14 @@ async function loadAdminData() {
     setMessage(null);
     try {
       const parsed = JSON.parse(draftJson);
+      const token = await getIdToken();
       const res = await fetch("/api/publish-service", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          ...(token ? { Authorization: `Bearer ${token}` } : {})
+        },
         body: JSON.stringify({
-          pin,
           action: "publish_service",
           service: parsed
         })
@@ -134,77 +118,42 @@ async function loadAdminData() {
     }
   }
 
-async function handleNoteAction(
-  noteId: string,
-  action: "approve_note" | "reject_note"
-) {
-  setBusy(true);
-  setError(null);
-  setMessage(null);
+  async function handleNoteAction(
+    noteId: string,
+    action: "approve_note" | "reject_note"
+  ) {
+    setBusy(true);
+    setError(null);
+    setMessage(null);
 
-  try {
-    const res = await fetch("/api/publish-service", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({ pin, action, noteId })
-    });
+    try {
+      const token = await getIdToken();
+      const res = await fetch("/api/publish-service", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          ...(token ? { Authorization: `Bearer ${token}` } : {})
+        },
+        body: JSON.stringify({ action, noteId })
+      });
 
-    const data = await res.json();
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.error || "Failed to update office note");
+      }
 
-    if (!res.ok) {
-      throw new Error(data.error || "Failed to update office note");
+      setMessage(
+        action === "approve_note"
+          ? "Office note approved successfully."
+          : "Office note rejected successfully."
+      );
+
+      await loadAdminData();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Failed to update office note");
+    } finally {
+      setBusy(false);
     }
-
-    setMessage(
-      action === "approve_note"
-        ? "Office note approved successfully."
-        : "Office note rejected successfully."
-    );
-
-    await loadAdminData();
-  } catch (err) {
-    setError(
-      err instanceof Error
-        ? err.message
-        : "Failed to update office note"
-    );
-  } finally {
-    setBusy(false);
-  }
-}
-
-
-  if (!unlocked) {
-    return (
-      <Card className="mx-auto max-w-sm">
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <Lock className="h-5 w-5 text-primary" />
-            Admin Panel
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <form onSubmit={handleUnlock} className="space-y-3">
-            <p className="text-xs text-muted-foreground">
-              Enter the hackathon demo PIN (<strong>1234</strong>) to onboard new services with AI.
-            </p>
-            <input
-              type="password"
-              value={pin}
-              onChange={(e) => setPin(e.target.value)}
-              placeholder="Demo PIN"
-              className="h-11 w-full rounded-md border border-input bg-card px-3"
-            />
-            {error && <p className="text-xs font-medium text-danger">{error}</p>}
-            <Button type="submit" className="w-full">
-              Unlock Admin
-            </Button>
-          </form>
-        </CardContent>
-      </Card>
-    );
   }
 
   return (

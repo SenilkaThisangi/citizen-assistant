@@ -1,28 +1,17 @@
-
 import type { VercelRequest, VercelResponse } from "@vercel/node";
+import { requireRole } from "./_lib/auth.js";
 import { getAdminDb } from "./_lib/firebaseAdmin.js";
-
-const DEMO_ADMIN_PIN = process.env.ADMIN_DEMO_PIN || "1234";
 
 export default async function handler(
   req: VercelRequest,
   res: VercelResponse
 ) {
   if (req.method !== "POST") {
-    return res.status(405).json({
-      error: "Method not allowed"
-    });
+    return res.status(405).json({ error: "Method not allowed" });
   }
 
-  const { pin } = (req.body ?? {}) as {
-    pin?: string;
-  };
-
-  if (pin !== DEMO_ADMIN_PIN) {
-    return res.status(403).json({
-      error: "Invalid admin PIN"
-    });
-  }
+  const caller = await requireRole(req, res, ["admin"]);
+  if (!caller) return;
 
   try {
     const db = getAdminDb();
@@ -51,9 +40,6 @@ export default async function handler(
     });
   } catch (error) {
     console.error("Failed to load admin data:", error);
-
-    return res.status(500).json({
-      error: "Failed to load admin data"
-    });
+    return res.status(500).json({ error: "Failed to load admin data" });
   }
 }

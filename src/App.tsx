@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
 import { Loader2 } from "lucide-react";
 import { AuthProvider, useAuth } from "@/context/AuthContext";
@@ -16,9 +17,24 @@ import { LetterPage } from "@/features/letter/LetterPage";
 import { OfficerPage } from "@/features/officer/OfficerPage";
 import { AdminPage } from "@/features/admin/AdminPage";
 import { ProfilesPage } from "@/features/profiles/ProfilesPage";
+import type { UserRole } from "@shared/schemas";
+
+function RequireRole({
+  allow,
+  children
+}: {
+  allow: readonly UserRole[];
+  children: ReactNode;
+}) {
+  const { role } = useAuth();
+  if (!allow.includes(role)) {
+    return <Navigate to="/journeys" replace />;
+  }
+  return <>{children}</>;
+}
 
 function AppRoutes() {
-  const { user, loading } = useAuth();
+  const { user, role, loading } = useAuth();
 
   if (loading) {
     return (
@@ -32,10 +48,13 @@ function AppRoutes() {
     return <WelcomeLanding />;
   }
 
+  const homePath =
+    role === "admin" ? "/admin" : role === "officer" ? "/officer" : "/journeys";
+
   return (
     <AppShell>
       <Routes>
-        <Route path="/" element={<Navigate to="/journeys" replace />} />
+        <Route path="/" element={<Navigate to={homePath} replace />} />
         <Route path="/journeys" element={<JourneysListPage />} />
         <Route path="/journey/:profileId/:id" element={<JourneyPage />} />
         <Route path="/journey/:id" element={<JourneyPage />} />
@@ -44,10 +63,24 @@ function AppRoutes() {
         <Route path="/wallet" element={<WalletPage />} />
         <Route path="/form/:profileId/:journeyId" element={<FormFillerPage />} />
         <Route path="/letter" element={<LetterPage />} />
-        <Route path="/officer" element={<OfficerPage />} />
-        <Route path="/admin" element={<AdminPage />} />
+        <Route
+          path="/officer"
+          element={
+            <RequireRole allow={["officer", "admin"]}>
+              <OfficerPage />
+            </RequireRole>
+          }
+        />
+        <Route
+          path="/admin"
+          element={
+            <RequireRole allow={["admin"]}>
+              <AdminPage />
+            </RequireRole>
+          }
+        />
         <Route path="/profiles" element={<ProfilesPage />} />
-        <Route path="*" element={<Navigate to="/journeys" replace />} />
+        <Route path="*" element={<Navigate to={homePath} replace />} />
       </Routes>
     </AppShell>
   );

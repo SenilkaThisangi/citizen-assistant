@@ -1,4 +1,5 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
+import { requireRole } from "./_lib/auth.js";
 import { getAdminDb } from "./_lib/firebaseAdmin.js";
 import type { OfficerPacket } from "../shared/schemas/index.js";
 
@@ -64,6 +65,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== "POST") {
     return res.status(405).json({ error: "Method not allowed" });
   }
+
+  const caller = await requireRole(req, res, ["officer", "admin"]);
+  if (!caller) return;
 
   const { token, code6, demo } = (req.body ?? {}) as {
     token?: string;

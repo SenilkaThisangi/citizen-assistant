@@ -32,7 +32,9 @@ const LANG_OPTIONS: { code: AppLanguage; label: string }[] = [
 export function AppShell({ children }: { children: ReactNode }) {
   const { t } = useTranslation();
   const { lang, setLang } = useLang();
-  const { resetDemo, deleteMyData, signOut, busy } = useAuth();
+  const { role, resetDemo, deleteMyData, signOut, busy } = useAuth();
+  const canViewOfficer = role === "officer" || role === "admin";
+  const canViewAdmin = role === "admin";
   const { profiles, activeProfile, setActiveProfileId } = useProfiles();
   const { analyzing: letterAnalyzing } = useLetter();
   const location = useLocation();
@@ -50,11 +52,19 @@ export function AppShell({ children }: { children: ReactNode }) {
       <header className="sticky top-0 z-30 bg-primary text-primary-foreground shadow-sm">
         <BatikStrip variant="header" />
         <div className="mx-auto flex max-w-3xl items-center justify-between gap-2 px-4 py-3">
-          <Link to="/services" className="flex items-center gap-2">
+          <Link
+            to={role === "admin" ? "/admin" : role === "officer" ? "/officer" : "/services"}
+            className="flex items-center gap-2"
+          >
             <ShieldCheck className="h-6 w-6 shrink-0 text-[#E2A52F]" />
             <span className="text-base font-bold tracking-tight leading-tight">
               {t("appName")}
             </span>
+            {role !== "citizen" && (
+              <span className="rounded bg-white/15 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[#E2A52F]">
+                {role}
+              </span>
+            )}
           </Link>
 
           <div className="flex items-center gap-2">
@@ -91,49 +101,57 @@ export function AppShell({ children }: { children: ReactNode }) {
                   className="absolute right-0 mt-2 w-52 rounded-md border border-border bg-card py-1 text-sm text-foreground shadow-lg"
                   onMouseLeave={() => setMenuOpen(false)}
                 >
-                  <Link
-                    to="/officer"
-                    onClick={() => setMenuOpen(false)}
-                    className="flex items-center gap-2.5 px-3.5 py-2.5 hover:bg-accent"
-                  >
-                    <UserCheck className="h-4 w-4 text-primary" />
-                    {t("menu.officer")}
-                  </Link>
-                  <Link
-                    to="/admin"
-                    onClick={() => setMenuOpen(false)}
-                    className="flex items-center gap-2.5 px-3.5 py-2.5 hover:bg-accent"
-                  >
-                    <Shield className="h-4 w-4 text-primary" />
-                    {t("menu.admin")}
-                  </Link>
-                  <hr className="my-1 border-border" />
-                  <button
-                    type="button"
-                    disabled={busy}
-                    onClick={async () => {
-                      setMenuOpen(false);
-                      await resetDemo();
-                    }}
-                    className="flex w-full items-center gap-2.5 px-3.5 py-2.5 text-left hover:bg-accent"
-                  >
-                    <RotateCcw className="h-4 w-4 text-muted-foreground" />
-                    {t("menu.resetDemo")}
-                  </button>
-                  <button
-                    type="button"
-                    disabled={busy}
-                    onClick={async () => {
-                      setMenuOpen(false);
-                      if (window.confirm(t("menu.deleteConfirm"))) {
-                        await deleteMyData();
-                      }
-                    }}
-                    className="flex w-full items-center gap-2.5 px-3.5 py-2.5 text-left text-danger hover:bg-danger-bg"
-                  >
-                    <Trash2 className="h-4 w-4" />
-                    {t("menu.deleteData")}
-                  </button>
+                  {canViewOfficer && (
+                    <Link
+                      to="/officer"
+                      onClick={() => setMenuOpen(false)}
+                      className="flex items-center gap-2.5 px-3.5 py-2.5 hover:bg-accent"
+                    >
+                      <UserCheck className="h-4 w-4 text-primary" />
+                      {t("menu.officer")}
+                    </Link>
+                  )}
+                  {canViewAdmin && (
+                    <Link
+                      to="/admin"
+                      onClick={() => setMenuOpen(false)}
+                      className="flex items-center gap-2.5 px-3.5 py-2.5 hover:bg-accent"
+                    >
+                      <Shield className="h-4 w-4 text-primary" />
+                      {t("menu.admin")}
+                    </Link>
+                  )}
+                  {canViewOfficer && <hr className="my-1 border-border" />}
+                  {role === "citizen" && (
+                    <>
+                      <button
+                        type="button"
+                        disabled={busy}
+                        onClick={async () => {
+                          setMenuOpen(false);
+                          await resetDemo();
+                        }}
+                        className="flex w-full items-center gap-2.5 px-3.5 py-2.5 text-left hover:bg-accent"
+                      >
+                        <RotateCcw className="h-4 w-4 text-muted-foreground" />
+                        {t("menu.resetDemo")}
+                      </button>
+                      <button
+                        type="button"
+                        disabled={busy}
+                        onClick={async () => {
+                          setMenuOpen(false);
+                          if (window.confirm(t("menu.deleteConfirm"))) {
+                            await deleteMyData();
+                          }
+                        }}
+                        className="flex w-full items-center gap-2.5 px-3.5 py-2.5 text-left text-danger hover:bg-danger-bg"
+                      >
+                        <Trash2 className="h-4 w-4" />
+                        {t("menu.deleteData")}
+                      </button>
+                    </>
+                  )}
                   <button
                     type="button"
                     onClick={async () => {

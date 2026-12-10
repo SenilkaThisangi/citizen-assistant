@@ -1,7 +1,6 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
+import { requireRole } from "./_lib/auth.js";
 import { callGeminiWithRetry, getGemini, MODELS } from "./_lib/gemini.js";
-
-const DEMO_ADMIN_PIN = process.env.ADMIN_DEMO_PIN || "1234";
 
 function stripHtml(html: string): string {
   return html
@@ -17,17 +16,15 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return res.status(405).json({ error: "Method not allowed" });
   }
 
-  const { pin, url, text, imageBase64, mimeType } = (req.body ?? {}) as {
-    pin?: string;
+  const caller = await requireRole(req, res, ["admin"]);
+  if (!caller) return;
+
+  const { url, text, imageBase64, mimeType } = (req.body ?? {}) as {
     url?: string;
     text?: string;
     imageBase64?: string;
     mimeType?: string;
   };
-
-  if (pin !== DEMO_ADMIN_PIN) {
-    return res.status(403).json({ error: "Invalid admin PIN" });
-  }
 
   let sourceText = text?.trim() ?? "";
   let sourceUrl = url?.trim() ?? "";
