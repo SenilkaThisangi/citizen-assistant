@@ -289,10 +289,11 @@ export function ServicesHomePage() {
           <section className="space-y-3">
             <div className="flex items-center justify-between">
               <h2 className="text-sm font-bold uppercase tracking-wider text-primary">
-                Verified Services &amp; Journeys
+                {t("services.verifiedHeading")}
               </h2>
               <Badge variant="verified">
-                <CheckCircle2 className="h-3 w-3" /> {verifiedCategories.length} Categories
+                <CheckCircle2 className="h-3 w-3" />{" "}
+                {t("services.categoriesCount", { count: verifiedCategories.length })}
               </Badge>
             </div>
 
@@ -308,7 +309,7 @@ export function ServicesHomePage() {
                   >
                     <span className="absolute right-2.5 top-2.5 inline-flex items-center gap-1 rounded-full bg-verified-bg/95 px-2 py-0.5 text-[10px] font-bold text-verified">
                       <CheckCircle2 className="h-2.5 w-2.5" />
-                      Verified
+                      {t("services.verified")}
                     </span>
                     <Icon className="mt-2 h-11 w-11 text-white" strokeWidth={1.75} />
                     <div className="space-y-1">
@@ -327,7 +328,7 @@ export function ServicesHomePage() {
 
           <section className="space-y-3">
             <h2 className="text-sm font-bold uppercase tracking-wider text-muted-foreground">
-              More Government Departments
+              {t("services.moreDepartments")}
             </h2>
 
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
@@ -366,7 +367,7 @@ export function ServicesHomePage() {
             className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
           >
             <ArrowLeft className="h-4 w-4" />
-            All Categories
+            {t("services.allCategoriesBack")}
           </button>
 
           <Card className="border-primary/25 bg-primary/5">
@@ -381,7 +382,7 @@ export function ServicesHomePage() {
                   </Badge>
                 ) : (
                   <span className="inline-flex items-center gap-1 rounded-md border border-dashed border-[#5A5248] bg-white px-2.5 py-0.5 text-xs font-semibold text-[#5A5248]">
-                    <Sparkles className="h-3.5 w-3.5" /> AI Guide · confirm locally
+                    <Sparkles className="h-3.5 w-3.5" /> {t("services.aiGuideConfirm")}
                   </span>
                 )}
               </div>
@@ -390,7 +391,7 @@ export function ServicesHomePage() {
               </p>
               {selectedCategory.needsCheck && (
                 <p className="rounded border border-warning-border bg-warning-bg px-2.5 py-1.5 text-xs font-medium text-warning">
-                  {selectedCategory.needsCheck}
+                  {tField(selectedCategory.needsCheck, lang)}
                 </p>
               )}
             </CardContent>
@@ -404,12 +405,14 @@ export function ServicesHomePage() {
                 type="text"
                 value={categoryQuery}
                 onChange={(e) => setCategoryQuery(e.target.value)}
-                placeholder={`Search in ${tField(selectedCategory.title, lang)}...`}
+                placeholder={t("services.searchInCategory", {
+                  category: tField(selectedCategory.title, lang)
+                })}
                 className="h-11 w-full rounded-md border border-input bg-card pl-10 pr-3 text-sm focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
               />
             </div>
             <Button type="submit" disabled={searching || !categoryQuery.trim()}>
-              {searching ? <Loader2 className="h-4 w-4 animate-spin" /> : "Ask AI"}
+              {searching ? <Loader2 className="h-4 w-4 animate-spin" /> : t("services.askAi")}
             </Button>
           </form>
 
@@ -431,7 +434,7 @@ export function ServicesHomePage() {
                           </Badge>
                           {svc.routes.length > 1 && (
                             <span className="text-xs text-muted-foreground">
-                              {svc.routes.length} routes
+                              {t("services.routesCount", { count: svc.routes.length })}
                             </span>
                           )}
                         </div>
@@ -452,8 +455,8 @@ export function ServicesHomePage() {
                 <div className="space-y-2 pt-1">
                   <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
                     {selectedCategory.journeys
-                      ? "Quick Ask / Related Services"
-                      : "Common Services (Opens AI Guide)"}
+                      ? t("services.quickAsk")
+                      : t("services.commonServices")}
                   </p>
                   <div className="grid gap-2">
                     {filteredExamples.map((example) => (

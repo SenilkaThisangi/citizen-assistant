@@ -204,7 +204,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                 to="/profiles"
                 className="shrink-0 rounded-md border border-dashed border-white/40 px-2.5 py-1 text-xs font-semibold text-white/90 hover:bg-white/15"
               >
-                + Manage
+                {t("profile.manage")}
               </Link>
             </div>
           </div>

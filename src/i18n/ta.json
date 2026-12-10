@@ -28,7 +28,8 @@
   "profile": {
     "switch": "குடும்ப சுயவிவரம்",
     "add": "குடும்ப உறுப்பினரைச் சேர்",
-    "district": "மாவட்டம்"
+    "district": "மாவட்டம்",
+    "manage": "+ நிர்வகி"
   },
   "services": {
     "heading": "அரச சேவைகள்",
@@ -59,7 +60,21 @@
     "sources": "அதிகாரப்பூர்வ ஆதாரங்கள்",
     "startJourney": "இந்தப் பயணத்தைத் தொடங்கு",
     "back": "பின்னால்",
-    "next": "அடுத்து"
+    "next": "அடுத்து",
+    "verifiedHeading": "சரிபார்க்கப்பட்ட சேவைகள் மற்றும் பயணங்கள்",
+    "categoriesCount": "{{count}} வகைகள்",
+    "moreDepartments": "மேலும் அரச திணைக்களங்கள்",
+    "allCategoriesBack": "அனைத்து வகைகளும்",
+    "aiGuideConfirm": "AI வழிகாட்டி · உள்ளூரில் உறுதிப்படுத்தவும்",
+    "searchInCategory": "{{category}} இல் தேடு...",
+    "askAi": "AI கேள்",
+    "routesCount": "{{count}} வழிமுறைகள்",
+    "quickAsk": "விரைவு கேள்வி / தொடர்புடைய சேவைகள்",
+    "commonServices": "பொது சேவைகள் (AI வழிகாட்டி)",
+    "recommendedRoute": "பரிந்துரைக்கப்பட்ட வழிமுறை",
+    "processingTime": "செயலாக்க நேரம்",
+    "noOfficeNotes": "இந்தச் சேவைக்கான உள்ளூர் அலுவலக குறிப்புகள் இன்னும் இல்லை.",
+    "notFound": "சேவை கிடைக்கவில்லை."
   },
   "journeys": {
     "heading": "எனது பயணங்கள்",

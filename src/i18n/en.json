@@ -28,7 +28,8 @@
   "profile": {
     "switch": "Family Profile",
     "add": "Add family member",
-    "district": "District"
+    "district": "District",
+    "manage": "+ Manage"
   },
   "services": {
     "heading": "Government Services",
@@ -59,7 +60,21 @@
     "sources": "Official Sources",
     "startJourney": "Start this Journey",
     "back": "Back",
-    "next": "Next"
+    "next": "Next",
+    "verifiedHeading": "Verified Services & Journeys",
+    "categoriesCount": "{{count}} Categories",
+    "moreDepartments": "More Government Departments",
+    "allCategoriesBack": "All Categories",
+    "aiGuideConfirm": "AI Guide · confirm locally",
+    "searchInCategory": "Search in {{category}}...",
+    "askAi": "Ask AI",
+    "routesCount": "{{count}} routes",
+    "quickAsk": "Quick Ask / Related Services",
+    "commonServices": "Common Services (Opens AI Guide)",
+    "recommendedRoute": "Recommended Route",
+    "processingTime": "Processing time",
+    "noOfficeNotes": "No local office notes recorded for this service yet.",
+    "notFound": "Service not found."
   },
   "journeys": {
     "heading": "My Journeys",

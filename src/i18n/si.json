@@ -28,7 +28,8 @@
   "profile": {
     "switch": "පවුලේ පැතිකඩ",
     "add": "පවුලේ සාමාජිකයෙක් එක් කරන්න",
-    "district": "දිස්ත්‍රික්කය"
+    "district": "දිස්ත්‍රික්කය",
+    "manage": "+ කළමනාකරණය"
   },
   "services": {
     "heading": "රාජ්‍ය සේවා",
@@ -59,7 +60,21 @@
     "sources": "නිල මූලාශ්‍ර",
     "startJourney": "මෙම ගමන ආරම්භ කරන්න",
     "back": "ආපසු",
-    "next": "ඊළඟ"
+    "next": "ඊළඟ",
+    "verifiedHeading": "තහවුරු කළ සේවා සහ ගමන්",
+    "categoriesCount": "කාණ්ඩ {{count}}",
+    "moreDepartments": "තවත් රාජ්‍ය දෙපාර්තමේන්තු",
+    "allCategoriesBack": "සියලු කාණ්ඩ",
+    "aiGuideConfirm": "AI මගපෙන්වීම · කාර්යාලයෙන් තහවුරු කරගන්න",
+    "searchInCategory": "{{category}} තුළ සොයන්න...",
+    "askAi": "AI අසන්න",
+    "routesCount": "ක්‍රම {{count}}",
+    "quickAsk": "ඉක්මන් විමසුම් / අදාළ සේවා",
+    "commonServices": "පොදු සේවා (AI මගපෙන්වීම)",
+    "recommendedRoute": "නිර්දේශිත ක්‍රමය",
+    "processingTime": "ගතවන කාලය",
+    "noOfficeNotes": "මෙම සේවාව සඳහා තවම ප්‍රාදේශීය කාර්යාල සටහන් නොමැත.",
+    "notFound": "සේවාව හමු නොවීය."
   },
   "journeys": {
     "heading": "මගේ ගමන්",

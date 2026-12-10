@@ -5,8 +5,16 @@
       "id": "gn",
       "icon": "home",
       "journeys": true,
-      "title": { "en": "Grama Niladhari" },
-      "subtitle": { "en": "GN & Divisional Secretariat" },
+      "title": {
+        "en": "Grama Niladhari",
+        "si": "ග්‍රාම නිලධාරී",
+        "ta": "கிராம அலுவலர்"
+      },
+      "subtitle": {
+        "en": "GN & Divisional Secretariat",
+        "si": "ග්‍රාම නිලධාරී සහ ප්‍රාදේශීය ලේකම් කාර්යාලය",
+        "ta": "கிராம அலுவலர் மற்றும் பிரதேச செயலகம்"
+      },
       "services": ["Residence and character certificate (DS-4)", "Pensioner life certificate (GN route)"],
       "sources": ["https://srilankamirror.com/2025/11/13/news/marital-status-proof-now-mandatory-for-grama-niladhari-certificate"]
     },
@@ -14,8 +22,16 @@
       "id": "police",
       "icon": "shield",
       "journeys": true,
-      "title": { "en": "Police & Clearance" },
-      "subtitle": { "en": "Sri Lanka Police" },
+      "title": {
+        "en": "Police & Clearance",
+        "si": "පොලිස් සහ නිෂ්කාශන",
+        "ta": "பொலிஸ் மற்றும் நன்னடத்தை"
+      },
+      "subtitle": {
+        "en": "Sri Lanka Police",
+        "si": "ශ්‍රී ලංකා පොලිසිය",
+        "ta": "இலங்கை பொலிஸ்"
+      },
       "services": ["Local police report", "Police clearance for visas (Police HQ)"],
       "sources": ["https://www.police.lk/?p=21493", "https://eservices.police.lk/ClearanceCertificate/home.action"]
     },
@@ -23,8 +39,16 @@
       "id": "pension",
       "icon": "cash",
       "journeys": true,
-      "title": { "en": "Pensions" },
-      "subtitle": { "en": "Department of Pensions" },
+      "title": {
+        "en": "Pensions",
+        "si": "විශ්‍රාම වැටුප්",
+        "ta": "ஓய்வூதியம்"
+      },
+      "subtitle": {
+        "en": "Department of Pensions",
+        "si": "විශ්‍රාම වැටුප් දෙපාර්තමේන්තුව",
+        "ta": "ஓய்வூதியத் திணைக்களம்"
+      },
       "services": ["Annual life certificate", "Life certificate by fingerprint (bank)", "Check life certificate status"],
       "sources": ["https://www.pensions.gov.lk/images/pdf/downloads/Sp07_2022/LC-Form-E-2023.pdf"]
     },
@@ -32,8 +56,16 @@
       "id": "identity",
       "icon": "id",
       "journeys": true,
-      "title": { "en": "Identity (NIC)" },
-      "subtitle": { "en": "Department for Registration of Persons" },
+      "title": {
+        "en": "Identity (NIC)",
+        "si": "හැඳුනුම්පත (NIC)",
+        "ta": "அடையாள அட்டை (NIC)"
+      },
+      "subtitle": {
+        "en": "Department for Registration of Persons",
+        "si": "පුද්ගලයන් ලියාපදිංචි කිරීමේ දෙපාර්තමේන්තුව",
+        "ta": "ஆட்பதிவுத் திணைக்களம்"
+      },
       "services": ["First NIC", "Lost NIC", "One-day NIC service"],
       "sources": ["https://drp.gov.lk/en/normal.php"]
     },
@@ -41,8 +73,16 @@
       "id": "travel",
       "icon": "plane",
       "journeys": true,
-      "title": { "en": "Passports & Travel" },
-      "subtitle": { "en": "Department of Immigration and Emigration" },
+      "title": {
+        "en": "Passports & Travel",
+        "si": "විදේශ ගමන් බලපත්‍ර",
+        "ta": "கடவுச்சீட்டு மற்றும் பயணம்"
+      },
+      "subtitle": {
+        "en": "Department of Immigration and Emigration",
+        "si": "ආගමන හා විගමන දෙපාර්තමේන්තුව",
+        "ta": "குடிவரவு மற்றும் குடியகல்வுத் திணைக்களம்"
+      },
       "services": ["Passport (online)", "Passport (in person)", "Passport for children under 16"],
       "sources": ["https://immigration.gov.lk/pages_e.php?id=8"]
     },
@@ -50,8 +90,16 @@
       "id": "civil",
       "icon": "certificate",
       "journeys": true,
-      "title": { "en": "Birth, Marriage & Death" },
-      "subtitle": { "en": "Registrar General's Department" },
+      "title": {
+        "en": "Birth, Marriage & Death",
+        "si": "උප්පැන්න, විවාහ හා මරණ",
+        "ta": "பிறப்பு, திருமணம் மற்றும் இறப்பு"
+      },
+      "subtitle": {
+        "en": "Registrar General's Department",
+        "si": "රෙජිස්ට්‍රාර් ජනරාල් දෙපාර්තමේන්තුව",
+        "ta": "பதிவாளர் நாயகம் திணைக்களம்"
+      },
       "services": ["Birth certificate copy", "Marriage certificate copy", "Death certificate copy"],
       "sources": ["https://rgd.gov.lk/web/index.php/en/services/civil-registration/birth/obtain-certified-copies-translations"]
     },
@@ -59,8 +107,16 @@
       "id": "vehicles",
       "icon": "car",
       "journeys": false,
-      "title": { "en": "Vehicles & Driving" },
-      "subtitle": { "en": "Department of Motor Traffic" },
+      "title": {
+        "en": "Vehicles & Driving",
+        "si": "වාහන සහ රියදුරු බලපත්‍ර",
+        "ta": "வாகனங்கள் மற்றும் சாரதி அனுமதிப்பத்திரம்"
+      },
+      "subtitle": {
+        "en": "Department of Motor Traffic",
+        "si": "මෝටර් රථ ප්‍රවාහන දෙපාර්තමේන්තුව",
+        "ta": "மோட்டார் போக்குவரத்துத் திணைக்களம்"
+      },
       "services": ["Driving licence (new or renewal)", "Vehicle ownership transfer", "Book a DMT appointment"],
       "sources": ["https://adaderana.lk/news/250851", "https://adaderana.lk/news/251961"]
     },
@@ -68,8 +124,16 @@
       "id": "land",
       "icon": "map",
       "journeys": false,
-      "title": { "en": "Land & Property" },
-      "subtitle": { "en": "Registrar General's Dept. (Land Registries) · Land Commissioner General's Dept." },
+      "title": {
+        "en": "Land & Property",
+        "si": "ඉඩම් සහ දේපළ",
+        "ta": "காணி மற்றும் சொத்து"
+      },
+      "subtitle": {
+        "en": "Registrar General's Dept. (Land Registries) · Land Commissioner General's Dept.",
+        "si": "ඉඩම් රෙජිස්ට්‍රාර් · ඉඩම් කොමසාරිස් ජනරාල් දෙපාර්තමේන්තුව",
+        "ta": "காணிப் பதிவகம் · காணி ஆணையாளர் நாயகம் திணைக்களம்"
+      },
       "services": ["Land registry extract", "Deed copies online", "State land permits and grants"],
       "sources": ["https://www.rgd.gov.lk/web/index.php/en/services/document-land-registration/movable-and-immovable-properties/obtaining-a-certified-copy-of-a-land-record-extract-copies1"]
     },
@@ -77,8 +141,16 @@
       "id": "tax",
       "icon": "receipt",
       "journeys": false,
-      "title": { "en": "Tax" },
-      "subtitle": { "en": "Inland Revenue Department" },
+      "title": {
+        "en": "Tax",
+        "si": "බදු",
+        "ta": "வரி"
+      },
+      "subtitle": {
+        "en": "Inland Revenue Department",
+        "si": "දේශීය ආදායම් දෙපාර්තමේන්තුව",
+        "ta": "உள்நாட்டு இறைவரித் திணைக்களம்"
+      },
       "services": ["TIN registration", "TIN certificate", "Check your TIN"],
       "sources": ["https://www.newswire.lk/w0i6"]
     },
@@ -86,8 +158,16 @@
       "id": "business",
       "icon": "building-store",
       "journeys": false,
-      "title": { "en": "Business" },
-      "subtitle": { "en": "Registrar of Companies · Divisional Secretariat" },
+      "title": {
+        "en": "Business",
+        "si": "ව්‍යාපාර ලියාපදිංචිය",
+        "ta": "வணிகப் பதிவு"
+      },
+      "subtitle": {
+        "en": "Registrar of Companies · Divisional Secretariat",
+        "si": "සමාගම් රෙජිස්ට්‍රාර් · ප්‍රාදේශීය ලේකම් කාර්යාලය",
+        "ta": "கம்பனிகள் பதிவாளர் · பிரதேச செயலகம்"
+      },
       "services": ["Register a company (eROC)", "Register a business name (sole proprietor)"],
       "sources": ["https://www.industry.gov.lk/web/wp-content/uploads/2024/08/ROC_E.pdf"]
     },
@@ -95,8 +175,16 @@
       "id": "welfare",
       "icon": "heart-handshake",
       "journeys": false,
-      "title": { "en": "Welfare & Aswesuma" },
-      "subtitle": { "en": "Welfare Benefits Board · Divisional Secretariat" },
+      "title": {
+        "en": "Welfare & Aswesuma",
+        "si": "සුබසාධන සහ අස්වැසුම",
+        "ta": "நலன்புரி மற்றும் அஸ்வெசும"
+      },
+      "subtitle": {
+        "en": "Welfare Benefits Board · Divisional Secretariat",
+        "si": "සුබසාධක ප්‍රතිලාභ මණ්ඩලය · ප්‍රාදේශීය ලේකම් කාර්යාලය",
+        "ta": "நலன்புரி நன்மைகள் சபை · பிரதேச செயலகம்"
+      },
       "services": ["Aswesuma information and recertification", "Beneficiary bank account recommendation letter", "Samurdhi"],
       "sources": ["https://www.newswire.lk/2026/11/17/november-aswesuma-payments-expected-on-november-27-new-instructions-issued/"]
     },
@@ -104,8 +192,16 @@
       "id": "elders",
       "icon": "old",
       "journeys": false,
-      "title": { "en": "Elders" },
-      "subtitle": { "en": "National Secretariat for Elders" },
+      "title": {
+        "en": "Elders",
+        "si": "වැඩිහිටි සේවා",
+        "ta": "முதியோர் சேவைகள்"
+      },
+      "subtitle": {
+        "en": "National Secretariat for Elders",
+        "si": "ජාතික වැඩිහිටි මහලේකම් කාර්යාලය",
+        "ta": "தேசிய முதியோர் செயலகம்"
+      },
       "services": ["Elderly allowance (70+, low income)", "Restore a stopped elderly allowance"],
       "sources": ["https://www.dailymirror.lk/print/breaking-news/Special-drive-launched-to-restore-elderly-allowance/108-344119"]
     },
@@ -113,8 +209,16 @@
       "id": "disability",
       "icon": "wheelchair",
       "journeys": false,
-      "title": { "en": "Persons with Disabilities" },
-      "subtitle": { "en": "National Secretariat for Persons with Disabilities" },
+      "title": {
+        "en": "Persons with Disabilities",
+        "si": "ආබාධ සහිත පුද්ගලයින්",
+        "ta": "மாற்றுத்திறனாளிகள்"
+      },
+      "subtitle": {
+        "en": "National Secretariat for Persons with Disabilities",
+        "si": "ආබාධ සහිත පුද්ගලයින් සඳහා වන ජාතික මහලේකම් කාර්යාලය",
+        "ta": "மாற்றுத்திறனாளிகளுக்கான தேசிய செயலகம்"
+      },
       "services": ["Disability allowance", "Allowance for university students with disabilities"],
       "sources": ["https://www.themorning.lk/articles/O47CQMgMae515YwvKmeh"]
     },
@@ -122,8 +226,16 @@
       "id": "education",
       "icon": "school",
       "journeys": false,
-      "title": { "en": "Exams & Certificates" },
-      "subtitle": { "en": "Department of Examinations" },
+      "title": {
+        "en": "Exams & Certificates",
+        "si": "විභාග සහ සහතික",
+        "ta": "பரீட்சைகள் மற்றும் சான்றிதழ்கள்"
+      },
+      "subtitle": {
+        "en": "Department of Examinations",
+        "si": "ශ්‍රී ලංකා විභාග දෙපාර්තමේන්තුව",
+        "ta": "பரீட்சைத் திணைக்களம்"
+      },
       "services": ["O/L and A/L certificates online", "Certificate authentication for use abroad"],
       "sources": ["https://www.mfa.gov.lk/certificates-issued-by-the-department-of-examinations"]
     },
@@ -131,8 +243,16 @@
       "id": "labour",
       "icon": "briefcase",
       "journeys": false,
-      "title": { "en": "EPF, ETF & Labour" },
-      "subtitle": { "en": "Department of Labour · ETF Board" },
+      "title": {
+        "en": "EPF, ETF & Labour",
+        "si": "EPF, ETF සහ කම්කරු",
+        "ta": "EPF, ETF மற்றும் தொழில்"
+      },
+      "subtitle": {
+        "en": "Department of Labour · ETF Board",
+        "si": "කම්කරු දෙපාර්තමේන්තුව · ETF මණ්ඩලය",
+        "ta": "தொழில் திணைக்களம் · ETF சபை"
+      },
       "services": ["EPF retirement claim", "EPF 30% pre-retirement benefit", "ETF withdrawal and balance"],
       "sources": ["https://labourdept.gov.lk/payment-of-30-pre-benefits-from-employees-provident-fund/"]
     },
@@ -140,8 +260,16 @@
       "id": "elections",
       "icon": "checkbox",
       "journeys": false,
-      "title": { "en": "Voting" },
-      "subtitle": { "en": "Election Commission" },
+      "title": {
+        "en": "Voting",
+        "si": "ඡන්ද හිමි නාමලේඛනය",
+        "ta": "வாக்காளர் பதிவு"
+      },
+      "subtitle": {
+        "en": "Election Commission",
+        "si": "මැතිවරණ කොමිෂන් සභාව",
+        "ta": "தேர்தல் ஆணைக்குழு"
+      },
       "services": ["Check your voter registration", "Register or change address", "Voter registration statement"],
       "sources": ["https://adaderana.lk/news/120468"]
     },
@@ -149,8 +277,16 @@
       "id": "legal",
       "icon": "scale",
       "journeys": false,
-      "title": { "en": "Legal Help" },
-      "subtitle": { "en": "Legal Aid Commission · Ministry of Justice" },
+      "title": {
+        "en": "Legal Help",
+        "si": "නීති ආධාර",
+        "ta": "சட்ட உதவி"
+      },
+      "subtitle": {
+        "en": "Legal Aid Commission · Ministry of Justice",
+        "si": "නීති ආධාර කොමිෂන් සභාව · අධිකරණ අමාත්‍යාංශය",
+        "ta": "சட்ட உதவி ஆணைக்குழு · நீதி அமைச்சு"
+      },
       "services": ["Free legal aid", "Document authentication for use abroad"],
       "sources": ["https://www.moj.gov.lk/index.php/citizens-services"]
     },
@@ -158,8 +294,16 @@
       "id": "consumer",
       "icon": "shopping-cart",
       "journeys": false,
-      "title": { "en": "Consumer Complaints" },
-      "subtitle": { "en": "Consumer Affairs Authority" },
+      "title": {
+        "en": "Consumer Complaints",
+        "si": "පාරිභෝගික පැමිණිලි",
+        "ta": "நுகர்வோர் முறைப்பாடுகள்"
+      },
+      "subtitle": {
+        "en": "Consumer Affairs Authority",
+        "si": "පාරිභෝගික කටයුතු පිළිබඳ අධිකාරිය",
+        "ta": "நுகர்வோர் அலுவல்கள் அதிகாரசபை"
+      },
       "services": ["Complain about prices or products (hotline 1977)"],
       "sources": ["https://www.dailymirror.lk/print/news/CAA-conducts-21-000-raids-collects-Rs-285-million-in-2025/239-329477"]
     },
@@ -167,8 +311,16 @@
       "id": "family",
       "icon": "users",
       "journeys": false,
-      "title": { "en": "Children & Adoption" },
-      "subtitle": { "en": "Department of Probation and Child Care Services" },
+      "title": {
+        "en": "Children & Adoption",
+        "si": "ළමා රක්ෂණය සහ දරුකමට හදාගැනීම",
+        "ta": "சிறுவர் பாதுகாப்பு மற்றும் தத்தெடுப்பு"
+      },
+      "subtitle": {
+        "en": "Department of Probation and Child Care Services",
+        "si": "පරිවාස හා ළමාරක්ෂක සේවා දෙපාර්තමේන්තුව",
+        "ta": "நன்னடத்தை மற்றும் சிறுவர் பராமரிப்பு சேவைகள் திணைக்களம்"
+      },
       "services": ["Adoption", "Child protection"],
       "sources": ["https://www.hcch.net/en/states/authorities/details3/?aid=222"]
     },
@@ -176,8 +328,16 @@
       "id": "customs",
       "icon": "package",
       "journeys": false,
-      "title": { "en": "Customs & Baggage" },
-      "subtitle": { "en": "Sri Lanka Customs" },
+      "title": {
+        "en": "Customs & Baggage",
+        "si": "රේගු සහ ගමන් මලු",
+        "ta": "சுங்கம் மற்றும் பயணப் பொதிகள்"
+      },
+      "subtitle": {
+        "en": "Sri Lanka Customs",
+        "si": "ශ්‍රී ලංකා රේගුව",
+        "ta": "இலங்கை சுங்கம்"
+      },
       "services": ["Passenger baggage allowance", "Unaccompanied baggage"],
       "sources": ["https://www.customs.gov.lk/personal/travellers/"]
     },
@@ -185,10 +345,22 @@
       "id": "council",
       "icon": "building-community",
       "journeys": false,
-      "title": { "en": "Local Council" },
-      "subtitle": { "en": "Municipal / Urban Councils · Pradeshiya Sabhas" },
+      "title": {
+        "en": "Local Council",
+        "si": "පළාත් පාලන ආයතන",
+        "ta": "உள்ளூராட்சி சபை"
+      },
+      "subtitle": {
+        "en": "Municipal / Urban Councils · Pradeshiya Sabhas",
+        "si": "මහ නගර සභා · නගර සභා · ප්‍රාදේශීය සභා",
+        "ta": "மாநகர / நகர சபைகள் · பிரதேச சபைகள்"
+      },
       "services": ["Garbage collection", "Roads and public health", "Building approval"],
-      "needsCheck": "Services vary by council; confirm locally.",
+      "needsCheck": {
+        "en": "Services vary by council; confirm locally.",
+        "si": "සේවා පළාත් පාලන ආයතනය අනුව වෙනස් වේ; ප්‍රාදේශීයව තහවුරු කරගන්න.",
+        "ta": "சேவைகள் சபைக்கு ஏற்ப மாறுபடும்; உள்ளூரில் உறுதிப்படுத்தவும்."
+      },
       "sources": ["https://en.wikipedia.org/wiki/Maharagama_Urban_Council"]
     }
   ]

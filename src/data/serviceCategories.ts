@@ -8,7 +8,7 @@ export interface CategoryCatalogItem {
   title: Partial<LocalizedText>;
   subtitle: Partial<LocalizedText>;
   services: string[];
-  needsCheck?: string;
+  needsCheck?: Partial<LocalizedText> | string;
   sources: string[];
 }
 

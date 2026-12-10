@@ -274,7 +274,7 @@ export function ServicePage({
     return (
       <Card>
         <CardContent className="p-6 text-center space-y-3">
-          <p className="font-semibold">Service not found.</p>
+          <p className="font-semibold">{t("services.notFound")}</p>
           <Link to="/services">
             <Button variant="outline">{t("services.back")}</Button>
           </Link>
@@ -364,7 +364,7 @@ export function ServicePage({
             <CardContent className="flex flex-wrap items-start justify-between gap-3 p-5">
               <div className="space-y-1">
                 <span className="text-xs font-bold uppercase tracking-wider text-primary">
-                  Recommended Route
+                  {t("services.recommendedRoute")}
                 </span>
                 <h2 className="text-lg font-bold">
                   {tField(resolvedRoute.titles, lang)}
@@ -520,7 +520,7 @@ export function ServicePage({
                 </p>
               )}
               <p className="text-xs font-medium text-foreground">
-                Processing time: {tField(resolvedRoute.processingTime, lang)}
+                {t("services.processingTime")}: {tField(resolvedRoute.processingTime, lang)}
               </p>
               {service.yearlyFields?.deadlineNote && (
                 <p className="rounded-md border border-warning-border bg-warning-bg p-2.5 text-xs font-medium text-warning">
@@ -601,7 +601,7 @@ export function ServicePage({
 
               {sortedOfficeNotes.length === 0 ? (
                 <p className="text-xs text-muted-foreground">
-                  No local office notes recorded for this service yet.
+                  {t("services.noOfficeNotes")}
                 </p>
               ) : (
                 sortedOfficeNotes.map((note) => {
