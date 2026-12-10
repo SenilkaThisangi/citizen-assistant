@@ -112,7 +112,7 @@ export default defineConfig({
     {
       name: "brand-title",
       transformIndexHtml(html) {
-        return html.replace(/<title>.*?<\/title>/, `<title>${BRAND.name}</title>`);
+        return html.replace(/<title>.*?<\/title>/, `<title>${BRAND.pageTitle}</title>`);
       }
     },
     VitePWA({
@@ -120,12 +120,16 @@ export default defineConfig({
       manifest: {
         name: BRAND.name,
         short_name: BRAND.shortName,
-        description:
-          "Get it right before you go — Sri Lanka government service preparation assistant.",
+        description: "Documents, forms and steps for Sri Lankan government services.",
         theme_color: "#233D7B",
         background_color: "#F5EBDD",
         display: "standalone",
-        start_url: "/"
+        start_url: "/",
+        icons: [
+          { src: "/brand/icon-192.png", sizes: "192x192", type: "image/png" },
+          { src: "/brand/icon-512.png", sizes: "512x512", type: "image/png" },
+          { src: "/brand/icon-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" }
+        ]
       }
     })
   ],

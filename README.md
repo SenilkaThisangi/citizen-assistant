@@ -49,4 +49,5 @@ All demo documents in `seed/demo/` and seeded profiles (`Nimali`, `Thaththa`, `K
 
 ## Credits
 - Background pattern: Hero Patterns by Steve Schoger (CC BY 4.0)
+- Built with Gemini API and Google Antigravity
 

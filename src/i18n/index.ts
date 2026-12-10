@@ -9,7 +9,7 @@ const savedLang =
   typeof window !== "undefined" ? window.localStorage.getItem("app_lang") : null;
 
 if (typeof document !== "undefined") {
-  document.title = BRAND.name;
+  document.title = BRAND.pageTitle;
 }
 
 i18n.use(initReactI18next).init({

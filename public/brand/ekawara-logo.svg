@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="Ekawara">
+  <!-- Flame -->
+  <path d="M32 6 C38 15 40 21 32 29 C24 21 26 15 32 6 Z" fill="#E2A52F"/>
+  <path d="M32 14 C35 19 35 22 32 25 C29 22 29 19 32 14 Z" fill="#F5EBDD" opacity="0.55"/>
+  <!-- Wick -->
+  <rect x="31" y="28" width="2" height="5" rx="1" fill="#F5EBDD"/>
+  <!-- Clay pahana bowl with a pinched spout -->
+  <path d="M8 34 H52 Q58 34 60 31 Q59 38 53 40 C50 48 42 53 32 53 C22 53 13 48 10 40 Q8 38 8 34 Z" fill="#F5EBDD"/>
+  <!-- Batik band on the bowl -->
+  <path d="M13 41 H51" stroke="#B5462F" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="22" cy="45.5" r="1.4" fill="#B5462F"/>
+  <circle cx="32" cy="46.5" r="1.4" fill="#B5462F"/>
+  <circle cx="42" cy="45.5" r="1.4" fill="#B5462F"/>
+  <!-- Foot -->
+  <path d="M25 53 H39 L41 58 H23 Z" fill="#F5EBDD"/>
+</svg>

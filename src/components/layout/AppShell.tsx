@@ -10,7 +10,6 @@ import {
   MoreVertical,
   RotateCcw,
   Shield,
-  ShieldCheck,
   Trash2,
   UserCheck,
   Users
@@ -21,6 +20,7 @@ import { useProfiles } from "@/context/ProfileContext";
 import { useLetter } from "@/context/LetterContext";
 import { cn } from "@/lib/utils";
 import { BatikStrip } from "@/shared/BatikStrip";
+import { Logo } from "@/shared/Logo";
 import type { AppLanguage } from "@shared/schemas";
 
 const LANG_OPTIONS: { code: AppLanguage; label: string }[] = [
@@ -51,21 +51,21 @@ export function AppShell({ children }: { children: ReactNode }) {
     <div className={cn("bg-batik-page min-h-screen", isCitizen ? "pb-20" : "pb-8")}>
       <header className="sticky top-0 z-30 bg-primary text-primary-foreground shadow-sm">
         <BatikStrip variant="header" />
-        <div className="mx-auto flex max-w-3xl items-center justify-between gap-2 px-4 py-3">
-          <Link
-            to={role === "admin" ? "/admin" : role === "officer" ? "/officer" : "/services"}
-            className="flex items-center gap-2"
-          >
-            <ShieldCheck className="h-6 w-6 shrink-0 text-[#E2A52F]" />
-            <span className="text-base font-bold tracking-tight leading-tight">
-              {t("appName")}
-            </span>
+        <div className="mx-auto flex max-w-3xl items-center justify-between gap-2 px-3 py-3 sm:px-4">
+          <div className="flex min-w-0 items-center gap-1.5 sm:gap-2">
+            <Link
+              to={role === "admin" ? "/admin" : role === "officer" ? "/officer" : "/journeys"}
+              className="inline-flex shrink-0 items-center"
+            >
+              <Logo size="sm" className="sm:hidden" />
+              <Logo size="md" className="hidden sm:inline-flex" />
+            </Link>
             {role !== "citizen" && (
-              <span className="rounded bg-white/15 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[#E2A52F]">
-                {role}
+              <span className="shrink-0 rounded-full bg-[#2F4A8C] px-2 py-0.5 text-xs font-medium text-[#E2A52F]">
+                {role === "admin" ? "Admin" : "Officer"}
               </span>
             )}
-          </Link>
+          </div>
 
           <div className="flex items-center gap-2">
             <div className="flex items-center rounded-md border border-white/25 bg-white/10 p-0.5 text-xs font-semibold">

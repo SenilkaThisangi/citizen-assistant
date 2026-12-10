@@ -318,7 +318,7 @@ export function AdminPage() {
                   value={sourceUrl}
                   onChange={(e) => setSourceUrl(e.target.value)}
                   placeholder="https://www.gov.lk/..."
-                  className="h-11 flex-1 rounded-md border border-input bg-card px-3 text-sm"
+                  className="h-11 min-w-0 flex-1 rounded-md border border-input bg-card px-3 text-sm"
                 />
                 <Button
                   disabled={busy || !sourceUrl.trim()}

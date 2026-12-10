@@ -1,12 +1,13 @@
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { ShieldCheck, Loader2, Users, UserCheck, Shield } from "lucide-react";
+import { Loader2, Users, UserCheck, Shield } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { useAuth } from "@/context/AuthContext";
 import { useLang } from "@/context/LangContext";
 import { cn } from "@/lib/utils";
 import { BatikStrip } from "@/shared/BatikStrip";
+import { Logo } from "@/shared/Logo";
 import type { AppLanguage } from "@shared/schemas";
 
 const LANGS: { code: AppLanguage; label: string }[] = [
@@ -55,11 +56,8 @@ export function WelcomeLanding() {
         <Card className="overflow-hidden border-primary/20 shadow-md">
           <BatikStrip variant="header" />
           <div className="bg-primary px-6 py-7 text-primary-foreground">
-            <div className="mb-3 flex items-center gap-2.5">
-              <ShieldCheck className="h-7 w-7 text-[#E2A52F]" />
-              <span className="text-sm font-semibold uppercase tracking-wider text-white/80">
-                {t("appName")}
-              </span>
+            <div className="mb-6 flex justify-center">
+              <Logo size="lg" layout="stack" />
             </div>
             <h1 className="text-2xl font-bold leading-snug">
               {t("auth.welcomeTitle")}
@@ -132,6 +130,10 @@ export function WelcomeLanding() {
             )}
           </CardContent>
         </Card>
+
+        <p className="text-center text-xs text-ink-muted">
+          {t("auth.unofficialDisclaimer")}
+        </p>
       </div>
     </div>
   );
