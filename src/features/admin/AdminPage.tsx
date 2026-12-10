@@ -19,10 +19,12 @@ import {
   UserX,
   X
 } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { useAuth } from "@/context/AuthContext";
+import { useLang } from "@/context/LangContext";
 import { CameraCapture } from "@/shared/CameraCapture";
 import {
   ServiceEditor,
@@ -30,11 +32,10 @@ import {
   normalizeDraftForEditor
 } from "./ServiceEditor";
 import type { CompressedImage } from "@/lib/imageCompress";
-import type {
-  DocumentType,
-  OfficeNote,
-  ServiceRecord,
-  UserRole
+import { tField, type DocumentType,
+  type OfficeNote,
+  type ServiceRecord,
+  type UserRole
 } from "@shared/schemas";
 
 interface StaffUser {
@@ -46,7 +47,7 @@ interface StaffUser {
 }
 
 class EditorErrorBoundary extends Component<
-  { fallbackData: unknown; children: ReactNode },
+  { fallbackData: unknown; errorLabel: (error: string) => string; children: ReactNode },
   { error: Error | null }
 > {
   state: { error: Error | null } = { error: null };
@@ -64,7 +65,7 @@ class EditorErrorBoundary extends Component<
       return (
         <div className="space-y-3 rounded-lg border border-danger-border bg-danger-bg p-4 text-sm text-danger">
           <p className="font-semibold">
-            Could not open the visual editor: {this.state.error.message}
+            {this.props.errorLabel(this.state.error.message)}
           </p>
           <pre className="max-h-72 overflow-auto rounded bg-ink p-3 text-xs text-cream">
             {JSON.stringify(this.props.fallbackData, null, 2)}
@@ -78,6 +79,8 @@ class EditorErrorBoundary extends Component<
 
 export function AdminPage() {
   const { user, getIdToken } = useAuth();
+  const { lang } = useLang();
+  const { t } = useTranslation();
 
   const [mode, setMode] = useState<"url" | "text" | "image" | "manual">("url");
   const [sourceUrl, setSourceUrl] = useState("");
@@ -151,7 +154,7 @@ export function AdminPage() {
       if (!res.ok) throw new Error(data.error || "Drafting failed");
       setDraftService(normalizeDraftForEditor(data.draft as Record<string, unknown>));
       setDraftKey((k) => k + 1);
-      setMessage("Draft ready. Review the details below, then save or publish.");
+      setMessage(t("admin.draftReady"));
     } catch (err) {
       setError(err instanceof Error ? err.message : "Drafting failed");
     } finally {
@@ -179,12 +182,12 @@ export function AdminPage() {
       if (!res.ok) throw new Error(data.error || "Save failed");
 
       if (action === "publish_service") {
-        setMessage(`Service "${data.serviceId}" published live to /services.`);
+        setMessage(t("admin.published", { serviceId: data.serviceId }));
         setDraftService(null);
         setSourceUrl("");
         setSourceText("");
       } else {
-        setMessage(`Draft "${data.serviceId}" saved.`);
+        setMessage(t("admin.savedDraft", { serviceId: data.serviceId }));
       }
       await loadAdminData();
     } catch (err) {
@@ -218,8 +221,8 @@ export function AdminPage() {
 
       setMessage(
         action === "approve_note"
-          ? "Office note approved successfully."
-          : "Office note rejected successfully."
+          ? t("admin.officeNoteApproved")
+          : t("admin.officeNoteRejected")
       );
 
       await loadAdminData();
@@ -255,7 +258,7 @@ export function AdminPage() {
 
       setRoleEmail("");
       setRoleMessage(
-        `Updated ${data.email ?? data.uid} to "${data.role}". Ask them to sign out and sign in again to apply the new role.`
+        t("admin.roleUpdated", { identity: data.email ?? data.uid, role: t(data.role === "admin" ? "admin.adminRole" : "admin.officer") })
       );
       await loadAdminData();
     } catch (err) {
@@ -276,16 +279,16 @@ export function AdminPage() {
       <div>
         <h1 className="flex items-center gap-2 text-xl font-bold">
           <Shield className="h-5 w-5 text-primary" />
-          Add a new service
+          {t("admin.addService")}
         </h1>
         <p className="text-sm text-muted-foreground">
-          Share the official information, and AI will write the service guide for you to check.
+          {t("admin.addServiceHelp")}
         </p>
       </div>
 
       <Card>
         <CardHeader className="pb-3">
-          <CardTitle className="text-base">Where&apos;s the information from?</CardTitle>
+          <CardTitle className="text-base">{t("admin.informationSource")}</CardTitle>
         </CardHeader>
         <CardContent className="space-y-3">
           <div className="flex flex-wrap gap-2">
@@ -298,12 +301,12 @@ export function AdminPage() {
                 onClick={() => setMode(m)}
               >
                 {m === "url"
-                  ? "Website link"
+                  ? t("admin.websiteLink")
                   : m === "text"
-                    ? "Paste text"
+                    ? t("admin.pasteText")
                     : m === "image"
-                      ? "Upload a document"
-                      : "Start from scratch"}
+                      ? t("admin.uploadDocument")
+                      : t("admin.startFromScratch")}
               </Button>
             ))}
           </div>
@@ -311,7 +314,7 @@ export function AdminPage() {
           {mode === "url" && (
             <div className="space-y-2">
               <p className="text-xs text-muted-foreground">
-                Paste a link to an official government page.
+                {t("admin.officialPageLink")}
               </p>
               <div className="flex gap-2">
                 <input
@@ -329,7 +332,7 @@ export function AdminPage() {
                   ) : (
                     <Sparkles className="h-4 w-4" />
                   )}
-                  Draft
+                  {t("admin.draft")}
                 </Button>
               </div>
             </div>
@@ -338,13 +341,13 @@ export function AdminPage() {
           {mode === "text" && (
             <div className="space-y-2">
               <p className="text-xs text-muted-foreground">
-                Copy and paste the requirements from an official source.
+                {t("admin.officialRequirements")}
               </p>
               <textarea
                 rows={4}
                 value={sourceText}
                 onChange={(e) => setSourceText(e.target.value)}
-                placeholder="Paste official service instructions, documents, fees, and office details..."
+                placeholder={t("admin.pasteInstructionsPlaceholder")}
                 className="w-full rounded-md border border-input bg-card p-3 text-sm"
               />
               <Button
@@ -356,7 +359,7 @@ export function AdminPage() {
                 ) : (
                   <Sparkles className="h-4 w-4" />
                 )}
-                Draft with AI
+                {t("admin.draftWithAi")}
               </Button>
             </div>
           )}
@@ -364,7 +367,7 @@ export function AdminPage() {
           {mode === "image" && (
             <div className="space-y-2">
               <p className="text-xs text-muted-foreground">
-                A photo or PDF of a circular, form or notice.
+                {t("admin.circularPhotoPdf")}
               </p>
               <CameraCapture
                 disabled={busy}
@@ -374,8 +377,8 @@ export function AdminPage() {
                 onPdfCapture={(pdf) =>
                   handleDraft({ imageBase64: pdf.base64, mimeType: pdf.mimeType })
                 }
-                cameraLabel="Take photo"
-                uploadLabel="Upload file"
+                cameraLabel={t("admin.takePhoto")}
+                uploadLabel={t("admin.uploadFile")}
               />
             </div>
           )}
@@ -383,7 +386,7 @@ export function AdminPage() {
           {mode === "manual" && (
             <div className="space-y-2">
               <p className="text-xs text-muted-foreground">
-                Write a new service guide yourself without using AI.
+                {t("admin.manualGuide")}
               </p>
               <Button
                 type="button"
@@ -396,7 +399,7 @@ export function AdminPage() {
                 }}
               >
                 <FilePlus2 className="h-4 w-4" />
-                Open blank form
+                {t("admin.openBlankForm")}
               </Button>
             </div>
           )}
@@ -418,7 +421,7 @@ export function AdminPage() {
       {draftService && (
         <div className="space-y-3">
           <div className="flex items-center justify-between gap-3 rounded-xl border border-ink-line bg-card px-4 py-3 shadow-sm">
-            <h2 className="text-base font-bold">Review &amp; edit draft</h2>
+            <h2 className="text-base font-bold">{t("admin.reviewEditDraft")}</h2>
             <Button
               type="button"
               size="sm"
@@ -426,12 +429,13 @@ export function AdminPage() {
               onClick={() => setDraftService(null)}
               className="border-danger-border bg-danger-bg/60 font-semibold text-danger shadow-sm hover:bg-danger-bg hover:text-danger"
             >
-              <X className="h-4 w-4" /> Close editor
+              <X className="h-4 w-4" /> {t("admin.closeEditor")}
             </Button>
           </div>
           <EditorErrorBoundary
             key={`boundary-${draftService.id}-${draftKey}`}
             fallbackData={draftService}
+            errorLabel={(error) => t("admin.editorOpenError", { error })}
           >
             <ServiceEditor
               key={`${draftService.id}-${draftKey}`}
@@ -448,7 +452,7 @@ export function AdminPage() {
         <Card>
           <CardHeader className="pb-2">
             <CardTitle className="text-base">
-              Pending Community Office Tips ({pendingNotes.length})
+              {t("admin.pendingOfficeTips", { count: pendingNotes.length })}
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-2.5">
@@ -461,18 +465,20 @@ export function AdminPage() {
                   <p className="font-semibold">
                     {n.officeName} ({n.district}) — {n.serviceId}
                   </p>
-                  <p className="text-xs text-muted-foreground">{n.note.en}</p>
+                  <p className="text-xs text-muted-foreground">{tField(n.note, lang)}</p>
                 </div>
                 <div className="flex gap-1.5">
                   <Button
                     size="sm"
                     onClick={() => handleNoteAction(n.id, "approve_note")}
                   >
-                    <CheckCircle2 className="h-3.5 w-3.5" /> Approve
+                    <CheckCircle2 className="h-3.5 w-3.5" /> {t("admin.approve")}
                   </Button>
                   <Button
                     size="sm"
                     variant="outline"
+                    aria-label={t("admin.reject")}
+                    title={t("admin.reject")}
                     onClick={() => handleNoteAction(n.id, "reject_note")}
                   >
                     <Trash2 className="h-3.5 w-3.5" />
@@ -488,12 +494,12 @@ export function AdminPage() {
         <CardHeader className="pb-3">
           <CardTitle className="flex items-center gap-2 text-base">
             <UserCheck className="h-4 w-4 text-primary" />
-            Staff &amp; Roles
+            {t("admin.staffRoles")}
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-3">
           <p className="text-xs text-muted-foreground">
-            Assign Officer or Admin access by Google email. The person must sign in with Google once first, then sign out and back in after you update their role.
+            {t("admin.assignStaffHelp")}
           </p>
 
           <form onSubmit={handleRoleSubmit} className="flex flex-col gap-2 sm:flex-row">
@@ -501,7 +507,7 @@ export function AdminPage() {
               type="email"
               value={roleEmail}
               onChange={(e) => setRoleEmail(e.target.value)}
-              placeholder="officer@example.gov.lk"
+              placeholder={t("admin.officerEmailPlaceholder")}
               className="h-10 flex-1 rounded-md border border-input bg-card px-3 text-sm"
             />
             <select
@@ -509,12 +515,12 @@ export function AdminPage() {
               onChange={(e) => setRoleTarget(e.target.value as UserRole)}
               className="h-10 rounded-md border border-input bg-card px-3 text-sm"
             >
-              <option value="officer">Officer</option>
-              <option value="admin">Admin</option>
-              <option value="citizen">Citizen (Revoke)</option>
+              <option value="officer">{t("admin.officer")}</option>
+              <option value="admin">{t("admin.adminRole")}</option>
+              <option value="citizen">{t("admin.citizenRevoke")}</option>
             </select>
             <Button type="submit" disabled={roleBusy || !roleEmail.trim()}>
-              {roleBusy ? <Loader2 className="h-4 w-4 animate-spin" /> : "Update Role"}
+              {roleBusy ? <Loader2 className="h-4 w-4 animate-spin" /> : t("admin.updateRole")}
             </Button>
           </form>
 
@@ -549,8 +555,8 @@ export function AdminPage() {
                   </div>
                   <div className="flex items-center gap-2">
                     <Badge variant={s.role === "admin" ? "verified" : "default"}>
-                      {s.role}
-                      {s.isDemo ? " · demo" : ""}
+                      {t(s.role === "admin" ? "admin.adminRole" : "admin.officer")}
+                      {s.isDemo ? ` · ${t("admin.demo")}` : ""}
                     </Badge>
                     {!s.isDemo && s.uid !== user?.uid && (
                       <Button
@@ -561,7 +567,7 @@ export function AdminPage() {
                         onClick={() => updateUserRole({ uid: s.uid, role: "citizen" })}
                       >
                         <UserX className="h-3.5 w-3.5" />
-                        Revoke
+                        {t("admin.revoke")}
                       </Button>
                     )}
                   </div>
@@ -575,7 +581,7 @@ export function AdminPage() {
       <Card>
         <CardHeader className="pb-2">
           <CardTitle className="text-base">
-            Services ({services.length})
+            {t("admin.servicesCount", { count: services.length })}
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-2 text-sm">
@@ -584,10 +590,10 @@ export function AdminPage() {
               key={s.id}
               className="flex flex-wrap items-center justify-between gap-2 rounded border border-border px-3 py-2"
             >
-              <span className="font-semibold">{s.titles.en}</span>
+              <span className="font-semibold">{tField(s.titles, lang)}</span>
               <div className="flex items-center gap-2">
                 <Badge variant={s.status === "draft" ? "warning" : "verified"}>
-                  {s.status === "draft" ? "Draft" : `v${s.version} · ${s.verifiedAt}`}
+                  {s.status === "draft" ? t("admin.draftStatus") : `v${s.version} · ${s.verifiedAt}`}
                 </Badge>
                 <Button
                   type="button"
@@ -602,7 +608,7 @@ export function AdminPage() {
                   }}
                 >
                   <Pencil className="h-3.5 w-3.5" />
-                  Edit
+                  {t("admin.edit")}
                 </Button>
               </div>
             </div>

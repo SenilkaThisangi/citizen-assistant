@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { useSearchParams } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { Html5Qrcode } from "html5-qrcode";
 import {
   AlertOctagon,
@@ -21,6 +22,7 @@ import { tField, type OfficerPacket } from "@shared/schemas";
 export function OfficerPage() {
   const { getIdToken } = useAuth();
   const { lang } = useLang();
+  const { t } = useTranslation();
   const [searchParams] = useSearchParams();
 
   const [code6, setCode6] = useState(searchParams.get("code") ?? "");
@@ -45,10 +47,10 @@ export function OfficerPage() {
           body: JSON.stringify(payload)
         });
         const data = await res.json();
-        if (!res.ok) throw new Error(data.error || "Could not load packet");
+        if (!res.ok) throw new Error(data.error || t("officer.couldNotLoad"));
         setPacket(data.packet as OfficerPacket);
       } catch (err) {
-        setError(err instanceof Error ? err.message : "Lookup failed");
+        setError(err instanceof Error ? err.message : t("officer.lookupFailed"));
       } finally {
         setLoading(false);
       }
@@ -94,7 +96,7 @@ export function OfficerPage() {
         );
       } catch {
         setScanningQr(false);
-        setError("Camera unavailable. Enter the 6-digit counter code instead.");
+        setError(t("officer.cameraUnavailable"));
       }
     }, 100);
   }
@@ -119,10 +121,10 @@ export function OfficerPage() {
         <div>
           <h1 className="flex items-center gap-2 text-xl font-bold">
             <UserCheck className="h-5 w-5 text-primary" />
-            Officer Counter View
+            {t("officer.title")}
           </h1>
           <p className="text-sm text-muted-foreground">
-            Scan a citizen&apos;s QR or enter their 6-digit counter code to inspect pre-checked documents.
+            {t("officer.subtitle")}
           </p>
         </div>
         <Button
@@ -132,7 +134,7 @@ export function OfficerPage() {
           onClick={() => resolvePacket({ demo: true })}
         >
           <Sparkles className="h-4 w-4" />
-          Open Demo Packet
+          {t("officer.demoPacket")}
         </Button>
       </div>
 
@@ -145,11 +147,11 @@ export function OfficerPage() {
               maxLength={6}
               value={code6}
               onChange={(e) => setCode6(e.target.value)}
-              placeholder="Enter 6-digit code (e.g. 482910)"
+              placeholder={t("officer.codePlaceholder")}
               className="h-11 flex-1 rounded-md border border-input bg-card px-3 font-mono text-base tracking-widest"
             />
             <Button type="submit" disabled={loading || !code6.trim()}>
-              {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : "Load"}
+              {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : t("officer.load")}
             </Button>
           </form>
 
@@ -162,7 +164,7 @@ export function OfficerPage() {
                 onClick={startQrScanner}
               >
                 <Camera className="h-4 w-4" />
-                Scan QR with Camera
+                {t("officer.scanQr")}
               </Button>
             ) : (
               <Button
@@ -171,7 +173,7 @@ export function OfficerPage() {
                 size="sm"
                 onClick={stopQrScanner}
               >
-                Stop Camera
+                {t("officer.stopCamera")}
               </Button>
             )}
           </div>
@@ -204,11 +206,11 @@ export function OfficerPage() {
                 </div>
                 {packet.readinessStatus === "pre_verified" ? (
                   <Badge variant="verified">
-                    <CheckCircle2 className="h-3.5 w-3.5" /> Pre-Verified
+                    <CheckCircle2 className="h-3.5 w-3.5" /> {t("officer.preVerified")}
                   </Badge>
                 ) : (
                   <Badge variant="warning">
-                    <AlertTriangle className="h-3.5 w-3.5" /> Needs Officer Check
+                    <AlertTriangle className="h-3.5 w-3.5" /> {t("officer.needsOfficerCheck")}
                   </Badge>
                 )}
               </div>
@@ -226,7 +228,7 @@ export function OfficerPage() {
               <CardHeader className="pb-2">
                 <CardTitle className="flex items-center gap-2 text-base text-danger">
                   <AlertOctagon className="h-5 w-5" />
-                  Flagged Document Mismatches ({packet.snapshot.mismatches.length})
+                  {t("officer.flaggedMismatches", { count: packet.snapshot.mismatches.length })}
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-2 text-sm">
@@ -251,12 +253,12 @@ export function OfficerPage() {
 
           <Card>
             <CardHeader className="pb-2">
-              <CardTitle className="text-base">Pre-Filled Application Data</CardTitle>
+              <CardTitle className="text-base">{t("officer.prefilledData")}</CardTitle>
             </CardHeader>
             <CardContent>
               {Object.keys(packet.snapshot.formData).length === 0 ? (
                 <p className="text-xs text-muted-foreground">
-                  No form fields submitted yet.
+                  {t("officer.noFormFields")}
                 </p>
               ) : (
                 <dl className="grid grid-cols-1 gap-2 text-sm sm:grid-cols-2">
@@ -276,7 +278,7 @@ export function OfficerPage() {
           <Card>
             <CardHeader className="pb-2">
               <CardTitle className="text-base">
-                Checked Documents ({packet.snapshot.documentStatuses.length})
+                {t("officer.checkedDocuments", { count: packet.snapshot.documentStatuses.length })}
               </CardTitle>
             </CardHeader>
             <CardContent className="grid gap-3 sm:grid-cols-2">
@@ -298,7 +300,7 @@ export function OfficerPage() {
                             : "danger"
                       }
                     >
-                      {docItem.status}
+                      {t(`officer.${docItem.status}`, { defaultValue: docItem.status })}
                     </Badge>
                   </div>
                   {docItem.previewDataUrl && (
