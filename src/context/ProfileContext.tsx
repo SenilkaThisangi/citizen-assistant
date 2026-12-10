@@ -41,11 +41,31 @@ interface ProfileContextValue {
 
 const ProfileContext = createContext<ProfileContextValue | null>(null);
 
+const STORAGE_KEY = "active_profile_id";
+
+function readSavedProfileId(): string {
+  if (typeof window === "undefined") return "me";
+  try {
+    return window.localStorage.getItem(STORAGE_KEY) || "me";
+  } catch {
+    return "me";
+  }
+}
+
 export function ProfileProvider({ children }: { children: ReactNode }) {
   const { user } = useAuth();
   const [profiles, setProfiles] = useState<Profile[]>([]);
-  const [activeId, setActiveId] = useState<string>("me");
+  const [activeId, setActiveIdState] = useState<string>(readSavedProfileId);
   const [loading, setLoading] = useState(true);
+
+  function setActiveId(id: string) {
+    setActiveIdState(id);
+    try {
+      window.localStorage.setItem(STORAGE_KEY, id);
+    } catch {
+      // Storage unavailable
+    }
+  }
 
   useEffect(() => {
     if (!db || !user) {
@@ -62,12 +82,21 @@ export function ProfileProvider({ children }: { children: ReactNode }) {
         ...(d.data() as Omit<Profile, "id">)
       }));
       setProfiles(list);
-      if (list.length > 0 && !list.some((p) => p.id === activeId)) {
-        setActiveId(list[0].id);
+      if (list.length > 0) {
+        setActiveIdState((prev) => {
+          if (list.some((p) => p.id === prev)) return prev;
+          const fallback = list[0].id;
+          try {
+            window.localStorage.setItem(STORAGE_KEY, fallback);
+          } catch {
+            // Storage unavailable
+          }
+          return fallback;
+        });
       }
       setLoading(false);
     });
-  }, [user, activeId]);
+  }, [user]);
 
   const activeProfile =
     profiles.find((p) => p.id === activeId) ?? profiles[0] ?? null;
