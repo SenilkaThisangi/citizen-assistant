@@ -4,6 +4,7 @@ import type { IncomingMessage, ServerResponse } from "node:http";
 import { defineConfig, loadEnv, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import { VitePWA } from "vite-plugin-pwa";
+import { BRAND } from "./shared/brand";
 
 /**
  * Local dev plugin so `npm run dev` serves Vercel-style `/api/*.ts` handlers
@@ -108,11 +109,17 @@ export default defineConfig({
   plugins: [
     react(),
     localVercelApiPlugin(),
+    {
+      name: "brand-title",
+      transformIndexHtml(html) {
+        return html.replace(/<title>.*?<\/title>/, `<title>${BRAND.name}</title>`);
+      }
+    },
     VitePWA({
       registerType: "autoUpdate",
       manifest: {
-        name: "Citizen Service Assistant",
-        short_name: "GovAssist",
+        name: BRAND.name,
+        short_name: BRAND.shortName,
         description:
           "Get it right before you go — Sri Lanka government service preparation assistant.",
         theme_color: "#233D7B",

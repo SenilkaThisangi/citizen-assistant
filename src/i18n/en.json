@@ -1,5 +1,5 @@
 {
-  "appName": "Citizen Service Assistant",
+  "appName": "Ekawara",
   "tagline": "Get it right before you go.",
   "nav": {
     "journeys": "Journeys",
@@ -16,11 +16,11 @@
     "signOut": "Sign Out"
   },
   "auth": {
-    "welcomeTitle": "Prepare once. Visit the office once.",
-    "welcomeBody": "Know the exact documents and route for Sri Lankan government services, check your documents for mismatches, and fill forms by voice in Sinhala, Tamil, or English.",
-    "tryDemo": "Try Demo (Nimali's Family)",
+    "welcomeTitle": "Get it right before you go.",
+    "welcomeBody": "Documents, forms and steps for any government service, in සිංහල, தமிழ் or English.",
+    "tryDemo": "Try the demo",
     "signInGoogle": "Sign in with Google",
-    "demoNote": "Starts an isolated private session with synthetic sample profiles (Nimali, Thaththa, Kasun)."
+    "demoNote": "Demo uses sample profiles only."
   },
   "profile": {
     "switch": "Family Profile",
