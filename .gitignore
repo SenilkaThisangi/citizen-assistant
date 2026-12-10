@@ -5,6 +5,7 @@ node_modules/
 dist/
 dist-ssr/
 .vercel/
+*.tsbuildinfo
 
 # Environment & Secrets (NEVER commit)
 .env

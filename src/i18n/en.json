@@ -133,12 +133,5 @@
     "analyzing": "Reading letter...",
     "whatToDo": "What to do next",
     "startMatchedService": "Start this Service Journey"
-  },
-  "comingSoon": {
-    "journeys": "My Journeys will be wired in Piece 3.",
-    "wallet": "Document Wallet & Mismatch Checker will be wired in Piece 4.",
-    "letter": "Letter Explainer will be wired in Piece 6.",
-    "officer": "Officer Counter Token View will be wired in Piece 6.",
-    "admin": "Admin Service Onboarding will be wired in Piece 6."
   }
 }
