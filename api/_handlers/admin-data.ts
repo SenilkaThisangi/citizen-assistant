@@ -1,6 +1,6 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
-import { requireRole } from "./_lib/auth.js";
-import { getAdminAuth, getAdminDb } from "./_lib/firebaseAdmin.js";
+import { requireRole } from "../_lib/auth.js";
+import { getAdminAuth, getAdminDb } from "../_lib/firebaseAdmin.js";
 
 const DEMO_UIDS = new Set(["demo-officer", "demo-admin"]);
 

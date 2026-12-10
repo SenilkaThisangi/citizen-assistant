@@ -1,6 +1,6 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
-import { requireRole } from "./_lib/auth.js";
-import { callGeminiWithRetry, getGemini, MODELS } from "./_lib/gemini.js";
+import { requireRole } from "../_lib/auth.js";
+import { callGeminiWithRetry, getGemini, MODELS } from "../_lib/gemini.js";
 
 function stripHtml(html: string): string {
   return html

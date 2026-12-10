@@ -1,7 +1,7 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
-import { requireRole } from "./_lib/auth.js";
-import { getAdminDb } from "./_lib/firebaseAdmin.js";
-import type { OfficerPacket } from "../shared/schemas/index.js";
+import { requireRole } from "../_lib/auth.js";
+import { getAdminDb } from "../_lib/firebaseAdmin.js";
+import type { OfficerPacket } from "../../shared/schemas/index.js";
 
 function buildDemoPacket(): OfficerPacket {
   const now = new Date();

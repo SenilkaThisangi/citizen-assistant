@@ -1,8 +1,8 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
 import { Type } from "@google/genai";
-import { verifyBearerToken } from "./_lib/auth.js";
-import { getAdminDb } from "./_lib/firebaseAdmin.js";
-import { callGeminiWithRetry, getGemini, MODELS } from "./_lib/gemini.js";
+import { verifyBearerToken } from "../_lib/auth.js";
+import { getAdminDb } from "../_lib/firebaseAdmin.js";
+import { callGeminiWithRetry, getGemini, MODELS } from "../_lib/gemini.js";
 
 const LANG_NAME: Record<string, string> = {
   en: "English",

@@ -1,5 +1,5 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
-import { getAdminAuth } from "./_lib/firebaseAdmin.js";
+import { getAdminAuth } from "../_lib/firebaseAdmin.js";
 
 const DEMO_ACCOUNTS = {
   officer: { uid: "demo-officer", displayName: "Demo Officer" },

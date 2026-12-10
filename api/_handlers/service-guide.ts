@@ -1,7 +1,7 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
 import { Type } from "@google/genai";
-import { getAdminDb } from "./_lib/firebaseAdmin.js";
-import { callGeminiWithRetry, getGemini, MODELS } from "./_lib/gemini.js";
+import { getAdminDb } from "../_lib/firebaseAdmin.js";
+import { callGeminiWithRetry, getGemini, MODELS } from "../_lib/gemini.js";
 
 const LANG_NAME: Record<string, string> = {
   en: "English",

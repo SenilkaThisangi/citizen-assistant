@@ -1,8 +1,8 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
-import { verifyBearerToken } from "./_lib/auth.js";
-import { getAdminDb } from "./_lib/firebaseAdmin.js";
-import { resolveServiceRoute } from "../shared/lk/routes.js";
-import type { Journey, JourneyStep, ServiceRecord, WalletDocument } from "../shared/schemas/index.js";
+import { verifyBearerToken } from "../_lib/auth.js";
+import { getAdminDb } from "../_lib/firebaseAdmin.js";
+import { resolveServiceRoute } from "../../shared/lk/routes.js";
+import type { Journey, JourneyStep, ServiceRecord, WalletDocument } from "../../shared/schemas/index.js";
 
 function buildJourneySteps(
   routeSteps: ServiceRecord["routes"][number]["steps"],

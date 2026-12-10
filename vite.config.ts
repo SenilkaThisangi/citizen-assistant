@@ -31,7 +31,9 @@ function localVercelApiPlugin(): Plugin {
         const routeName = parsed.pathname.replace(/^\/api\//, "").replace(/\/$/, "");
         if (!routeName || routeName.startsWith("_")) return next();
 
-        const filePath = path.resolve(process.cwd(), "api", `${routeName}.ts`);
+        const handlerPath = path.resolve(process.cwd(), "api", "_handlers", `${routeName}.ts`);
+        const directPath = path.resolve(process.cwd(), "api", `${routeName}.ts`);
+        const filePath = fs.existsSync(handlerPath) ? handlerPath : directPath;
         if (!fs.existsSync(filePath)) return next();
 
         try {

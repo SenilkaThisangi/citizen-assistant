@@ -1,10 +1,10 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
 import { Type } from "@google/genai";
-import { verifyBearerToken } from "./_lib/auth.js";
-import { getAdminDb } from "./_lib/firebaseAdmin.js";
-import { callGeminiWithRetry, getGemini, MODELS } from "./_lib/gemini.js";
-import { areNicsEqual, normaliseNic } from "../shared/lk/nic.js";
-import type { CrossDocMismatch, WalletDocument } from "../shared/schemas/index.js";
+import { verifyBearerToken } from "../_lib/auth.js";
+import { getAdminDb } from "../_lib/firebaseAdmin.js";
+import { callGeminiWithRetry, getGemini, MODELS } from "../_lib/gemini.js";
+import { areNicsEqual, normaliseNic } from "../../shared/lk/nic.js";
+import type { CrossDocMismatch, WalletDocument } from "../../shared/schemas/index.js";
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== "POST") {

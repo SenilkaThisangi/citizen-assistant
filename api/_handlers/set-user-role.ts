@@ -1,7 +1,7 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
-import { requireRole } from "./_lib/auth.js";
-import { getAdminAuth } from "./_lib/firebaseAdmin.js";
-import type { UserRole } from "../shared/schemas/common.js";
+import { requireRole } from "../_lib/auth.js";
+import { getAdminAuth } from "../_lib/firebaseAdmin.js";
+import type { UserRole } from "../../shared/schemas/common.js";
 
 const PROTECTED_DEMO_UIDS = new Set(["demo-officer", "demo-admin"]);
 

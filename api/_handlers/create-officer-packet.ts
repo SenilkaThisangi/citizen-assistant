@@ -1,19 +1,19 @@
 import crypto from "node:crypto";
 import type { VercelRequest, VercelResponse } from "@vercel/node";
-import { verifyBearerToken } from "./_lib/auth.js";
-import { getAdminDb } from "./_lib/firebaseAdmin.js";
+import { verifyBearerToken } from "../_lib/auth.js";
+import { getAdminDb } from "../_lib/firebaseAdmin.js";
 import {
   evaluateJourneyReadiness,
   getEffectiveDocumentsForRoute,
   resolveServiceRoute
-} from "../shared/lk/index.js";
+} from "../../shared/lk/index.js";
 import type {
   Journey,
   OfficerPacket,
   Profile,
   ServiceRecord,
   WalletDocument
-} from "../shared/schemas/index.js";
+} from "../../shared/schemas/index.js";
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== "POST") {

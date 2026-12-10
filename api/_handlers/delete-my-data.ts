@@ -1,6 +1,6 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
-import { verifyBearerToken } from "./_lib/auth.js";
-import { getAdminDb } from "./_lib/firebaseAdmin.js";
+import { verifyBearerToken } from "../_lib/auth.js";
+import { getAdminDb } from "../_lib/firebaseAdmin.js";
 
 async function clearCollection(ref: FirebaseFirestore.CollectionReference) {
   const snap = await ref.get();

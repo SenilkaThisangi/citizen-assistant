@@ -1,5 +1,5 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
-import { callGeminiWithRetry, getGemini, MODELS } from "./_lib/gemini.js";
+import { callGeminiWithRetry, getGemini, MODELS } from "../_lib/gemini.js";
 
 const LANG_LABEL: Record<string, string> = {
   en: "English",

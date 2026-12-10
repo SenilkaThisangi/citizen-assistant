@@ -1,7 +1,7 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
 import { Type } from "@google/genai";
-import { getFirebaseAdmin } from "./_lib/firebaseAdmin.js";
-import { getGemini, MODELS } from "./_lib/gemini.js";
+import { getFirebaseAdmin } from "../_lib/firebaseAdmin.js";
+import { getGemini, MODELS } from "../_lib/gemini.js";
 
 export default async function handler(_req: VercelRequest, res: VercelResponse) {
   const firebaseAdmin = Boolean(getFirebaseAdmin());
